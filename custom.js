@@ -387,26 +387,27 @@
   if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);
 })();
 
-/* Login animation: ECG line becomes a beating heart */
+/* Welcome animation from original portal: ECG trace draws into a heart */
 (function(){
   function hook(){
     var form=document.getElementById('loginForm');
     if(!form||form.dataset.animHook)return; form.dataset.animHook='1';
     form.addEventListener('submit',function(){
-      if(document.getElementById('qolLoginAnim'))return;
-      var ov=document.createElement('div');ov.id='qolLoginAnim';
-      ov.innerHTML='<svg width="260" height="120" viewBox="0 0 260 120" aria-hidden="true">'
-        +'<polyline class="ecg-line" points="0,60 55,60 72,60 84,34 98,88 110,60 150,60 167,60 179,34 193,88 205,60 260,60"/>'
-        +'<path class="heart" transform="translate(104,34) scale(2.2)" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.2 4.5 6.9 4.5c2 0 3.4 1.1 5.1 3 1.7-1.9 3.1-3 5.1-3 3.7 0 6 3.7 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>'
-        +'<div style="font-weight:700">جارٍ تسجيل الدخول…</div>';
+      if(document.getElementById('ecgLoader'))return;
+      var ov=document.createElement('div');ov.id='ecgLoader';ov.className='ecg-loader active';
+      ov.innerHTML='<div class="ecg-svg-wrap"><svg viewBox="0 0 340 110" width="100%" height="110" fill="none" style="overflow:visible">'
+        +'<path class="ecg-trace" d="M 10,58 L 58,58 L 68,46 L 78,72 L 90,14 L 104,96 L 116,42 L 126,66 L 134,58 L 166,58 L 176,46 L 186,72 L 198,14 L 212,96 L 224,42 L 234,66 L 242,58 L 260,58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+        +'<path class="ecg-heart-path" d="M 278,42 C 278,34 268,28 260,33 C 252,38 253,50 262,59 L 278,74 L 294,59 C 303,50 304,38 296,33 C 288,28 278,34 278,42 Z" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        +'<div style="font-size:15px;font-weight:600;opacity:.75">جاري تحضير لوحتك...</div></div>';
       document.body.appendChild(ov);
+      requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('animate');});});
       var start=Date.now();
       var iv=setInterval(function(){
         var err=document.getElementById('loginError');
         var scr=document.getElementById('loginScreen');
         var failed=err&&err.style.display!=='none'&&err.textContent;
         var done=scr&&(scr.style.display==='none'||!scr.offsetParent);
-        if((failed||done)&&Date.now()-start>1500){clearInterval(iv);ov.remove();}
+        if((failed||done)&&Date.now()-start>2300){clearInterval(iv);ov.remove();}
         if(Date.now()-start>12000){clearInterval(iv);ov.remove();}
       },200);
     },true);

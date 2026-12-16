@@ -226,3 +226,9 @@ body:not(:has(.qol.dark)){background:#EDF3EF}
 .qol:not(.dark) .m-card,.qol:not(.dark) .ipad-login-card,.qol:not(.dark) .m-tabbar,.qol:not(.dark) .s-tabbar{
  background:rgba(255,255,252,.62)!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 8px 28px rgba(70,90,70,.1),inset 0 1px 0 #fff!important}
 body:not(:has(.qol.dark)){background:#F2F0E9}
+/* Runner crossing the screen */
+#qolRunner{position:fixed;top:calc(env(safe-area-inset-top) + 6px);left:0;z-index:70;pointer-events:none;animation:qolRun 9s linear infinite}
+#qolRunner svg{animation:qolBob .45s ease-in-out infinite alternate}
+@keyframes qolRun{from{transform:translateX(-70px)}to{transform:translateX(105vw)}}
+@keyframes qolBob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
+body:has(.qol-reduced-motion) #qolRunner{display:none}

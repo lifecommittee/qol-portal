@@ -833,8 +833,8 @@ body{overflow-x:clip}
       </div>
       <form id="loginForm" style="display: flex; flex-direction: column; gap: 14px">
       <div style="display: flex; flex-direction: column; gap: 6px">
-        <label for="loginName" style="font-size: 13px; font-weight: 600">اسم المستخدم (مثال: qol01)</label>
-        <input id="loginName" type="text" autocomplete="off" required placeholder="qol01" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; box-sizing: border-box; width: 100%">
+        <label for="loginName" style="font-size: 13px; font-weight: 600">اسم المستخدم</label>
+        <input id="loginName" type="text" autocomplete="off" required placeholder="username" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; box-sizing: border-box; width: 100%">
       </div>
       <div style="display: flex; flex-direction: column; gap: 6px">
         <label for="loginPass" style="font-size: 13px; font-weight: 600">كلمة المرور</label>
@@ -1258,7 +1258,6 @@ body{overflow-x:clip}
   const supThemeLabel = document.getElementById('supThemeLabel');
   const supLogoutBtn = document.getElementById('supLogoutBtn');
   let selectedRole = 'member';
-  const ROSTER = ["موده عقيل احمد العيسى", "وفاء ابراهيم الزميرين", "زين محمد الشريف", "غالي طلق العتيبي", "البراء زهير جاد", "لمى علي القرني", "رانيا عادل الحازمي", "اياد طلع البخاري", "ابرار مسيفر الهذلي", "طيف غزاي الزويهري", "أسيل أشرف الجهني", "دانة هاني الجابري", "شهد عبيدالله الصبحي", "زينب وائل الميمني", "محمد ابراهيم كلنتن", "غدي سعد الثقفي", "ليندا علي الحازمي", "هبه رشاد نورإلهي", "جود محمد باسلامة", "ديم محد الدعجاني", "داليا فارس فلمبان", "ريتاج احمد عسيري", "شاكر طارق العبدلي", "رود وديع حسن السليماني", "رند عيد الحربي", "روبين عيد الحربي", "مرام قاسم حكمي", "مودة خالد المغامسي", "غلا محمد اللقماني", "ليان فادي دهلوي", "دانة بندر الصاعدي", "رياض محمد بابكور", "لمار طارق بلبيد", "جنى محمد العوفي", "ميار وائل الميمني", "عبدالعزيز فريد خياط", "هدير غانم السلمي", "حاتم وليد باش", "بيان موسى حمد", "دانه حسن عوض الله الحربي"];
   const NO_COMM = 'لم تُحدَّد بعد';
   let COMMS = ["اللجنة الإعلامية", "اللجنة العلمية", "القبول والتسجيل", "العلاقات العامة", "الديكور والمكان"];
   const norm = (v) => String(v || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -1267,17 +1266,7 @@ body{overflow-x:clip}
   const commsOf = (m) => [m.committee].concat((m.comms2 || []).filter((c) => c !== m.committee));
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-  const hp = (t) => { const K = []; for (let c = 2; K.length < 64; c++) { let p = true; for (let d = 2; d * d <= c; d++) if (c % d === 0) { p = false; break; } if (p) K.push((Math.pow(c, 1 / 3) % 1) * 4294967296 | 0); }
-    const r = (x, n) => (x >>> n) | (x << (32 - n)); const m = unescape(encodeURIComponent('qol-salt-v2|' + t)); const b = []; for (let i = 0; i < m.length; i++) b[i >> 2] |= m.charCodeAt(i) << (24 - (i % 4) * 8); b[m.length >> 2] |= 0x80 << (24 - (m.length % 4) * 8); const L = (((m.length + 8) >> 6) + 1) * 16; b[L - 1] = m.length * 8; for (let i = 0; i < L; i++) if (b[i] === undefined) b[i] = 0;
-    let h = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19].map((x) => x | 0);
-    for (let o = 0; o < L; o += 16) { const w = b.slice(o, o + 16); for (let i = 16; i < 64; i++) { const a = w[i - 15], c = w[i - 2]; w[i] = (w[i - 16] + (r(a, 7) ^ r(a, 18) ^ (a >>> 3)) + w[i - 7] + (r(c, 17) ^ r(c, 19) ^ (c >>> 10))) | 0; }
-      let [a, bb, c, d, e, f, g, hh] = h; for (let i = 0; i < 64; i++) { const t1 = (hh + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0; const t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0; hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0; }
-      h = [h[0] + a, h[1] + bb, h[2] + c, h[3] + d, h[4] + e, h[5] + f, h[6] + g, h[7] + hh].map((x) => x | 0); }
-    return h.map((x) => ('00000000' + (x >>> 0).toString(16)).slice(-8)).join(''); };
-  const DEMO_H = "277c326b62d5a753fe12629a82029fd209fcebf852b1c31f50f7e1d684b10acd", isDemo = () => state.role === 'member' && state.user === 'Test';
-  const DEF_H = ["a83f51c5e3f77915fb4d274eef1f3157bd5c9dfb1452cfdbb08fde621e67a23a", "6ed74ea5c51e550aa63f19b91862993494ad467e97eb671e60b7ec534ba6d164", "886a0aa9049a9648750ef9c43a2ef8aed37be3d4d9ccaee6609562fbbb8f7381", "6d362c00e2bcf8d128fff96e55f8428d6be3b5089746e683c5d810a2661f5978", "3733eaf0bd036adb04de295efd8543d6a55856dd7b69036cfcf50347d0bb7eab", "a3ad1e94d5d288030c835429c2096683aea09a160607a398d92bc243019a3fb3", "e55522de55e34dcfd75673a342f5aacfaea7b714fb1e6af8749cfc15cfad0fb0", "749a405d45c70a2fb77fb3f86d047846576a27d11d8b0e90fd1145d577f5785c", "18decf26c0d507c7bce6fe3de1654bdb1bcd867833bd35484ab16136e16ab235", "4c4d52a974a4538f93b1da6380810b2b2ebaf092cacac0d8878d7254e1ca46f4", "d3d296d63fdde59526da270a867fe1ad4b41f8992677bdcf9610233953240758", "642f496e85512d2d72228812388b3e00657e24b8a508c15c5b5a44610719a97c", "a4b24b58fe4c981a60c3800a15b1d0ee73980752c672548fa5bc6016b9dcbaf4", "06aafeee561cad1ddf61c8f15619807361b05d71a48e81a8d7fd29e58eee1e82", "1976218c8dee4ef3e3445ddd9bef6e6104369e4f5aea56794603a29b046fa224", "5bf89bd522118ab5012b4cf66166bcab80a5d485fedafbd24268627babb8ff48", "cb3298e24a1777acad18e50691b8122e963f5b28ab5e5f947a3819e7baf3e8dd", "5cad1e747777413447f7e5ba13514f10fd6d5b2d8217c4fd18e169edf67d16dc", "6800cd944cf479d7b36003bc720f795a033b85f25bd6a25ef4d0a7fd7e5cce06", "ecfad87f0af7819a93ac01f347fc02630588dc4228685e4d69e8166a04529530", "5724cf2dffb096545b2d97cdb381a99596a4fa118eb5a36b93149cff6899b569", "3cb0d511af07fc3ab4f99ba230b71d37fba1d9484f13fc77c41988546593e68a", "814d9af63b66695051e49a46e33a2668493675b54a4dbc7be483eec5d083854b", "7c3dcfe5a0368f98a83788331694e735ba654a6f8907b0822dbd4bf685088456", "2daa9f4d883ac6fb29ecf595ffa48f29c341beb2c0da6fbcbcf2245762d38d1d", "877c011ac9c544445b3c8cc43aa5430f477f3af3e03bc7d9afab05c060222d97", "c498b2623a1527335128284f4175db42812406961b8329eb221b1d2eb3bed90d", "c30be6de242d0ab7f281a8c84a9c44aeb2c03939b435dc890912afe54c8e985b", "fc131c064af49dd5ceae8d0d1c5f67beb225b99d8825941a7a7f0f14e60031e9", "dc6c27bd105f7cead69441ca350b84e3ff387d25e6119e1b5d06f614b6c1c10c", "fe2fbe750b9542b64d40f378fa44aefa719db7cee356ebe5eeb36d4555ea341f", "b21ad78bd08f97219525bb128dd7c3d6d872042d981a01c614f58f24aa50bb24", "b49058ba76ed3dfc17ff9881d436d0a37282b0c0b044ab077c9c92c9ec320440", "8109b2809a4e5cba140672a2a8faf4e55272094d239cda4a4a16aa5c885b8e42", "da44271c084457a189f9990dc56c67f16d73f4b418b897198394b9ccfbd97e0d", "567236e169c3af43fe6f02fe19a3fe493c95cbb4c948704b94f239a4b012294a", "37d8b1bd01f2f0272cbac1d6b675bc45bd7efe60da921a237ade5b66e1b5d241", "217c4b2ea616b85213d1c9d0bad3fc004901ee6b4abb8eee19e5d4cccba29ee7", "ddf7b14ec4ca78ff894ee7af67e2dff276f30b242efab6590c2bd7702a96de1d", "975006f108ff24846b9f97def4e5beef9444ea9febf6b5ad43c1e99673439ebf"];
-  const SUPERS = {"jana": {"h": "7277dfc1724171762af303b1bcc813ec9965437ef6536a3a88c4434aff0492d1", "n": "جنى"}, "jouri": {"h": "d1e9b49ae1f0ff42be9a2a4ca05fec3089f26a8ecb2f21d9358000e3f9ff5b75", "n": "جوري"}, "sorour": {"h": "b64828da1ef6dbb6881cf0b4691bb49bf95670f322b833073e11f1701e50653d", "n": "سرور"}, "ahmed": {"h": "f178271a03033660d5bbf5bc649ae6019d4292b864a361888c11140ff5ec26c1", "n": "أحمد"}};
-  const ADMIN_H = "611753dc9bc46a3d8c92a9073ee4b365073839bb7e5edae26bca4dc4421b1b95";
+  const isDemo = () => false; // demo/Test login removed; accounts live on the server only
   let failN = 0, lockUntil = 0;
   const STORE = (function () { const mem = {}; let ls = null; try { ls = window['local' + 'Storage']; ls.getItem('x'); } catch (e) { ls = null; } return { getItem: (k) => ls ? ls.getItem(k) : (k in mem ? mem[k] : null), setItem: (k, v) => { if (ls) ls.setItem(k, v); else mem[k] = v; } }; })();
   let state = {
@@ -1407,101 +1396,33 @@ body{overflow-x:clip}
     const nameVal = loginName.value.trim();
     const passVal = loginPass.value.trim();
     if (!nameVal || !passVal) {
-      loginError.textContent = 'يرجى إدخال اسم العضو وكلمة المرور';
+      loginError.textContent = 'يرجى إدخال اسم المستخدم وكلمة المرور';
       loginError.style.display = 'block';
       return;
     }
-    if (window.QOL && window.QOL.login) {
-      try {
-        const res = await window.QOL.login(nameVal, passVal);
-        if (res && !res.error && res.data && res.data.profile) {
-          const prof = res.data.profile, mem = res.data.member;
-          state.user = (mem && mem.name) || prof.full_name || prof.username;
-          state.role = prof.role === 'member' ? 'member' : 'supervisor';
-          state.sUser = prof.role === 'member' ? null : prof.username;
-          state.supKey = null;
-          window.QOL_PROFILE = prof; window.QOL_MEMBER = mem;
-          loginError.style.display = 'none';
-          saveState(); applyAuth();
-          showToast('مرحبًا بك، ' + state.user);
-          return;
-        }
-      } catch (err) { /* fall through to local login during transition */ }
-    }
     if (Date.now() < lockUntil) { loginError.textContent = 'محاولات كثيرة، انتظر نصف دقيقة ثم أعد المحاولة'; loginError.style.display = 'block'; return; }
-    const fail = () => { failN++; if (failN >= 5) { lockUntil = Date.now() + 30000; failN = 0; } loginError.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة'; loginError.style.display = 'block'; };
-    let authName = nameVal, superKey = null, supKeyNew = null;
-    if (selectedRole === 'member') {
-      state.creds = state.creds || {};
-      const lowU = nameVal.toLowerCase();
-      let found = null;
-      if (lowU === 'test') { if (hp('test:' + passVal) === DEMO_H) { state.members = state.members || []; if (!state.members.some((m) => m.name === 'Test')) state.members.push({ id: 'demo-test', name: 'Test', committee: NO_COMM, role: 'عضو', status: 'نشط', points: 0, demo: true }); authName = 'Test'; found = 'Test'; } else { fail(); return; } }
-      else Object.keys(state.creds).forEach((nm) => { if (state.creds[nm].u === lowU) found = nm; });
-      if (found === 'Test') { /* demo */ } else if (found) {
-        if (state.creds[found].p !== hp(passVal)) found = null; else authName = found;
-      } else {
-        const um = /^qol(\d{2})$/i.exec(nameVal);
-        const dn = um ? ROSTER[parseInt(um[1], 10) - 1] : null;
-        if (dn && !state.creds[dn] && hp('qol' + um[1] + ':' + passVal) === DEF_H[parseInt(um[1], 10) - 1]) { authName = dn; found = dn; }
-      }
-      if (!found || !findMember(authName)) {
-        fail();
-        return;
-      }
-    } else {
-      const lu = nameVal.toLowerCase();
-      const sp = state.superPw || {};
-      const sd = SUPERS[lu];
-      if (sd) {
-        const okS = sp[lu] ? sp[lu] === hp(passVal) : hp(lu + ':' + passVal) === sd.h;
-        if (!okS) { fail(); return; }
-        authName = sd.n; superKey = lu;
-      } else if ((state.supAcc || {})[lu]) {
-        const sa = state.supAcc[lu];
-        if (sa.p !== hp(passVal)) { fail(); return; }
-        authName = sa.name; supKeyNew = lu;
-      } else if (lu !== 'admin' || hp('admin:' + passVal) !== ADMIN_H) {
-        fail();
-        return;
-      }
-    }
+    const fail = (msg) => { failN++; if (failN >= 5) { lockUntil = Date.now() + 30000; failN = 0; } loginError.textContent = msg || 'اسم المستخدم أو كلمة المرور غير صحيحة'; loginError.style.display = 'block'; };
+    // Server-only login: names, roles and passwords live in Supabase, never in this code.
+    if (!window.QOL || !window.QOL.login) { fail('تعذّر الاتصال بالخادم — تحقق من الإنترنت ثم حاول مرة أخرى'); return; }
+    let res;
+    try { res = await window.QOL.login(nameVal, passVal); }
+    catch (err) { fail('تعذّر الاتصال بالخادم — تحقق من الإنترنت ثم حاول مرة أخرى'); return; }
+    if (!res || res.error || !res.data || !res.data.profile) { fail(res && res.error); return; }
+    const prof = res.data.profile, mem = res.data.member;
     failN = 0;
     loginError.style.display = 'none';
-    const displayName = selectedRole === 'member' || superKey || supKeyNew ? authName : (nameVal.toLowerCase() === 'admin' ? 'المشرف' : nameVal);
-    const ecgLoader = document.getElementById('ecgLoader');
-    const trace = ecgLoader.querySelector('.ecg-trace');
-    const heart = ecgLoader.querySelector('.ecg-heart-path');
-    if (trace) {
-      const len = trace.getTotalLength();
-      trace.style.strokeDasharray = len;
-      trace.style.strokeDashoffset = len;
+    state.user = (mem && mem.name) || prof.full_name || prof.username;
+    state.role = prof.role === 'member' ? 'member' : 'supervisor';
+    state.sUser = prof.role === 'member' ? null : prof.username;
+    state.supKey = null;
+    window.QOL_PROFILE = prof; window.QOL_MEMBER = mem;
+    if (state.role === 'member' && !findMember(state.user)) {
+      state.members = state.members || [];
+      state.members.push({ id: (mem && mem.id) || ('srv-' + prof.username), name: state.user, committee: NO_COMM, role: (mem && mem.title) || 'عضو', status: 'نشط', points: 0 });
     }
-    if (heart) {
-      const hlen = heart.getTotalLength();
-      heart.style.strokeDasharray = hlen;
-      heart.style.strokeDashoffset = hlen;
-    }
-    const lq = document.getElementById('loaderQuote'); if (lq) lq.textContent = pick(QL());
-    ecgLoader.classList.remove('animate');
-    ecgLoader.classList.add('active');
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        ecgLoader.classList.add('animate');
-      });
-    });
-    setTimeout(() => {
-      ecgLoader.classList.remove('active', 'animate');
-      const matched = selectedRole === 'member' ? findMember(displayName) : null;
-      state.user = matched ? matched.name : displayName;
-      state.role = selectedRole;
-      state.sUser = selectedRole === 'supervisor' ? superKey : null;
-      state.supKey = selectedRole === 'supervisor' ? supKeyNew : null;
-      logAct('دخول', selectedRole === 'supervisor' ? 'تسجيل دخول مشرف' : 'تسجيل دخول عضو');
-      saveState();
-      applyAuth();
-      showToast('مرحبًا بك، ' + displayName);
-      if (selectedRole === 'member' && matched && matched.name !== 'Test') { state.creds = state.creds || {}; if (!state.creds[matched.name] || state.creds[matched.name].temp) openCredSetup(matched.name); }
-    }, 2300);
+    logAct('دخول', state.role === 'supervisor' ? 'تسجيل دخول مشرف' : 'تسجيل دخول عضو');
+    saveState(); applyAuth();
+    showToast('مرحبًا بك، ' + state.user);
   });
 
   /* ---------- guest interface (Founding Day) ---------- */
@@ -1672,7 +1593,7 @@ body{overflow-x:clip}
 
   if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
-      state.user = null;
+      state.user = null; if (window.QOL && window.QOL.logout) window.QOL.logout();
       saveState();
       loginPass.value = '';
       applyAuth();
@@ -1683,7 +1604,7 @@ body{overflow-x:clip}
 
   if (supLogoutBtn) {
     supLogoutBtn.addEventListener('click', () => {
-      state.user = null;
+      state.user = null; if (window.QOL && window.QOL.logout) window.QOL.logout();
       saveState();
       loginPass.value = '';
       applyAuth();
@@ -2145,7 +2066,7 @@ body{overflow-x:clip}
     else if (t.id === 'fAddComm') { const v = document.getElementById('fNewComm').value.trim(); if (!v || COMMS.includes(v) || v === NO_COMM) return showToast('اسم اللجنة فارغ أو مكرر'); COMMS.push(v); state.comms = COMMS.slice(); logAct('لجنة', 'إضافة ' + v); fillCommSelects(); saveRender(); }
     else if (c.contains('f-rename')) { const old = d('c'); spPrompt('الاسم الجديد للجنة', old, (v) => { if (COMMS.includes(v) && v !== old) return showToast('الاسم مستخدم'); COMMS[COMMS.indexOf(old)] = v; state.comms = COMMS.slice(); (state.members || []).forEach((m) => { if (m.committee === old) m.committee = v; if (m.comms2) m.comms2 = m.comms2.map((c2) => c2 === old ? v : c2); }); (state.supOpps || []).forEach((o) => { if (o.committee === old) o.committee = v; }); (state.announcements || []).forEach((a) => { if (a.target === old) a.target = v; }); Object.keys(state.supAcc || {}).forEach((u) => { if (state.supAcc[u].committee === old) state.supAcc[u].committee = v; }); logAct('لجنة', 'تعديل ' + old + ' إلى ' + v); fillCommSelects(); saveRender(); }); }
     else if (t.id === 'fAddSup') { addSupervisor(); }
-    else if (c.contains('f-sup-pw')) { const u = d('u'); const p = genPw(8); state.supAcc[u].p = hp(p); logAct('مشرف', 'كلمة سر جديدة لـ ' + state.supAcc[u].name); saveState(); spInfo('كلمة سر جديدة', 'المستخدم: <b dir="ltr">' + u + '</b><br>كلمة السر: <b dir="ltr">' + p + '</b>'); }
+    else if (c.contains('f-sup-pw')) { showToast('كلمات مرور المشرفين تُدار من السيرفر (Supabase)'); }
     else if (c.contains('f-sup-del')) { const u = d('u'); spConfirm('ستُلغى صلاحية المشرف «' + state.supAcc[u].name + '».', () => { logAct('مشرف', 'إلغاء صلاحية ' + state.supAcc[u].name); delete state.supAcc[u]; saveRender(); }); }
     else if (t.id === 'fPollAdd') { const q = document.getElementById('fPollQ').value.trim(), o = document.getElementById('fPollO').value.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 6); if (!q || o.length < 2) return showToast('اكتب السؤال وخيارين على الأقل'); state.polls = state.polls || []; state.polls.unshift({ id: 'p' + Date.now(), q, opts: o, end: document.getElementById('fPollE').value || '', anon: document.getElementById('fPollA').checked, closed: false, votes: {}, t: Date.now() }); logAct('استفتاء', 'نشر: ' + q.slice(0, 40)); saveRender(); showToast('تم نشر الاستفتاء'); }
     else if (c.contains('f-poll-tg')) { const pl = (state.polls || []).find((x) => x.id === d('id')); if (pl) { if (pollOpen(pl)) pl.closed = true; else { pl.closed = false; if (pl.end && pl.end < new Date().toISOString().slice(0, 10)) pl.end = ''; } logAct('استفتاء', (pl.closed ? 'إغلاق: ' : 'فتح: ') + pl.q.slice(0, 30)); saveRender(); } }
@@ -2182,71 +2103,8 @@ body{overflow-x:clip}
 
 
   function openCredSetup(memberName, mode) {
-    const sup = mode === 'super';
-    const first = mode !== 'change' && !sup;
-    const root = document.getElementById('qolRoot') || document.body;
-    const old = root.querySelector('.cred-bd'); if (old) old.remove();
-    const cur = sup ? null : (state.creds || {})[memberName];
-    const ico = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3"></path><path d="m16 7 3 3"></path><path d="m14 9 2 2"></path></svg>';
-    const eye = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
-    const pwField = (id, label, extra) => '<div class="cred-f"><label for="' + id + '">' + label + '</label><div class="cred-w pw"><input id="' + id + '" type="password" autocomplete="off" placeholder="••••••••"><button type="button" class="cred-eye" data-for="' + id + '" aria-label="إظهار أو إخفاء">' + eye + '</button></div>' + (extra || '') + '</div>';
-    const ov = document.createElement('div');
-    ov.className = 'cred-bd';
-    ov.innerHTML = '<div class="cred-card" dir="rtl" role="dialog" aria-modal="true">'
-      + '<div class="cred-ic">' + ico + '</div>'
-      + '<h2 class="cred-t">' + (first ? 'أهلًا بك، خصّص حسابك' : 'تغيير بيانات الدخول') + '</h2>'
-      + '<p class="cred-s">' + (first ? 'اختر اسم مستخدم خاصًا بك وكلمة سر جديدة. بعد الحفظ لن يعمل الحساب المؤقت.' : 'أدخل كلمة سرك الحالية ثم اختر كلمة سر جديدة. وتقدر تغيّر اسم المستخدم أيضًا.') + '</p>'
-      + '<div class="cred-err" id="cuE" role="alert"></div>'
-      + '<div class="cred-f"><label for="cuU">اسم المستخدم</label><div class="cred-w"><input id="cuU" autocomplete="off" autocapitalize="none" placeholder="مثال: sara_2026" value="' + esc(sup ? (state.sUser || state.supKey) : (cur && !cur.temp ? cur.u : '')) + '"' + (sup ? ' readonly' : '') + '></div><div class="cred-hint">3 أحرف على الأقل، إنجليزي أو أرقام، بدون مسافات</div></div>'
-      + (first ? '' : pwField('cuC', 'كلمة السر الحالية'))
-      + pwField('cuP', 'كلمة السر الجديدة', '<div class="cred-meter"><i></i><i></i><i></i><i></i></div><div class="cred-hint" id="cuH">8 أحرف أو أكثر أفضل <button type="button" class="cred-gen" id="cuG">اقترح لي كلمة قوية</button></div>')
-      + pwField('cuP2', 'تأكيد كلمة السر')
-      + '<div class="cred-act"><button type="button" class="cred-pri" id="cuS">حفظ</button><button type="button" class="cred-sec" id="cuL">' + (first ? 'لاحقًا' : 'إلغاء') + '</button></div></div>';
-    root.appendChild(ov);
-    const q = (id) => ov.querySelector('#' + id);
-    const err = (m) => { const e = q('cuE'); e.textContent = m; e.style.display = 'block'; };
-    const close = () => ov.remove();
-    ov.addEventListener('click', (e) => { if (e.target === ov && !first) close(); });
-    ov.querySelectorAll('.cred-eye').forEach((b) => b.addEventListener('click', () => { const i = q(b.getAttribute('data-for')); i.type = i.type === 'password' ? 'text' : 'password'; }));
-    const score = (p) => { let n = 0; if (p.length >= 4) n++; if (p.length >= 8) n++; if (/[a-z]/.test(p) && /[A-Z]/.test(p)) n++; if (/\d/.test(p) && /[^A-Za-z0-9]|[A-Za-z]/.test(p) && p.length >= 8) n++; return n; };
-    q('cuP').addEventListener('input', () => {
-      const n = score(q('cuP').value), cols = ['var(--line)', '#C2410C', '#D97706', '#65A30D', 'var(--acc)'];
-      ov.querySelectorAll('.cred-meter i').forEach((el, k) => { el.style.background = k < n ? cols[n] : 'var(--line)'; });
-    });
-    q('cuG').addEventListener('click', () => {
-      const al = 'abcdefghjkmnpqrstuvwxyzACDEFGHJKLMNPQRSTUVWXYZ23456789'; const a = new Uint32Array(10); crypto.getRandomValues(a);
-      const g = Array.from(a, (x) => al[x % al.length]).join('');
-      q('cuP').value = g; q('cuP2').value = g; q('cuP').type = 'text'; q('cuP2').type = 'text'; q('cuP').dispatchEvent(new Event('input'));
-      q('cuH').innerHTML = 'احفظ هذه الكلمة في مكان آمن قبل الضغط على حفظ';
-    });
-    q('cuL').addEventListener('click', close);
-    q('cuS').addEventListener('click', () => {
-      const u = q('cuU').value.trim().toLowerCase(), p = q('cuP').value;
-      if (!sup && !/^[a-z0-9_.-]{3,24}$/.test(u)) return err('اسم المستخدم 3 إلى 24 حرفًا إنجليزيًا أو أرقامًا، بدون مسافات');
-      if (!sup && (/^qol\d{2}$/.test(u) || u === 'admin')) return err('اسم المستخدم محجوز، اختر غيره');
-      let taken = false;
-      Object.keys(state.creds || {}).forEach((nm) => { if (state.creds[nm].u === u && nm !== memberName) taken = true; });
-      if (!sup && taken) return err('اسم المستخدم مستخدم، اختر غيره');
-      if (!first) {
-        const c = q('cuC').value;
-        let ok = false;
-        if (sup && state.supKey) { ok = state.supAcc[state.supKey].p === hp(c); }
-        else if (sup) { const sp = (state.superPw || {})[state.sUser]; ok = sp ? sp === hp(c) : hp(state.sUser + ':' + c) === SUPERS[state.sUser].h; }
-        else if (cur) ok = cur.p === hp(c);
-        else { const idx = ROSTER.indexOf(memberName); ok = idx >= 0 && hp('qol' + ('0' + (idx + 1)).slice(-2) + ':' + c) === DEF_H[idx]; }
-        if (!ok) return err('كلمة السر الحالية غير صحيحة');
-      }
-      if (p.length < 4) return err('كلمة السر 4 أحرف على الأقل');
-      if (p !== q('cuP2').value) return err('كلمتا السر غير متطابقتين');
-      if (sup && state.supKey) { state.supAcc[state.supKey].p = hp(p); }
-      else if (sup) { state.superPw = state.superPw || {}; state.superPw[state.sUser] = hp(p); }
-      else { state.creds = state.creds || {}; state.creds[memberName] = { u, p: hp(p) }; }
-      logAct('بيانات الدخول', first ? 'إعداد الحساب لأول مرة' : 'تغيير كلمة السر أو اسم المستخدم');
-      saveState();
-      close();
-      showToast(first ? 'تم حفظ حسابك. استخدم اسمك الجديد في المرة القادمة' : 'تم تحديث بيانات الدخول');
-    });
-    setTimeout(() => q('cuU').focus(), 50);
+    // Passwords are managed on the server (Supabase Auth) only — no local credential storage.
+    showToast('كلمة المرور تُدار من السيرفر — تواصل مع القيادة لإعادة تعيينها');
   }
 
   function seed() {
@@ -2260,13 +2118,6 @@ body{overflow-x:clip}
     seedV7();
     if (state.comms && state.comms.length) COMMS = state.comms.slice();
     fillCommSelects(); fillPresets();
-    if (!state.rosterV1) {
-      ROSTER.forEach((name, i) => {
-        if (!findMember(name)) state.members.push({ id: 'r' + (i + 1), name, committee: NO_COMM, role: 'عضو', status: 'نشط', points: 0 });
-      });
-      state.rosterV1 = true;
-      saveState();
-    }
     if (state.seeded) return;
     if (!state.announcements.length) {
       state.announcements.push(
@@ -2698,17 +2549,6 @@ body{overflow-x:clip}
   document.addEventListener('change', (e) => {
     if (e.target && e.target.id === 'lbOpt') { const m = findMember(state.user); if (!m) return; m.lbHide = e.target.checked; logAct('لوحة المتصدرين', m.lbHide ? 'أخفى بياناته' : 'أظهر بياناته'); saveState(); renderLeaderboard(); showToast(m.lbHide ? 'تم إخفاؤك من لوحة المتصدرين' : 'ستظهر في لوحة المتصدرين'); }
   });
-  const DEMO_MSGS = [['إعلان جديد: اجتماع الأعضاء الخميس', 'إعلان'], ['فرصة جديدة: تنظيم يوم الصحة النفسية', 'فرصة · اللجنة العلمية'], ['حصلت على نقاط إضافية لمشاركتك', 'نقاط'], ['تمت الموافقة على اقتراحك', 'مقترحات'], ['تذكير: فعالية الغد الساعة 6 مساءً', 'تذكير'], ['كأس جديد قريب منك: واصل التقدم', 'كؤوس'], ['رسالة من القيادة: شكرًا لجهودكم', 'رسالة'], ['فرصة جديدة: فريق التصوير والتوثيق', 'فرصة · لجنة الإعلام']];
-  let demoI = 0;
-  setInterval(() => {
-    if (!isDemo() || document.hidden) return;
-    const m = findMember('Test'); if (!m) return;
-    const add = 3 + Math.floor(Math.random() * 10); m.points = (Number(m.points) || 0) + add;
-    state.demoB = state.demoB || { o: 0, s: 0 }; if (Math.random() < 0.5) state.demoB.o++; if (Math.random() < 0.3) state.demoB.s++;
-    const x = DEMO_MSGS[demoI++ % DEMO_MSGS.length]; state.demoN = state.demoN || [];
-    state.demoN.unshift({ t: x[0] + (x[1] === 'نقاط' ? ' (+' + add + ')' : ''), s: x[1], seen: false, at: Date.now() }); state.demoN = state.demoN.slice(0, 20);
-    saveState(); renderMember(); showToast('إشعار جديد: ' + x[0]);
-  }, 7000);
   function renderMemberHero() {
     const el = document.getElementById('memHero'); if (!el) return;
     const m = findMember(state.user); if (state.role !== 'member' || !m) { el.style.display = 'none'; return; }
@@ -2912,10 +2752,8 @@ body{overflow-x:clip}
       + card('المقولات والنصائح (سطر لكل واحدة)', ta('cQuotes', QL(), 'مقولات شاشة الدخول') + ta('cTipsM', ML(), 'نصائح الأعضاء') + ta('cTipsS', SL(), 'نصائح المشرفين') + '<div style="display:flex;gap:8px"><button type="button" class="sp-btn sp-pri" id="cTextSave">حفظ</button><button type="button" class="sp-btn" id="cTextReset">استرجاع الافتراضي</button></div>');
   }
   function memberUser(m) {
-    const c = (state.creds || {})[m.name];
-    if (c) return { u: c.u, st: c.temp ? 'مؤقت' : 'خاص' };
-    const i = ROSTER.indexOf(m.name);
-    return i >= 0 ? { u: 'qol' + ('0' + (i + 1)).slice(-2), st: 'افتراضي' } : { u: '', st: 'بدون حساب' };
+    // Usernames live on the server (profiles); not derivable from code anymore.
+    return { u: '', st: 'في السيرفر' };
   }
   function tabAccounts(card) {
     const mem = scopedAll();
@@ -3034,14 +2872,7 @@ body{overflow-x:clip}
     }
     // accounts
     if (can('accounts') && c.contains('acc-reset')) {
-      const m = (state.members || []).find((x) => x.id === d('id')); if (!m) return;
-      state.creds = state.creds || {};
-      let u = memberUser(m).u;
-      if (!u) { const used = Object.keys(state.creds).map((n) => state.creds[n].u); let n = ROSTER.length + 1; while (used.indexOf('qol' + n) !== -1) n++; u = 'qol' + n; }
-      const pw = genPw(8);
-      state.creds[m.name] = { u, p: hp(pw), temp: true };
-      logAct('حساب عضو', 'كلمة سر مؤقتة لـ ' + m.name); saveRender();
-      spInfo('بيانات دخول ' + esc(m.name), 'اسم المستخدم: <b dir="ltr">' + esc(u) + '</b><br>كلمة السر المؤقتة: <b dir="ltr">' + pw + '</b><br>أرسلها للعضو الآن، لن تظهر مرة أخرى. بعد أول دخول يختار بياناته الخاصة.');
+      showToast('إعادة تعيين كلمة المرور تتم من السيرفر (Supabase) — الحسابات لا تُدار من الكود');
     }
   });
 
@@ -3055,7 +2886,6 @@ body{overflow-x:clip}
     ['plat', 'الثيم البلاتيني', 'الواجهة كلها بلون البلاتين', 'trophy', (tiers) => tiers.plat, 'الكأس البلاتيني']
   ];
   function unlockedLooks(name) {
-    if (name === 'Test') return LOOKS.map((l) => l[0]);
     const own = heldIds(name), tiers = {};
     trophies().forEach((t) => { if (own.indexOf(t.id) !== -1) tiers[t.tier] = true; });
     return LOOKS.filter((l) => l[4](tiers, own.length)).map((l) => l[0]);
@@ -3165,13 +2995,12 @@ body{overflow-x:clip}
     }
     state.supAcc = state.supAcc || {};
     let u = 'sup_' + genPw(4).toLowerCase(); while (state.supAcc[u]) u = 'sup_' + genPw(4).toLowerCase();
-    const p = genPw(8);
-    state.supAcc[u] = { name: nm, committee: cm, title: tk, p: hp(p) };
+    state.supAcc[u] = { name: nm, committee: cm, title: tk }; // login account must be created on the server
     state.perms = state.perms || {}; state.perms[u] = TITLES[tk][1].slice();
     const m = findMember(nm);
     if (m) { if (m.committee === NO_COMM) m.committee = cm; else if (!inComm(m, cm)) m.comms2 = (m.comms2 || []).concat([cm]); m.role = TITLES[tk][0]; }
     logAct('مشرف', 'تعيين ' + nm + ' ' + TITLES[tk][0] + ' على ' + cm); saveRender();
-    spInfo('تم إنشاء الحساب', esc(TITLES[tk][0]) + ': ' + esc(nm) + ' · ' + esc(cm) + '<br>اسم المستخدم: <b dir="ltr">' + u + '</b><br>كلمة السر: <b dir="ltr">' + p + '</b><br>احفظها الآن، لن تظهر مرة أخرى. يدخل من «بوابة المشرفين».');
+    spInfo('تم التعيين محليًا', esc(TITLES[tk][0]) + ': ' + esc(nm) + ' · ' + esc(cm) + '<br>أنشئ حساب الدخول في السيرفر (Supabase) وامنحه دور مشرف ليتمكن من الدخول.');
   }
   function openCommsModal(id) {
     const m = (state.members || []).find((x) => x.id === id); if (!m) return;

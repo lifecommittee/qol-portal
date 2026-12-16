@@ -57,3 +57,9 @@ html body .ipad-sidebar{animation:sbBar linear both;animation-timeline:scroll(ro
 #loginName::placeholder,#cuU::placeholder{color:transparent!important;opacity:0!important}
 label[for="loginName"]{font-size:0!important}
 label[for="loginName"]::before{content:"اسم المستخدم";font-size:13px;font-weight:600}
+/* Member poll: small square cards, home page only */
+#memPoll{display:flex;flex-wrap:wrap;gap:12px}
+#memPoll>.m-card{width:210px;height:210px;box-sizing:border-box!important;margin:0 0 14px!important;padding:12px!important;gap:6px!important;overflow:auto;font-size:12px;border-radius:14px}
+#memPoll>.m-card>div:first-child{font-size:13px}
+#memPoll .poll-opt{min-height:30px!important;padding:4px 8px!important;font-size:12px!important}
+#dashboardShell[data-v]:not([data-v="home"]) #memPoll{display:none!important}

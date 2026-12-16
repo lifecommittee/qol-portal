@@ -104,3 +104,10 @@ label[for="loginName"]::before{content:none!important}
 #qolSettingsBtn:active svg{transform:rotate(60deg)}
 /* Settings follows dark mode */
 body:has(.qol.dark) #qolSettingsBtn{background:#15332A;color:#4CC38A;border-color:#26312B}
+/* Login loading: ECG becomes heart */
+#qolLoginAnim{position:fixed;inset:0;z-index:10000;background:var(--bg,#F4F7F5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+body:has(.qol.dark) #qolLoginAnim{background:#0A0E0C;color:#EDF3EF}
+#qolLoginAnim .ecg-line{fill:none;stroke:#22c55e;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:140 460;animation:qolEcg 1.1s linear infinite;filter:drop-shadow(0 0 8px rgba(34,197,94,.6))}
+#qolLoginAnim .heart{fill:#22c55e;opacity:0;transform-origin:center;animation:qolHeartIn .5s ease .9s forwards,qolBeat 1s ease-in-out 1.4s infinite}
+@keyframes qolHeartIn{to{opacity:1}}
+@keyframes qolBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.14)}45%{transform:scale(1)}}

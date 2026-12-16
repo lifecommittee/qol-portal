@@ -383,3 +383,30 @@
   }
   if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);
 })();
+
+/* Login animation: ECG line becomes a beating heart */
+(function(){
+  function hook(){
+    var form=document.getElementById('loginForm');
+    if(!form||form.dataset.animHook)return; form.dataset.animHook='1';
+    form.addEventListener('submit',function(){
+      if(document.getElementById('qolLoginAnim'))return;
+      var ov=document.createElement('div');ov.id='qolLoginAnim';
+      ov.innerHTML='<svg width="260" height="120" viewBox="0 0 260 120" aria-hidden="true">'
+        +'<polyline class="ecg-line" points="0,60 55,60 72,60 84,34 98,88 110,60 150,60 167,60 179,34 193,88 205,60 260,60"/>'
+        +'<path class="heart" transform="translate(104,34) scale(2.2)" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.2 3.2 4.5 6.9 4.5c2 0 3.4 1.1 5.1 3 1.7-1.9 3.1-3 5.1-3 3.7 0 6 3.7 4.5 7.2C19.5 16.4 12 21 12 21z"/></svg>'
+        +'<div style="font-weight:700">جارٍ تسجيل الدخول…</div>';
+      document.body.appendChild(ov);
+      var start=Date.now();
+      var iv=setInterval(function(){
+        var err=document.getElementById('loginError');
+        var scr=document.getElementById('loginScreen');
+        var failed=err&&err.style.display!=='none'&&err.textContent;
+        var done=scr&&(scr.style.display==='none'||!scr.offsetParent);
+        if((failed||done)&&Date.now()-start>1500){clearInterval(iv);ov.remove();}
+        if(Date.now()-start>12000){clearInterval(iv);ov.remove();}
+      },200);
+    },true);
+  }
+  if(document.readyState!=='loading')hook();else document.addEventListener('DOMContentLoaded',hook);
+})();

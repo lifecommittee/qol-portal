@@ -611,14 +611,3 @@ window.qolConfirm=function(title,msg,okLabel){
   }
   setInterval(counters,20000);setTimeout(counters,3000);
 })();
-
-/* Animated runner crossing the top of the screen */
-(function(){
-  function add(){
-    if(document.getElementById('qolRunner'))return;
-    var d=document.createElement('div');d.id='qolRunner';d.setAttribute('aria-hidden','true');
-    d.innerHTML='<svg width="54" height="54" viewBox="0 0 64 64" fill="none" stroke="#2FBF71" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="44" cy="10" r="6" fill="#fff" stroke="none"/><path d="M40 20 L30 34 L16 30 M30 34 L38 46 L30 60 M38 46 L52 52 L58 42 M34 26 L48 32 L56 24"/></svg>';
-    document.body.appendChild(d);
-  }
-  if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);
-})();

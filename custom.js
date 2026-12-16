@@ -394,6 +394,13 @@
     if(!form||form.dataset.animHook)return; form.dataset.animHook='1';
     form.addEventListener('submit',function(){
       if(document.getElementById('ecgLoader'))return;
+var shapes=[
+        '<path class="ecg-heart-path" d="M 278,42 C 278,34 268,28 260,33 C 252,38 253,50 262,59 L 278,74 L 294,59 C 303,50 304,38 296,33 C 288,28 278,34 278,42 Z" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>',
+        '<path class="ecg-heart-path" d="M 262,72 L 276,32 L 290,72 M 267,58 L 285,58 M 298,44 L 298,60 M 290,52 L 306,52" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+        '<circle class="ecg-heart-path" cx="292" cy="30" r="7" fill="none" stroke-width="3.8"/><path class="ecg-heart-path" d="M 288,40 L 276,54 L 262,50 M 276,54 L 284,66 L 278,80 M 284,66 L 298,72 L 306,64 M 282,46 L 296,52 L 304,46" fill="none" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>',
+        '<circle class="ecg-heart-path" cx="278" cy="52" r="24" fill="none" stroke-width="3.8"/><path class="ecg-heart-path" d="M 266,62 C 272,70 284,70 290,62 M 268,46 L 268,48 M 288,46 L 288,48" fill="none" stroke-width="3.8" stroke-linecap="round"/>'
+      ];
+      var shape=shapes[Math.floor(Math.random()*shapes.length)];
       var ov=document.createElement('div');ov.id='ecgLoader';ov.className='ecg-loader active';
       ov.innerHTML='<div class="ecg-svg-wrap"><svg viewBox="0 0 340 110" width="100%" height="110" fill="none" style="overflow:visible">'
         +'<path class="ecg-trace" d="M 10,58 L 58,58 L 68,46 L 78,72 L 90,14 L 104,96 L 116,42 L 126,66 L 134,58 L 166,58 L 176,46 L 186,72 L 198,14 L 212,96 L 224,42 L 234,66 L 242,58 L 260,58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'

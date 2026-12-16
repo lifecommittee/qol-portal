@@ -534,7 +534,7 @@ setTimeout(apply,800);})();
       ov.innerHTML='<div style="background:'+(dk?'#131916':'#fff')+';color:'+(dk?'#EDF3EF':'#111')+';border-radius:20px 20px 0 0;padding:18px;width:100%;max-width:480px;max-height:85vh;display:flex;flex-direction:column">'
         +'<h3 style="margin:0 0 4px">✦ مساعد البوابة</h3><div style="font-size:13px;opacity:.75;margin-bottom:10px">اسألني عن الموقع: الدخول، النقاط، الفرص…</div>'
         +'<div id="maLog" style="overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:140px"></div>'
-        +'<div style="display:flex;gap:8px;margin-top:12px"><input id="maInput" placeholder="اكتب سؤالك…" style="flex:1;padding:12px;border-radius:12px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit"><button id="maSend" style="padding:12px 18px;border:0;border-radius:12px;background:#0a7d4f;color:#fff;font-weight:700;cursor:pointer">إرسال</button></div>'
+        +'<div style="display:flex;gap:8px;margin-top:12px"><input id="maInput" placeholder="اكتب سؤالك…" style="flex:1;font-size:16px;min-width:0;padding:12px;border-radius:12px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit"><button id="maSend" style="padding:12px 18px;border:0;border-radius:12px;background:#0a7d4f;color:#fff;font-weight:700;cursor:pointer">إرسال</button></div>'
         +'<button id="maClose" style="width:100%;padding:10px;margin-top:8px;border:0;background:none;color:inherit;cursor:pointer;opacity:.7">إغلاق</button></div>';
       document.body.appendChild(ov);
       var log=ov.querySelector('#maLog'),input=ov.querySelector('#maInput');

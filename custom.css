@@ -160,3 +160,7 @@ body:has(.qol.dark){background:#0A0E0C}
 .qol-grid-view .sup-table select{width:100%;box-sizing:border-box}
 .qol-grid-view .sup-table td:nth-child(5)::after{content:" نقطة";opacity:.7;font-size:12px}
 #supHR>div:nth-child(2){position:sticky;top:0;z-index:5;background:var(--card);padding:8px 0}
+/* Prevent iOS zoom on focus */
+input,select,textarea{font-size:16px!important}
+#museAssistant *{box-sizing:border-box}
+#maLog div{word-break:break-word}

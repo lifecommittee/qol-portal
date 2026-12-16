@@ -499,3 +499,58 @@ setTimeout(apply,800);})();
   }
   setInterval(counter,1500);
 })();
+
+/* Muse site assistant: answers questions about the portal only */
+(function(){
+  var KB=[
+    [/دخول|تسجيل|يوزر|اسم المستخدم|كلمة المرور|نسيت/, 'الدخول باسم المستخدم وكلمة المرور اللي استلمتها. أول دخول بيطلب منك تضبط كلمة مرور واسم مستخدم شخصي. نسيتها؟ راجع قيادة اللجنة لإعادة تعيينها.'],
+    [/نقاط|نقطة/, 'نقاطك تظهر في بطاقتك بالرئيسية وفي «يومي»، وتزيد بالحضور والمبادرات والتميز. المشرفون هم من يمنحون النقاط.'],
+    [/كأس|كؤوس|ميدالية/, 'الكؤوس تُمنح عند بلوغ مراحل النقاط: 100 و250 و500 و1000. شريط التقدم في «يومي» يوريك كم باقي لك على أقرب كأس.'],
+    [/فرص|تطوع/, 'الفرص في تبويب «الفرص». اضغط «أنا مهتم» على الفرصة اللي تناسبك وبيتواصل معك المشرف.'],
+    [/استفتاء|تصويت|صوت/, 'الاستفتاءات تظهر في الرئيسية. اختر خيارك مرة واحدة، وإذا كان الاستفتاء مجهولًا ما يظهر اسمك مع صوتك.'],
+    [/مقترح|اقتراح|فكرة/, 'تقدر ترسل مقترحك من قسم المقترحات، وتختار يظهر باسمك أو مجهول. القيادة تراجع المقترحات وترد عليها.'],
+    [/لجنة|لجان|انضم/, 'اللجان الفرعية: الإعلامية، العلمية، القبول والتسجيل، العلاقات العامة، الديكور والمكان. تغيير لجنتك من صلاحيات القيادة.'],
+    [/حضور/, 'الحضور يُسجَّل من المشرفين في الفعاليات والاجتماعات، وغالبًا يمنحك نقاط حضور.'],
+    [/اعدادات|إعدادات|دارك|ليلي|ثيم|حركة|الوان|ألوان|خط/, 'زر الترس ⚙ أسفل الشاشة فيه: الوضع الليلي، تقليل الحركة، خط أكبر، تباين أعلى، ونمط عمى الألوان.'],
+    [/متصدر|ترتيب|الأوائل/, 'المتصدرون يظهرون في الرئيسية مرتبين بالنقاط. تقدر تخفي اسمك من الظهور من إعدادات حسابك.'],
+    [/سلام|هلا|مرحبا|اهلا|أهلا/, 'أهلًا بك في بوابة لجنة جودة الحياة. اسألني عن الدخول، النقاط، الكؤوس، الفرص، أو الاستفتاءات.'],
+    [/من انت|من أنت|muse|مساعد/, 'أنا مساعد البوابة، أجاوب على أسئلتك عن موقع لجنة جودة الحياة وأساعدك تتنقل فيه.']
+  ];
+  function answer(q){
+    for(var i=0;i<KB.length;i++)if(KB[i][0].test(q))return KB[i][1];
+    return 'أقدر أساعدك في ما يخص البوابة: الدخول، النقاط، الكؤوس، الفرص، الاستفتاءات، المقترحات، واللجان. جرّب تسأل عن واحد منها، أو راجع قيادة اللجنة لغير ذلك.';
+  }
+  function init(){
+    if(document.getElementById('museAssistantBtn'))return;
+    var btn=document.createElement('button');btn.id='museAssistantBtn';btn.type='button';btn.setAttribute('aria-label','مساعد البوابة');
+    btn.textContent='✦';
+    btn.style.cssText='position:fixed;bottom:92px;inset-inline-start:14px;z-index:80;width:48px;height:48px;border-radius:50%;border:1px solid var(--line,#ddd);background:#0a7d4f;color:#fff;font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.2);cursor:pointer';
+    document.body.appendChild(btn);
+    btn.onclick=function(){
+      if(document.getElementById('museAssistant'))return;
+      var dk=document.querySelector('.qol.dark');
+      var ov=document.createElement('div');ov.id='museAssistant';
+      ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998;display:flex;align-items:flex-end;justify-content:center';
+      ov.innerHTML='<div style="background:'+(dk?'#131916':'#fff')+';color:'+(dk?'#EDF3EF':'#111')+';border-radius:20px 20px 0 0;padding:18px;width:100%;max-width:480px;max-height:85vh;display:flex;flex-direction:column">'
+        +'<h3 style="margin:0 0 4px">✦ مساعد البوابة</h3><div style="font-size:13px;opacity:.75;margin-bottom:10px">اسألني عن الموقع: الدخول، النقاط، الفرص…</div>'
+        +'<div id="maLog" style="overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:140px"></div>'
+        +'<div style="display:flex;gap:8px;margin-top:12px"><input id="maInput" placeholder="اكتب سؤالك…" style="flex:1;padding:12px;border-radius:12px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit"><button id="maSend" style="padding:12px 18px;border:0;border-radius:12px;background:#0a7d4f;color:#fff;font-weight:700;cursor:pointer">إرسال</button></div>'
+        +'<button id="maClose" style="width:100%;padding:10px;margin-top:8px;border:0;background:none;color:inherit;cursor:pointer;opacity:.7">إغلاق</button></div>';
+      document.body.appendChild(ov);
+      var log=ov.querySelector('#maLog'),input=ov.querySelector('#maInput');
+      function bubble(text,me){
+        var d=document.createElement('div');
+        d.style.cssText='max-width:85%;padding:10px 14px;border-radius:16px;line-height:1.7;'+(me?'align-self:flex-start;background:#0a7d4f;color:#fff':'align-self:flex-end;background:rgba(128,128,128,.16)');
+        d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;
+      }
+      bubble('أهلًا! كيف أقدر أساعدك في البوابة اليوم؟');
+      function send(){var q=input.value.trim();if(!q)return;bubble(q,true);input.value='';setTimeout(function(){bubble(answer(q));},350);}
+      ov.querySelector('#maSend').onclick=send;
+      input.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
+      ov.querySelector('#maClose').onclick=function(){ov.remove();};
+      ov.onclick=function(e){if(e.target===ov)ov.remove();};
+      input.focus();
+    };
+  }
+  if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
+})();

@@ -200,3 +200,8 @@ body:has(.qol.dark) #qolSettingsBtn,body:has(.qol.dark) #museAssistantBtn{
  border:1px solid rgba(19,116,74,.22)!important;box-shadow:0 8px 28px rgba(13,84,54,.12),inset 0 1px 0 rgba(255,255,255,.7)!important}
 .qol:not(.dark) section{background:transparent!important;border:0!important;box-shadow:none!important}
 body:not(:has(.qol.dark)){background:#E7F0EA}
+.qol:not(.dark){--bg:#EDF3EF!important;--card:rgba(255,255,255,.68)!important;--line:rgba(19,80,52,.14)!important;--acc:#147A4D!important;--soft:#DCEEE3!important;
+ background:radial-gradient(760px 500px at 92% -6%,rgba(120,200,160,.22),transparent 62%),radial-gradient(620px 460px at -8% 108%,rgba(90,160,130,.16),transparent 62%),#EDF3EF!important}
+.qol:not(.dark) .m-card,.qol:not(.dark) .ipad-login-card,.qol:not(.dark) .m-tabbar,.qol:not(.dark) .s-tabbar{
+ background:rgba(255,255,255,.58)!important;border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 8px 28px rgba(20,70,45,.1),inset 0 1px 0 rgba(255,255,255,.85)!important}
+body:not(:has(.qol.dark)){background:#EDF3EF}

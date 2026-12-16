@@ -102,3 +102,5 @@ label[for="loginName"]::before{content:none!important}
 #qolSettingsBtn{display:flex;align-items:center;justify-content:center;color:var(--acc,#13744A);background:var(--soft,#e2f1e8);border:1px solid var(--line,#dde6e0)}
 #qolSettingsBtn svg{transition:transform .35s ease}
 #qolSettingsBtn:active svg{transform:rotate(60deg)}
+/* Settings follows dark mode */
+body:has(.qol.dark) #qolSettingsBtn{background:#15332A;color:#4CC38A;border-color:#26312B}

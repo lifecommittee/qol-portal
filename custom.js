@@ -346,7 +346,7 @@
     if(s.theme==='light')root.classList.remove('dark');
   }
   function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}apply();}
-  document.addEventListener('DOMContentLoaded',function(){
+  (function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)})(function(){
     apply();
     var btn=document.createElement('button');btn.id='qolSettingsBtn';btn.type='button';btn.setAttribute('aria-label','الإعدادات');btn.textContent='⚙';
     document.body.appendChild(btn);

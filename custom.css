@@ -65,3 +65,17 @@ label[for="loginName"]::before{content:"اسم المستخدم";font-size:13px;
 #memPoll>.m-card>div:first-child{font-size:15px}
 #memPoll .poll-opt{min-height:38px!important;font-size:14px!important}
 #dashboardShell[data-v]:not([data-v="home"]) #memPoll{display:none!important}
+/* Mobile-first polish */
+button:active,.m-card:active,.m-tab:active,.s-tab:active,#fTabs .f-tab:active{transform:scale(.97)}
+@media(max-width:680px){
+  #fTabs{grid-template-columns:repeat(2,1fr)!important;gap:10px!important}
+  #fTabs .sp-btn.f-tab{min-height:104px!important;padding:14px 6px 8px!important}
+  #memPoll{grid-template-columns:1fr}
+  .m-tab,.s-tab,.poll-opt,button{min-height:44px}
+  body{padding-bottom:76px}
+}
+label[for="loginName"]{font-size:13px!important;font-weight:600}
+label[for="loginName"]::before{content:none!important}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

@@ -185,3 +185,10 @@ body:has(.qol.dark) #qolSettingsBtn,body:has(.qol.dark) #museAssistantBtn{
 .qol.dark section,.qol.dark .m-card,.qol.dark .ipad-login-card{background:rgba(255,255,255,.09)!important;-webkit-backdrop-filter:blur(22px) saturate(180%)!important;backdrop-filter:blur(22px) saturate(180%)!important}
 .qol.dark section{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 #supOverview,.s-quick{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+/* Glass press/active state */
+#fTabs .f-tab:active,#fTabs .f-tab.sp-pri,.m-action:active,.m-action-primary{
+  background:rgba(47,191,113,.32)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);
+  border:1px solid rgba(255,255,255,.35)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 24px rgba(47,191,113,.25)!important;
+  color:inherit!important}

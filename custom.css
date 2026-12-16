@@ -1,6 +1,4 @@
-/* ملف التنسيقات المنفصل — عدّل أو أضف أي تصميم هنا بدون لمس index.html */
-
-/* السكرول الأخضر */
+/* Scrollbars */
 *{scrollbar-width:thin;scrollbar-color:#22c55e rgba(127,127,127,.08)}
 *::-webkit-scrollbar{width:10px;height:10px}
 *::-webkit-scrollbar-track{background:rgba(127,127,127,.08);border-radius:10px}
@@ -8,83 +6,30 @@
 *::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#86efac,#22c55e);background-clip:padding-box}
 *::-webkit-scrollbar-corner{background:transparent}
 *::-webkit-scrollbar-button{display:none}
-/* ملف التنسيقات المنفصل — عدّل أو أضف أي تصميم هنا بدون لمس index.html */
-
-/* السكرول الأخضر */
-*{scrollbar-width:thin;scrollbar-color:#22c55e rgba(127,127,127,.08)}
-*::-webkit-scrollbar{width:10px;height:10px}
-*::-webkit-scrollbar-track{background:rgba(127,127,127,.08);border-radius:10px}
-*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#4ade80,#16a34a);border-radius:10px;border:2px solid transparent;background-clip:padding-box}
-*::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#86efac,#22c55e);background-clip:padding-box}
-*::-webkit-scrollbar-corner{background:transparent}
-*::-webkit-scrollbar-button{display:none}
-
-/* توزيع الأيقونات والروابط شريط علوي على الكمبيوتر بدل القائمة الجانبية */
-@media (min-width: 681px) {
-  .ipad-shell {
-    flex-direction: column !important;
-  }
-  .ipad-sidebar {
-    width: 100% !important;
-    flex: none !important;
-    height: auto !important;
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 40 !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    flex-wrap: wrap !important;
-    gap: 12px 20px !important;
-    padding: 10px 24px !important;
-    border-inline-end: none !important;
-    border-bottom: 1px solid var(--line) !important;
-    overflow-y: visible !important;
-  }
-  .ipad-sidebar > div:first-child {
-    flex-direction: row !important;
-    align-items: center !important;
-    text-align: start !important;
-    gap: 12px !important;
-    padding: 0 !important;
-    border-bottom: none !important;
-  }
-  .ipad-sidebar > div:first-child > div:first-child {
-    width: auto !important;
-    padding: 6px 10px !important;
-    margin-bottom: 0 !important;
-    border-radius: 10px !important;
-  }
-  .ipad-sidebar > div:first-child img {
-    width: auto !important;
-    height: 34px !important;
-  }
-  .ipad-sidebar > div:first-child > div:nth-child(2) {
-    font-size: 16px !important;
-  }
-  .ipad-sidebar > div:first-child > div:nth-child(3) {
-    display: none !important;
-  }
-  .ipad-sidebar > div:nth-child(2) {
-    flex-direction: row !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 6px !important;
-  }
-  .ipad-sidebar .s-tab,
-  .ipad-sidebar .m-tab {
-    width: auto !important;
-    min-height: 40px !important;
-    padding: 0 14px !important;
-    gap: 8px !important;
-    font-size: 14px !important;
-    white-space: nowrap !important;
-  }
-  .m-tab:hover svg,
-  .s-tab:hover svg {
-    transform: translateY(-2px) scale(1.08) !important;
-  }
-  .ipad-main {
-    padding: 24px 32px 44px !important;
-  }
+/* Existing desktop navigation */
+@media(min-width:681px){
+.ipad-shell{flex-direction:column!important}
+.ipad-sidebar{width:100%!important;flex:none!important;height:auto!important;position:sticky!important;top:0!important;z-index:40!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:12px 20px!important;padding:10px 24px!important;border-inline-end:none!important;border-bottom:1px solid var(--line)!important;overflow-y:visible!important}
+.ipad-sidebar>div:first-child{flex-direction:row!important;align-items:center!important;text-align:start!important;gap:12px!important;padding:0!important;border-bottom:none!important}
+.ipad-sidebar>div:first-child>div:first-child{width:auto!important;padding:6px 10px!important;margin-bottom:0!important;border-radius:10px!important}
+.ipad-sidebar>div:first-child img{width:auto!important;height:34px!important}
+.ipad-sidebar>div:first-child>div:nth-child(2){font-size:16px!important}
+.ipad-sidebar>div:first-child>div:nth-child(3){display:none!important}
+.ipad-sidebar>div:nth-child(2){flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important}
+.ipad-sidebar .s-tab,.ipad-sidebar .m-tab{width:auto!important;min-height:40px!important;padding:0 14px!important;gap:8px!important;font-size:14px!important;white-space:nowrap!important}
+.m-tab:hover svg,.s-tab:hover svg{transform:translateY(-2px) scale(1.08)!important}
+.ipad-main{padding:24px 32px 44px!important}
+}
+/* Leadership icon tiles: desktop only */
+@media(min-width:1024px){
+#supervisorShell>.ipad-sidebar{position:relative!important;top:auto!important;width:calc(100% - 64px)!important;margin:24px 32px 0!important;padding:20px!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important;border:1px solid var(--line)!important;border-radius:22px;background:var(--card);overflow:visible!important}
+#supervisorShell>.ipad-sidebar>div:first-child{justify-content:center!important;flex-wrap:wrap!important;padding-bottom:16px!important;border-bottom:1px solid var(--line)!important}
+#supervisorShell>.ipad-sidebar>div:nth-child(2){display:grid!important;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px!important;align-items:stretch!important;width:100%}
+#supervisorShell>.ipad-sidebar .s-tab{box-sizing:border-box;width:100%!important;min-height:126px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:12px!important;padding:18px 12px!important;border:1px solid var(--line)!important;border-radius:18px!important;background:var(--bg);color:var(--fg);text-align:center;white-space:normal!important;text-decoration:none;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+#supervisorShell>.ipad-sidebar .s-tab svg{box-sizing:content-box;width:30px!important;height:30px!important;padding:12px;border-radius:16px;background:var(--soft);color:var(--acc)}
+#supervisorShell>.ipad-sidebar .s-tab:hover{transform:translateY(-4px);border-color:var(--acc)!important;box-shadow:0 10px 24px rgba(0,0,0,.1)}
+#supervisorShell>.ipad-sidebar .s-tab:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+#supervisorShell>.ipad-sidebar .s-tab.active-nav,#supervisorShell>.ipad-sidebar .s-tab.on,#supervisorShell>.ipad-sidebar .s-tab.active,#supervisorShell>.ipad-sidebar .s-tab[aria-selected=true]{background:var(--soft)!important;color:var(--acc)!important;border-color:var(--acc)!important}
+#supervisorShell>.ipad-sidebar>div[aria-hidden=true]{display:none!important}
+#supervisorShell>.s-tabbar{display:none!important}
 }

@@ -209,7 +209,7 @@ body:not(:has(.qol.dark)){background:#EDF3EF}
 #fTabs .f-tab,.m-action,.m-tab,.s-tab{position:relative;overflow:hidden}
 #fTabs .f-tab.sp-pri::before{content:""}
 @keyframes qolShine{from{transform:translateX(160%) skewX(-18deg)}to{transform:translateX(-260%) skewX(-18deg)}}
-#fTabs .f-tab:active::after,.m-action:active::after,.m-tab:active::after,.s-tab:active::after{
+.m-action:active::after,.m-tab:active::after,.s-tab:active::after{
  content:"";position:absolute;top:0;bottom:0;width:45%;left:0;pointer-events:none;
  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
  animation:qolShine .65s ease}

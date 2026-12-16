@@ -354,7 +354,7 @@
       var ov=document.createElement('div');
       ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998;display:flex;align-items:flex-end;justify-content:center';
       function row(id,label,checked){return '<label style="display:flex;justify-content:space-between;align-items:center;padding:14px 2px;border-bottom:1px solid rgba(128,128,128,.25);font-size:16px">'+label+'<input type="checkbox" id="'+id+'" '+(checked?'checked':'')+' style="width:24px;height:24px"></label>'}
-      ov.innerHTML='<div style="background:var(--card,#fff);color:var(--fg,#111);border-radius:20px 20px 0 0;padding:20px;width:100%;max-width:460px"><h3 style="margin:0 0 8px">الإعدادات</h3>'
+      var dk=document.querySelector('.qol.dark');ov.innerHTML='<div style="background:'+(dk?'#131916':'#fff')+';color:'+(dk?'#EDF3EF':'#111')+';border-radius:20px 20px 0 0;padding:20px;width:100%;max-width:460px"><h3 style="margin:0 0 8px">الإعدادات</h3>'
         +row('setDark','الوضع الليلي',s.theme==='dark'||document.querySelector('.qol.dark'))
         +row('setMotion','تقليل الحركة',s.motion)
         +row('setLarge','خط أكبر',s.large)

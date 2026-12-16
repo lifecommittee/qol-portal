@@ -59,9 +59,9 @@ html body .ipad-sidebar>div:first-child{animation:sbBrand linear both!important;
 #loginName::placeholder,#cuU::placeholder{color:transparent!important;opacity:0!important}
 label[for="loginName"]{font-size:0!important}
 label[for="loginName"]::before{content:"اسم المستخدم";font-size:13px;font-weight:600}
-/* Member poll: small square cards, home page only */
-#memPoll{display:flex;flex-wrap:wrap;gap:12px}
-#memPoll>.m-card{width:210px;height:210px;box-sizing:border-box!important;margin:0 0 14px!important;padding:12px!important;gap:6px!important;overflow:auto;font-size:12px;border-radius:14px}
-#memPoll>.m-card>div:first-child{font-size:13px}
-#memPoll .poll-opt{min-height:30px!important;padding:4px 8px!important;font-size:12px!important}
+/* Member poll: card matching the home cards, home page only */
+#memPoll{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+#memPoll>.m-card{margin:0 0 14px!important;padding:16px 18px!important;gap:8px!important}
+#memPoll>.m-card>div:first-child{font-size:15px}
+#memPoll .poll-opt{min-height:38px!important;font-size:14px!important}
 #dashboardShell[data-v]:not([data-v="home"]) #memPoll{display:none!important}

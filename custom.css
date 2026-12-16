@@ -39,3 +39,7 @@
 #fTabs [data-tab="set"]::after{mask-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h8M18 7h2M4 17h2M12 17h8'/><circle cx='15' cy='7' r='2.5'/><circle cx='9' cy='17' r='2.5'/></svg>")}
 #fTabs [data-tab="rep"]::after{mask-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M6 3h9l4 4v14H6zM14 3v5h5M9 17v-3M12 17v-6M15 17v-2'/></svg>")}
 #fTabs [data-tab="trash"]::after{mask-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5'/></svg>")}
+/* Hide username example hints (login and credentials dialog) */
+#loginName::placeholder,#cuU::placeholder{color:transparent!important;opacity:0!important}
+label[for="loginName"]{font-size:0!important}
+label[for="loginName"]::before{content:"اسم المستخدم";font-size:13px;font-weight:600}

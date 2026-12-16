@@ -164,3 +164,8 @@ body:has(.qol.dark){background:#0A0E0C}
 input,select,textarea{font-size:16px!important}
 #museAssistant *{box-sizing:border-box}
 #maLog div{word-break:break-word}
+/* Harmonized dark palette */
+.qol.dark{--bg:#0B100D!important;--card:#141A16!important;--fg:#E8F0EA!important;--mut:#9DB3A4!important;--line:#243028!important;--acc:#2FBF71!important;--soft:#173325!important;--on:#04120A!important}
+body:has(.qol.dark){background:#0B100D}
+body:has(.qol.dark) #qolSettingsBtn{background:#173325;color:#2FBF71;border-color:#243028}
+body:has(.qol.dark) .ecg-trace,body:has(.qol.dark) .ecg-heart-path{stroke:#2FBF71}

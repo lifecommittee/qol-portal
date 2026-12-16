@@ -141,3 +141,4 @@ body:has(.qol.dark) .ecg-heart-path{stroke:#4CC38A}
 body:has(.qol-colorblind) .ecg-trace,body:has(.qol-colorblind) .ecg-heart-path{stroke:#0072B2}
 body:has(.qol-reduced-motion) .ecg-loader *{animation:none!important}
 body:has(.qol-reduced-motion) .ecg-trace,body:has(.qol-reduced-motion) .ecg-heart-path{stroke-dashoffset:0!important}
+.qol.dark .logo-dark{filter:brightness(0) invert(1)}

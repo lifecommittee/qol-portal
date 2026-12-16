@@ -404,7 +404,7 @@ var shapes=[
       var ov=document.createElement('div');ov.id='ecgLoader';ov.className='ecg-loader active';
       ov.innerHTML='<div class="ecg-svg-wrap"><svg viewBox="0 0 340 110" width="100%" height="110" fill="none" style="overflow:visible">'
         +'<path class="ecg-trace" d="M 10,58 L 58,58 L 68,46 L 78,72 L 90,14 L 104,96 L 116,42 L 126,66 L 134,58 L 166,58 L 176,46 L 186,72 L 198,14 L 212,96 L 224,42 L 234,66 L 242,58 L 260,58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
-        +'<path class="ecg-heart-path" d="M 278,42 C 278,34 268,28 260,33 C 252,38 253,50 262,59 L 278,74 L 294,59 C 303,50 304,38 296,33 C 288,28 278,34 278,42 Z" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        +shape+'</svg>'
         +'<div style="font-size:15px;font-weight:600;opacity:.75">جاري تحضير لوحتك...</div></div>';
       document.body.appendChild(ov);
       requestAnimationFrame(function(){requestAnimationFrame(function(){ov.classList.add('animate');});});

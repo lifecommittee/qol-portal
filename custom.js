@@ -452,7 +452,7 @@ setTimeout(apply,800);})();
     body.addEventListener('click',function(e){
       if(e.target.closest('button,select,input,a'))return;
       var tr=e.target.closest('tr');if(!tr)return;
-      var cells=[].map.call(tr.querySelectorAll('td'),function(td){return td.textContent.trim();});
+      var cells=[].map.call(tr.querySelectorAll('td'),function(td){var sel=td.querySelector('select');return sel?sel.value:td.textContent.trim();});
       var name=cells[0]||'عضو';
       var ov=document.createElement('div');
       ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9998;display:flex;align-items:flex-end;justify-content:center';
@@ -465,7 +465,7 @@ setTimeout(apply,800);})();
       ov.querySelector('#mpClose').onclick=function(){ov.remove();};
       ov.onclick=function(ev){if(ev.target===ov)ov.remove();};
       var labels=['العضو','اللجنة الفرعية','الدور','الحالة','النقاط'];
-      var html=cells.slice(0,5).map(function(c,i){return c?'<div><b>'+labels[i]+':</b> '+c+'</div>':'';}).join('');
+      var html=cells.slice(1,5).map(function(c,i){return c?'<div style="display:inline-block;margin:4px;padding:8px 12px;border-radius:12px;background:rgba(128,128,128,.14)"><b>'+labels[i+1]+':</b> '+c+'</div>':'';}).join('');
       ov.querySelector('#mpBody').innerHTML=html||'لا توجد بيانات';
       if(window.QOL&&QOL.directory){QOL.directory().then(function(r){
         if(!r||!r.data)return;
@@ -476,4 +476,26 @@ setTimeout(apply,800);})();
   }
   if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
   setTimeout(init,1000);
+})();
+
+/* Confirm delete/freeze + member counter + empty state */
+(function(){
+  document.addEventListener('click',function(e){
+    var del=e.target.closest('.hr-del-btn');
+    if(del&&!del.dataset.confirmed){e.preventDefault();e.stopImmediatePropagation();
+      if(confirm('حذف هذا العضو؟ سيُنقل إلى المحذوفين ويمكن استرجاعه خلال 30 يومًا.')){del.dataset.confirmed='1';del.click();setTimeout(function(){delete del.dataset.confirmed;},500);}
+      return;}
+    var tog=e.target.closest('.hr-toggle-btn');
+    if(tog&&/تجميد/.test(tog.textContent)&&!tog.dataset.confirmed){e.preventDefault();e.stopImmediatePropagation();
+      if(confirm('تجميد العضو؟ لن يستطيع التصويت أو إضافة مقترحات حتى يُفعَّل من جديد.')){tog.dataset.confirmed='1';tog.click();setTimeout(function(){delete tog.dataset.confirmed;},500);}}
+  },true);
+  function counter(){
+    var body=document.getElementById('hrTableBody');if(!body)return;
+    var n=body.querySelectorAll('tr').length;
+    var el=document.getElementById('hrCounter');
+    if(!el){el=document.createElement('div');el.id='hrCounter';el.style.cssText='font-size:13px;opacity:.75';
+      var s=document.getElementById('hrSearchInput');if(s)s.parentNode.appendChild(el);}
+    el.textContent=n?('العدد: '+n+' عضوًا'):'لا نتائج مطابقة لبحثك — جرّب اسمًا آخر.';
+  }
+  setInterval(counter,1500);
 })();

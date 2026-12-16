@@ -145,3 +145,9 @@ body:has(.qol-reduced-motion) .ecg-trace,body:has(.qol-reduced-motion) .ecg-hear
 html,body{background:#F4F7F5}
 body:has(.qol.dark){background:#0A0E0C}
 @media(max-width:680px){body{padding-bottom:0}}
+/* Login page fills the full screen height on mobile */
+@media(max-width:900px){
+  #loginScreen{min-height:100dvh!important;align-items:stretch!important;padding:0!important}
+  .ipad-login-card{flex:1;display:flex;flex-direction:column;min-height:100dvh;border-radius:0!important}
+  .ipad-login-form-pane{flex:1;display:flex;flex-direction:column;justify-content:center}
+}

@@ -169,3 +169,15 @@ input,select,textarea{font-size:16px!important}
 body:has(.qol.dark){background:#0B100D}
 body:has(.qol.dark) #qolSettingsBtn{background:#173325;color:#2FBF71;border-color:#243028}
 body:has(.qol.dark) .ecg-trace,body:has(.qol.dark) .ecg-heart-path{stroke:#2FBF71}
+/* iPhone-style glass in dark mode */
+.qol.dark{background:radial-gradient(900px 600px at 85% -10%,#14532d55,transparent 60%),radial-gradient(700px 500px at 0% 110%,#0f766e44,transparent 60%),#0B100D!important}
+.qol.dark section,.qol.dark .m-card,.qol.dark .ipad-login-card,.qol.dark .m-tabbar,.qol.dark .s-tabbar{
+  background:rgba(255,255,255,.06)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+.qol.dark input,.qol.dark select,.qol.dark textarea{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.14)!important}
+body:has(.qol.dark) #qolSettingsBtn,body:has(.qol.dark) #museAssistantBtn{
+  background:rgba(255,255,255,.1)!important;-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  border:1px solid rgba(255,255,255,.18)!important}

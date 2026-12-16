@@ -99,3 +99,6 @@ label[for="loginName"]::before{content:none!important}
 .qol-ecg .base{stroke:rgba(120,160,140,.25);stroke-dasharray:none;animation:none;filter:none}
 @keyframes qolEcg{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
 .mpulse .p1{stroke-dasharray:90 510;animation:qolEcg 2.4s linear infinite}
+#qolSettingsBtn{display:flex;align-items:center;justify-content:center;color:var(--acc,#13744A);background:var(--soft,#e2f1e8);border:1px solid var(--line,#dde6e0)}
+#qolSettingsBtn svg{transition:transform .35s ease}
+#qolSettingsBtn:active svg{transform:rotate(60deg)}

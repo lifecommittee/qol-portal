@@ -1,0 +1,290 @@
+/* =====================================================================
+   QOL Portal — Supabase linking layer (custom.js)
+   لوحة أعضاء لجنة جودة الحياة
+
+   How to include (in index.html, before </body>, in this order):
+     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+     <script src="custom.js"></script>
+
+   The first tag exposes the global `supabase` object; this file then
+   exposes `window.QOL`. No build step, works on GitHub Pages.
+
+   Error convention: EVERY QOL function resolves to { data, error }.
+   - data: the result (or null on failure)
+   - error: null on success, otherwise an Arabic message string
+     ready to show in the UI (e.g. in #loginError or a toast).
+   Nothing throws. Check `if (error) showToast(error)`.
+
+   SECURITY: SUPABASE_ANON_KEY below is the public "anon" key. It is
+   safe to ship in the page because Row Level Security decides what
+   each signed-in user may read/write. NEVER put the service_role
+   key here — it bypasses RLS completely.
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var SUPABASE_URL = 'https://ipondoqbrhobwqquvzfn.supabase.co';
+
+  // ⚠️ الصق هنا مفتاح anon العام من:
+  // Supabase Dashboard > Project Settings > API Keys > anon public
+  var SUPABASE_ANON_KEY = 'sb_publishable_0PS7c3_Qo-gLDwbTt1InZA_VLdZLaXf';
+
+  // Login form usernames map to synthetic emails: username@qol.example
+  // (accounts are created manually by leadership with that email).
+  var EMAIL_DOMAIN = 'qol.example';
+
+  if (!window.supabase || !window.supabase.createClient) {
+    console.error('[QOL] مكتبة Supabase غير محمّلة. أضف وسم السكربت قبل custom.js');
+    window.QOL = { ready: false };
+    return;
+  }
+  if (SUPABASE_ANON_KEY === 'sb_publishable_0PS7c3_Qo-gLDwbTt1InZA_VLdZLaXf') {
+    console.warn('[QOL] لم يُلصق مفتاح anon بعد — عدّل SUPABASE_ANON_KEY في custom.js');
+  }
+
+  var supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  /* ---------- Arabic error mapping ---------- */
+  function arabicError(err) {
+    if (!err) return null;
+    var msg = String(err.message || err || '');
+    var code = String(err.code || '');
+
+    if (/invalid login credentials/i.test(msg)) return 'اسم المستخدم أو كلمة المرور غير صحيحة';
+    if (/email not confirmed/i.test(msg)) return 'الحساب غير مفعّل بعد — راجع القيادة';
+    if (/user not found/i.test(msg)) return 'لا يوجد حساب بهذا الاسم';
+    if (/rate limit|too many requests|over_request_rate_limit/i.test(msg) || code === 'over_request_rate_limit')
+      return 'محاولات كثيرة — انتظر قليلًا ثم حاول مرة أخرى';
+    if (/points rate limit/i.test(msg)) return 'وصلت حد منح النقاط لهذه الساعة (300 عملية)';
+    if (/cannot award points to yourself/i.test(msg)) return 'لا يمكنك منح نقاط لنفسك';
+    if (/poll is closed/i.test(msg)) return 'هذا الاستفتاء مغلق';
+    if (/option_index out of range/i.test(msg)) return 'خيار غير صالح في الاستفتاء';
+    if (/leadership only/i.test(msg)) return 'هذه الصلاحية للقيادة فقط';
+    if (/only leadership can change/i.test(msg)) return 'تغيير الدور أو اللجنة من صلاحيات القيادة فقط';
+    if (/members can only change/i.test(msg)) return 'يمكنك تعديل خيارات الظهور فقط';
+    if (code === '23505' || /duplicate key|already exists/i.test(msg)) return 'هذا العنصر موجود مسبقًا';
+    if (code === '23503' || /foreign key/i.test(msg)) return 'العنصر المرتبط غير موجود';
+    if (code === '23514' || /check constraint/i.test(msg)) return 'قيمة غير صالحة — راجع الحقول';
+    if (code === '42501' || /row-level security|permission denied/i.test(msg))
+      return 'ليس لديك صلاحية لهذا الإجراء';
+    if (/failed to fetch|networkerror|load failed/i.test(msg)) return 'تعذّر الاتصال بالخادم — تحقق من الإنترنت';
+    if (/jwt|session/i.test(msg)) return 'انتهت الجلسة — سجّل الدخول مرة أخرى';
+    return 'حدث خطأ غير متوقع، حاول مرة أخرى';
+  }
+
+  function ok(data) { return { data: data, error: null }; }
+  function fail(err) { return { data: null, error: arabicError(err) }; }
+
+  function usernameToEmail(username) {
+    var u = String(username || '').trim().toLowerCase();
+    if (u.indexOf('@') !== -1) return u; // already an email
+    return u + '@' + EMAIL_DOMAIN;
+  }
+
+  /* ---------- Session / profile ---------- */
+
+  // Returns { profile, member, role } or { data: null, error }.
+  async function fetchProfileAndMember(userId) {
+    var p = await supabase.from('profiles').select('*').eq('id', userId).maybeSingle();
+    if (p.error) return fail(p.error);
+    if (!p.data) return { data: null, error: 'لا يوجد ملف لهذا الحساب — راجع القيادة' };
+    if (!p.data.is_active) {
+      await supabase.auth.signOut();
+      return { data: null, error: 'هذا الحساب موقوف — راجع القيادة' };
+    }
+    var m = await supabase.from('members').select('*').eq('profile_id', userId).maybeSingle();
+    if (m.error) return fail(m.error);
+    return ok({ profile: p.data, member: m.data || null, role: p.data.role });
+  }
+
+  async function login(username, password) {
+    try {
+      var res = await supabase.auth.signInWithPassword({
+        email: usernameToEmail(username),
+        password: String(password || '')
+      });
+      if (res.error) return fail(res.error);
+      return await fetchProfileAndMember(res.data.user.id);
+    } catch (e) { return fail(e); }
+  }
+
+  async function logout() {
+    try {
+      var res = await supabase.auth.signOut();
+      return res.error ? fail(res.error) : ok(true);
+    } catch (e) { return fail(e); }
+  }
+
+  // Current signed-in profile+member, or data:null if signed out.
+  async function currentProfile() {
+    try {
+      var s = await supabase.auth.getSession();
+      if (s.error) return fail(s.error);
+      if (!s.data.session) return ok(null);
+      return await fetchProfileAndMember(s.data.session.user.id);
+    } catch (e) { return fail(e); }
+  }
+
+  async function myMember() {
+    var cur = await currentProfile();
+    if (cur.error) return cur;
+    return ok(cur.data ? cur.data.member : null);
+  }
+
+  /* ---------- Reads ---------- */
+
+  // Sum of my points_ledger rows. data = number.
+  async function myPoints() {
+    try {
+      var me = await myMember();
+      if (me.error) return me;
+      if (!me.data) return { data: null, error: 'لا يوجد سجل عضو مرتبط بحسابك' };
+      var res = await supabase.from('points_ledger').select('delta').eq('member_id', me.data.id);
+      if (res.error) return fail(res.error);
+      var total = res.data.reduce(function (sum, r) { return sum + r.delta; }, 0);
+      return ok(total);
+    } catch (e) { return fail(e); }
+  }
+
+  // data = [{ member_id, name, committee_id, total_points }] sorted desc.
+  async function leaderboard(limit) {
+    try {
+      var res = await supabase.from('leaderboard').select('*')
+        .order('total_points', { ascending: false })
+        .limit(limit || 100);
+      return res.error ? fail(res.error) : ok(res.data);
+    } catch (e) { return fail(e); }
+  }
+
+  // data = [{ id, name, title, committee_id }] (opt-in members only).
+  async function directory() {
+    try {
+      var res = await supabase.from('member_directory').select('*').order('name');
+      return res.error ? fail(res.error) : ok(res.data);
+    } catch (e) { return fail(e); }
+  }
+
+  // RLS already filters: general + my committee (staff see all).
+  async function announcements() {
+    try {
+      var res = await supabase.from('announcements').select('*')
+        .order('created_at', { ascending: false }).limit(50);
+      return res.error ? fail(res.error) : ok(res.data);
+    } catch (e) { return fail(e); }
+  }
+
+  async function polls() {
+    try {
+      var res = await supabase.from('polls').select('*')
+        .order('created_at', { ascending: false }).limit(50);
+      return res.error ? fail(res.error) : ok(res.data);
+    } catch (e) { return fail(e); }
+  }
+
+  async function opportunities() {
+    try {
+      var res = await supabase.from('opportunities').select('*')
+        .eq('closed', false)
+        .order('created_at', { ascending: false }).limit(50);
+      return res.error ? fail(res.error) : ok(res.data);
+    } catch (e) { return fail(e); }
+  }
+
+  /* ---------- Writes (RLS enforces who may do what) ---------- */
+
+  // Staff only, member must be in scope, no self-awards, 300/hour cap.
+  async function awardPoints(memberId, delta, reason) {
+    try {
+      var d = parseInt(delta, 10);
+      if (!memberId || !d || d < -500 || d > 500)
+        return { data: null, error: 'النقاط يجب أن تكون بين -500 و500 ولا تساوي صفرًا' };
+      var res = await supabase.from('points_ledger')
+        .insert({ member_id: memberId, delta: d, reason: String(reason || '').trim() })
+        .select().single();
+      return res.error ? fail(res.error) : ok(res.data);
+    } catch (e) { return fail(e); }
+  }
+
+  async function awardTrophy(memberId, trophyId, season) {
+    try {
+      var res = await supabase.from('trophy_awards')
+        .insert({ member_id: memberId, trophy_id: trophyId, season: String(season || '').trim() })
+        .select().single();
+      return res.error ? fail(res.error) : ok(res.data);
+    } catch (e) { return fail(e); }
+  }
+
+  // submitSuggestion({ title, description, anonymous })
+  async function submitSuggestion(input) {
+    try {
+      input = input || {};
+      var res = await supabase.from('suggestions').insert({
+        title: String(input.title || '').trim(),
+        description: String(input.description || '').trim(),
+        anonymous: !!input.anonymous
+      }).select().single();
+      return res.error ? fail(res.error) : ok(res.data);
+    } catch (e) { return fail(e); }
+  }
+
+  // Public visitor box. NOTE: no .select() after insert — anon has no
+  // read policy on guest_suggestions, so returning the row would fail.
+  // Add CAPTCHA (Turnstile) before advertising this form.
+  async function submitGuestSuggestion(body, contact) {
+    try {
+      var res = await supabase.from('guest_suggestions').insert({
+        body: String(body || '').trim(),
+        contact: contact ? String(contact).trim() : null
+      });
+      return res.error ? fail(res.error) : ok(true);
+    } catch (e) { return fail(e); }
+  }
+
+  // One vote per member; voting again changes the choice (upsert).
+  async function vote(pollId, optionIndex) {
+    try {
+      var s = await supabase.auth.getSession();
+      if (s.error) return fail(s.error);
+      if (!s.data.session) return { data: null, error: 'سجّل الدخول أولًا للتصويت' };
+      var res = await supabase.from('poll_votes').upsert(
+        { poll_id: pollId, voter_id: s.data.session.user.id, option_index: optionIndex },
+        { onConflict: 'poll_id,voter_id' }
+      ).select().single();
+      return res.error ? fail(res.error) : ok(res.data);
+    } catch (e) { return fail(e); }
+  }
+
+  async function expressInterest(opportunityId) {
+    try {
+      var me = await myMember();
+      if (me.error) return me;
+      if (!me.data) return { data: null, error: 'لا يوجد سجل عضو مرتبط بحسابك' };
+      var res = await supabase.from('opportunity_interest')
+        .insert({ opportunity_id: opportunityId, member_id: me.data.id })
+        .select().single();
+      if (res.error && res.error.code === '23505') return ok(true); // already interested
+      return res.error ? fail(res.error) : ok(res.data);
+    } catch (e) { return fail(e); }
+  }
+
+  window.QOL = {
+    ready: true,
+    supabase: supabase,
+    login: login,
+    logout: logout,
+    currentProfile: currentProfile,
+    myMember: myMember,
+    myPoints: myPoints,
+    leaderboard: leaderboard,
+    directory: directory,
+    announcements: announcements,
+    polls: polls,
+    opportunities: opportunities,
+    awardPoints: awardPoints,
+    awardTrophy: awardTrophy,
+    submitSuggestion: submitSuggestion,
+    submitGuestSuggestion: submitGuestSuggestion,
+    vote: vote,
+    expressInterest: expressInterest
+  };
+})();

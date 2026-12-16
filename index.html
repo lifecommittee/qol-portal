@@ -1402,7 +1402,7 @@ body{overflow-x:clip}
   if (loginThemeBtn) loginThemeBtn.addEventListener('click', toggleTheme);
   if (supThemeBtn) supThemeBtn.addEventListener('click', toggleTheme);
 
-  loginForm.addEventListener('submit', (e) => {
+  loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const nameVal = loginName.value.trim();
     const passVal = loginPass.value.trim();
@@ -1410,6 +1410,23 @@ body{overflow-x:clip}
       loginError.textContent = 'يرجى إدخال اسم العضو وكلمة المرور';
       loginError.style.display = 'block';
       return;
+    }
+    if (window.QOL && window.QOL.login) {
+      try {
+        const res = await window.QOL.login(nameVal, passVal);
+        if (res && !res.error && res.data && res.data.profile) {
+          const prof = res.data.profile, mem = res.data.member;
+          state.user = (mem && mem.name) || prof.full_name || prof.username;
+          state.role = prof.role === 'member' ? 'member' : 'supervisor';
+          state.sUser = prof.role === 'member' ? null : prof.username;
+          state.supKey = null;
+          window.QOL_PROFILE = prof; window.QOL_MEMBER = mem;
+          loginError.style.display = 'none';
+          saveState(); applyAuth();
+          showToast('مرحبًا بك، ' + state.user);
+          return;
+        }
+      } catch (err) { /* fall through to local login during transition */ }
     }
     if (Date.now() < lockUntil) { loginError.textContent = 'محاولات كثيرة، انتظر نصف دقيقة ثم أعد المحاولة'; loginError.style.display = 'block'; return; }
     const fail = () => { failN++; if (failN >= 5) { lockUntil = Date.now() + 30000; failN = 0; } loginError.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة'; loginError.style.display = 'block'; };
@@ -3696,5 +3713,8 @@ body{overflow-x:clip}
 })();
 
 
-</script></body>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="custom.js"></script>
+</body>
 </html>

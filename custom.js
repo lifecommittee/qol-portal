@@ -99,12 +99,33 @@
 
   async function login(username, password) {
     try {
+      var email = usernameToEmail(username);
+      try { var r = await supabase.rpc('login_email', { p_username: String(username||'').trim().toLowerCase() }); if (r && r.data) email = r.data; } catch (e) {}
       var res = await supabase.auth.signInWithPassword({
-        email: usernameToEmail(username),
+        email: email,
         password: String(password || '')
       });
       if (res.error) return fail(res.error);
       return await fetchProfileAndMember(res.data.user.id);
+    } catch (e) { return fail(e); }
+  }
+
+
+  // First-login setup: set own password + personal username.
+  async function setupAccount(newPassword, newUsername) {
+    try {
+      var s = await supabase.auth.getSession();
+      if (!s.data.session) return { data: null, error: 'انتهت الجلسة — سجّل الدخول مرة أخرى' };
+      var uid = s.data.session.user.id;
+      var uname = String(newUsername || '').trim().toLowerCase();
+      if (uname && !/^[a-z0-9_.]{3,24}$/.test(uname)) return { data: null, error: 'اسم المستخدم: حروف إنجليزية وأرقام و . _ فقط، من 3 إلى 24' };
+      if (newPassword && String(newPassword).length < 8) return { data: null, error: 'كلمة المرور 8 أحرف على الأقل' };
+      if (newPassword) { var u = await supabase.auth.updateUser({ password: newPassword }); if (u.error) return fail(u.error); }
+      var patch = { must_change_password: false };
+      if (uname) patch.username = uname;
+      var res = await supabase.from('profiles').update(patch).eq('id', uid).select().single();
+      if (res.error) return fail(res.error);
+      return ok(res.data);
     } catch (e) { return fail(e); }
   }
 
@@ -293,6 +314,7 @@
     supabase: supabase,
     login: login,
     logout: logout,
+    setupAccount: setupAccount,
     currentProfile: currentProfile,
     myMember: myMember,
     myPoints: myPoints,

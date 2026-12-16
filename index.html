@@ -1453,6 +1453,23 @@ body{overflow-x:clip}
     logAct('دخول', state.role === 'supervisor' ? 'تسجيل دخول مشرف' : 'تسجيل دخول عضو');
     saveState(); applyAuth();
     showToast('مرحبًا بك، ' + state.user);
+    if (prof.must_change_password) {
+      const ov=document.createElement('div'); ov.id='setupOverlay';
+      ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+      ov.innerHTML='<div style="background:var(--card,#fff);color:inherit;border-radius:16px;padding:22px;max-width:380px;width:100%"><h3 style="margin:0 0 6px">أهلًا بك 👋</h3><p style="margin:0 0 14px;opacity:.8">هذا أول دخول لك. اضبط كلمة مرور خاصة بك، واختر اسم مستخدم شخصي تدخل به بعد اليوم.</p><label>اسم المستخدم الجديد<input id="setupUser" dir="ltr" placeholder="مثال: ahmed.qol" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"></label><label>كلمة المرور الجديدة<input id="setupPass" type="password" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"></label><label>تأكيد كلمة المرور<input id="setupPass2" type="password" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"></label><div id="setupErr" style="color:#c0392b;min-height:20px"></div><button id="setupSave" style="width:100%;padding:12px;border:0;border-radius:10px;background:#0a7d4f;color:#fff;font-weight:700;cursor:pointer">حفظ والمتابعة</button><button id="setupLater" style="width:100%;padding:10px;border:0;background:none;cursor:pointer;opacity:.7">لاحقًا</button></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('#setupLater').onclick=()=>ov.remove();
+      ov.querySelector('#setupSave').onclick=async()=>{
+        const u=ov.querySelector('#setupUser').value.trim(), pw=ov.querySelector('#setupPass').value, pw2=ov.querySelector('#setupPass2').value, err=ov.querySelector('#setupErr');
+        if(!u){err.textContent='اختر اسم مستخدم';return;}
+        if(pw.length<8){err.textContent='كلمة المرور 8 أحرف على الأقل';return;}
+        if(pw!==pw2){err.textContent='كلمتا المرور غير متطابقتين';return;}
+        const r=await window.QOL.setupAccount(pw,u);
+        if(r.error){err.textContent=r.error;return;}
+        window.QOL_PROFILE=r.data; ov.remove(); showToast('تم ضبط حسابك — دخولك القادم باسم: '+u);
+      };
+    }
+
   });
 
   /* ---------- guest interface (Founding Day) ---------- */

@@ -11,55 +11,6 @@
 <meta name="claude:search" content="بوابة أعضاء لجنة طلابية: دخول بمقولات افتتاحية، لوحة عضو بالنصائح والإعلانات والفرص وميداليات متحركة وكأس سري بالمادة المظلمة والنجوم وكؤوس موسمية مثل رمضان، وبوابة مشرفين وقيادة وقادة لجان. Member portal, gamified achievements, seasonal trophies, admin dashboard.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
 <style>
-  /* Desktop motion overrides */
-@media (min-width: 1024px)
-  and (hover: hover)
-  and (pointer: fine)
-  and (prefers-reduced-motion: no-preference) {
-
-  /* Achievement cards */
-  #achGrid > *,
-  .v-enter #achGrid > * {
-    animation: qFadeUp 0.5s ease backwards;
-    animation-delay: calc(var(--i, 0) * 45ms);
-  }
-
-  /* Opportunities */
-  #memOppList > *,
-  .v-enter #memOppList > * {
-    animation: qFadeUp 0.5s ease backwards;
-  }
-
-  /* Progress bars */
-  .bar-g,
-  .v-enter .bar-g {
-    animation: barGrow 1s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-    transform-origin: right;
-  }
-
-  /* Restore glow on locked gold medals */
-  .m-medal.mx-gold.mx-off {
-    animation: mxGold 2.4s ease-in-out infinite;
-  }
-
-  /* Restore glow on locked platinum medals */
-  .m-medal.mx-plat.mx-off {
-    animation: mxPlatGlow 2.2s ease-in-out infinite;
-  }
-
-  /* Restore sparkle layers on locked medals */
-  .m-medal.mx-silver.mx-off::after,
-  .m-medal.mx-gold.mx-off::after {
-    display: block;
-    animation: mxTw 2s ease-in-out infinite;
-  }
-
-  /* Founding Day banner icon */
-  .season-banner.theme-founding .sb-ic {
-    animation: swing 3s ease-in-out infinite;
-    transform-origin: 50% 0;
-  }
-}
 
 body{margin:0}
 .qol{--bg:#F4F7F5;--card:#FFFFFF;--fg:#0D1410;--mut:#55625A;--line:#DDE6E0;--acc:#13744A;--soft:#E2F1E8;--on:#FFFFFF;--warn:#9A4706;--warnbg:#FBEAD7;--bronze:#9A5525;--bronzebg:#F6E9DE;--silver:#5A6670;--silverbg:#ECEFF1;--gold:#866200;--goldbg:#F7EED6;--plat:#2B6A8A;--platbg:#E2EFF5}
@@ -685,7 +636,7 @@ body{overflow-x:clip}
 .m-medal.mx-silver.mx-off::after,.m-medal.mx-gold.mx-off::after{display:none}
 .m-medal.mx-plat.mx-off::before{animation-duration:12s}
 .m-medal.mx-plat.mx-off::after{animation-duration:20s}
-@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .qol.guest #pwBtn,.qol.guest #skillsForm,.qol.guest #notifBtn,.qol.guest #seasonBanner,.qol.guest #memPinned,.qol.guest #memberMedals,.qol.guest .tip-card,.qol.guest section[aria-label="ملخصي"],.qol.guest section:has(#memAnnList),.qol.guest .m-tab[data-view]:not([data-view="home"]){display:none!important}
 #guestApp{display:none;flex-direction:column;min-height:100vh;background:var(--bg);color:var(--fg);padding-bottom:84px;max-width:640px;margin:0 auto;width:100%;position:relative}
 #guestApp *{box-sizing:border-box}
@@ -764,7 +715,7 @@ body{overflow-x:clip}
 .g-mc.f{background:var(--card);color:var(--fg)}.g-mc.d{background:var(--acc);color:var(--on);border-color:var(--acc)}
 .g-pulse{width:140px;height:140px;border-radius:70px;border:0;margin:6px auto;background:#9A4706;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
 .g-pulse.go{background:#13744A}
-@media (prefers-reduced-motion:reduce){#guestApp *{animation:none!important}}
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce){#guestApp *{animation:none!important}}
 
 
 /* Founding Day: desert theme */
@@ -813,7 +764,7 @@ body{overflow-x:clip}
 .mhero.f-plat{border-color:transparent;background:linear-gradient(#0E3B27,#0E3B27) padding-box,conic-gradient(from var(--mang),#6cc3ff,#c59dff,#ff94cf,#7ff0c0,#ffe070,#6cc3ff) border-box;animation:mplatB 4s linear infinite}
 .mhero.f-plat .p1{stroke:#A9DEFF}
 @keyframes mplatB{to{--mang:360deg}}
-@media (prefers-reduced-motion:reduce){.mpulse .pw,.mhero.f-plat{animation:none}.mhero-bar i{transition:none}}
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce){.mpulse .pw,.mhero.f-plat{animation:none}.mhero-bar i{transition:none}}
 </style>
 </head>
 <body>

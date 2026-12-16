@@ -9,16 +9,30 @@
 /* Desktop navigation: compact top bar, sticky (members and supervisors) */
 @media(min-width:681px){
 .ipad-shell{flex-direction:column!important}
-.ipad-sidebar{width:100%!important;flex:none!important;height:auto!important;position:sticky!important;top:0!important;z-index:40!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:12px 20px!important;padding:10px 24px!important;border-inline-end:none!important;border-bottom:1px solid var(--line)!important;overflow-y:visible!important;background:var(--card)!important}
+.ipad-sidebar{width:100%!important;flex:none!important;height:auto!important;position:sticky!important;top:0!important;z-index:40!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:12px 20px;border-inline-end:none!important;border-bottom:1px solid var(--line)!important;overflow-y:visible!important;background:var(--card)!important}
+html body .ipad-sidebar{padding:10px 24px}
 .ipad-sidebar>div:first-child{flex-direction:row!important;align-items:center!important;text-align:start!important;gap:12px!important;padding:0!important;border-bottom:none!important}
 .ipad-sidebar>div:first-child>div:first-child{width:auto!important;padding:6px 10px!important;margin-bottom:0!important;border-radius:10px!important}
 .ipad-sidebar>div:first-child img{width:auto!important;height:34px!important}
-.ipad-sidebar>div:first-child>div:nth-child(2){font-size:16px!important}
+.ipad-sidebar>div:first-child>div:nth-child(2){font-size:16px}
 .ipad-sidebar>div:first-child>div:nth-child(3){display:none!important}
 .ipad-sidebar>div:nth-child(2){flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important}
-.ipad-sidebar .s-tab,.ipad-sidebar .m-tab{width:auto!important;min-height:40px!important;padding:0 14px!important;gap:8px!important;font-size:14px!important;white-space:nowrap!important}
+.ipad-sidebar .s-tab,.ipad-sidebar .m-tab{width:auto!important;min-height:40px;padding:0 14px;gap:8px;font-size:14px;white-space:nowrap!important}
 .m-tab:hover svg,.s-tab:hover svg{transform:translateY(-2px) scale(1.08)!important}
 .ipad-main{padding:24px 32px 44px!important}
+}
+/* Sticky bar: shrink while scrolling, icons stay visible (scroll-driven animation) */
+@supports (animation-timeline:scroll()){
+@media(min-width:681px){
+@keyframes sbBar{to{padding-top:3px;padding-bottom:3px;box-shadow:0 6px 18px rgba(0,0,0,.14)}}
+@keyframes sbTab{to{min-height:34px;padding-left:10px;padding-right:10px;gap:0}}
+@keyframes sbLabel{to{font-size:0;opacity:0}}
+html body .ipad-sidebar{animation:sbBar linear both;animation-timeline:scroll(root block);animation-range:0 120px}
+.ipad-sidebar .s-tab,.ipad-sidebar .m-tab{animation:sbTab linear both;animation-timeline:scroll(root block);animation-range:0 120px}
+.ipad-sidebar .s-tab span,.ipad-sidebar .m-tab span{animation:sbLabel linear both;animation-timeline:scroll(root block);animation-range:0 120px}
+.ipad-sidebar>div:first-child>div:nth-child(2){animation:sbLabel linear both;animation-timeline:scroll(root block);animation-range:0 120px}
+.ipad-sidebar:hover,.ipad-sidebar:hover .s-tab,.ipad-sidebar:hover .m-tab,.ipad-sidebar:hover .s-tab span,.ipad-sidebar:hover .m-tab span,.ipad-sidebar:hover>div:first-child>div:nth-child(2){animation:none}
+}
 }
 /* Leadership gateway tabs: square tiles with soft icon box, same style as the top navigation */
 #fTabs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(140px,1fr))!important;gap:14px!important;flex-wrap:wrap!important;overflow:visible!important;padding:4px 0!important}

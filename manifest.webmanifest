@@ -1,0 +1,20 @@
+{
+  "name": "لوحة أعضاء لجنة جودة الحياة",
+  "short_name": "لجنة جودة الحياة",
+  "description": "بوابة أعضاء لجنة جودة الحياة: النقاط والكؤوس والفرص والإعلانات",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "theme_color": "#13744A",
+  "background_color": "#F4F7F5",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

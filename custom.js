@@ -146,6 +146,22 @@
     } catch (e) { return fail(e); }
   }
 
+
+  // Sum of my points_ledger rows from the last 7 days. data = number.
+  async function myPointsThisWeek() {
+    try {
+      var me = await myMember();
+      if (me.error) return me;
+      if (!me.data) return { data: null, error: 'لا يوجد سجل عضو مرتبط بحسابك' };
+      var since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+      var res = await supabase.from('points_ledger').select('delta')
+        .eq('member_id', me.data.id).gte('created_at', since);
+      if (res.error) return fail(res.error);
+      var total = res.data.reduce(function (sum, r) { return sum + r.delta; }, 0);
+      return ok(total);
+    } catch (e) { return fail(e); }
+  }
+
   // data = [{ member_id, name, committee_id, total_points }] sorted desc.
   async function leaderboard(limit) {
     try {
@@ -280,6 +296,7 @@
     currentProfile: currentProfile,
     myMember: myMember,
     myPoints: myPoints,
+    myPointsThisWeek: myPointsThisWeek,
     leaderboard: leaderboard,
     directory: directory,
     announcements: announcements,

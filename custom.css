@@ -79,3 +79,10 @@ label[for="loginName"]::before{content:none!important}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+/* Leadership tiles: compact on mobile */
+@media(max-width:680px){
+  #fTabs{gap:10px!important}
+  #fTabs .sp-btn.f-tab{aspect-ratio:auto!important;min-height:84px!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;text-align:start!important;padding:14px!important;gap:12px!important;border-radius:16px!important;font-size:15px;font-weight:600}
+  #fTabs .f-tab::before{width:44px;height:44px;border-radius:12px}
+  #fTabs .f-tab::after{top:50%;left:auto;right:21px;margin:-12px 0 0;width:24px;height:24px}
+}

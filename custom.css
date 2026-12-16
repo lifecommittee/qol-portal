@@ -86,3 +86,10 @@ label[for="loginName"]::before{content:none!important}
   #fTabs .f-tab::before{width:44px;height:44px;border-radius:12px}
   #fTabs .f-tab::after{top:50%;left:auto;right:21px;margin:-12px 0 0;width:24px;height:24px}
 }
+/* Settings */
+#qolSettingsBtn{position:fixed;bottom:92px;inset-inline-end:14px;z-index:80;width:48px;height:48px;border-radius:50%;border:1px solid var(--line,#ddd);background:var(--card,#fff);color:var(--fg,#111);font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer}
+.qol-reduced-motion *, .qol-reduced-motion *::before, .qol-reduced-motion *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.qol-large-text{font-size:18px}
+.qol-large-text button,.qol-large-text input{font-size:17px}
+.qol-high-contrast{--mut:#2b352e!important;--line:#9db3a4!important}
+.qol.dark.qol-high-contrast{--mut:#d7e2da!important;--line:#5a6d60!important}

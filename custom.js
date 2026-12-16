@@ -332,3 +332,41 @@
     expressInterest: expressInterest
   };
 })();
+
+/* Settings panel: theme, reduced motion, text size, contrast */
+(function(){
+  var KEY='qol_settings', s={};
+  try{s=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  function apply(){
+    var root=document.querySelector('.qol')||document.body;
+    root.classList.toggle('qol-reduced-motion',!!s.motion);
+    root.classList.toggle('qol-large-text',!!s.large);
+    root.classList.toggle('qol-high-contrast',!!s.contrast);
+    if(s.theme==='dark')root.classList.add('dark');
+    if(s.theme==='light')root.classList.remove('dark');
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}apply();}
+  document.addEventListener('DOMContentLoaded',function(){
+    apply();
+    var btn=document.createElement('button');btn.id='qolSettingsBtn';btn.type='button';btn.setAttribute('aria-label','الإعدادات');btn.textContent='⚙';
+    document.body.appendChild(btn);
+    btn.onclick=function(){
+      var ov=document.createElement('div');
+      ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998;display:flex;align-items:flex-end;justify-content:center';
+      function row(id,label,checked){return '<label style="display:flex;justify-content:space-between;align-items:center;padding:14px 2px;border-bottom:1px solid rgba(128,128,128,.25);font-size:16px">'+label+'<input type="checkbox" id="'+id+'" '+(checked?'checked':'')+' style="width:24px;height:24px"></label>'}
+      ov.innerHTML='<div style="background:var(--card,#fff);color:var(--fg,#111);border-radius:20px 20px 0 0;padding:20px;width:100%;max-width:460px"><h3 style="margin:0 0 8px">الإعدادات</h3>'
+        +row('setDark','الوضع الليلي',s.theme==='dark'||document.querySelector('.qol.dark'))
+        +row('setMotion','تقليل الحركة',s.motion)
+        +row('setLarge','خط أكبر',s.large)
+        +row('setContrast','تباين أعلى',s.contrast)
+        +'<button id="setClose" style="width:100%;padding:13px;margin-top:16px;border:0;border-radius:12px;background:#0a7d4f;color:#fff;font-weight:700;cursor:pointer">تم</button></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('#setDark').onchange=function(e){s.theme=e.target.checked?'dark':'light';save();};
+      ov.querySelector('#setMotion').onchange=function(e){s.motion=e.target.checked;save();};
+      ov.querySelector('#setLarge').onchange=function(e){s.large=e.target.checked;save();};
+      ov.querySelector('#setContrast').onchange=function(e){s.contrast=e.target.checked;save();};
+      ov.querySelector('#setClose').onclick=function(){ov.remove();};
+      ov.onclick=function(e){if(e.target===ov)ov.remove();};
+    };
+  });
+})();

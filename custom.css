@@ -220,3 +220,9 @@ body:not(:has(.qol.dark)){background:#EDF3EF}
 #qolSettingsBtn{bottom:150px!important}
 #museAssistantBtn{bottom:150px!important}
 #fTabs .f-tab:focus{outline:none}
+/* Comfortable light palette */
+.qol:not(.dark){--bg:#F2F0E9!important;--card:rgba(255,255,252,.72)!important;--fg:#22302A!important;--mut:#64736A!important;--line:rgba(60,90,70,.16)!important;--acc:#1E7A52!important;--soft:#E3EFE5!important;--on:#FFFFFF!important;
+ background:radial-gradient(760px 500px at 92% -6%,rgba(150,205,175,.25),transparent 62%),radial-gradient(620px 460px at -8% 108%,rgba(210,225,195,.35),transparent 62%),#F2F0E9!important}
+.qol:not(.dark) .m-card,.qol:not(.dark) .ipad-login-card,.qol:not(.dark) .m-tabbar,.qol:not(.dark) .s-tabbar{
+ background:rgba(255,255,252,.62)!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 8px 28px rgba(70,90,70,.1),inset 0 1px 0 #fff!important}
+body:not(:has(.qol.dark)){background:#F2F0E9}

@@ -24,14 +24,16 @@ html body .ipad-sidebar{padding:10px 24px}
 /* Sticky bar: shrink while scrolling, icons stay visible (scroll-driven animation) */
 @supports (animation-timeline:scroll()){
 @media(min-width:681px){
-@keyframes sbBar{to{padding-top:3px;padding-bottom:3px;box-shadow:0 6px 18px rgba(0,0,0,.14)}}
-@keyframes sbTab{to{min-height:34px;padding-left:10px;padding-right:10px;gap:0}}
+@keyframes sbBar{to{padding-top:2px;padding-bottom:2px;box-shadow:0 6px 18px rgba(0,0,0,.14)}}
+@keyframes sbBrand{to{zoom:.7}}
+@keyframes sbTab{to{min-height:32px;padding-left:10px;padding-right:10px;gap:0}}
 @keyframes sbLabel{to{font-size:0;opacity:0}}
-html body .ipad-sidebar{animation:sbBar linear both;animation-timeline:scroll(root block);animation-range:0 120px}
-.ipad-sidebar .s-tab,.ipad-sidebar .m-tab{animation:sbTab linear both;animation-timeline:scroll(root block);animation-range:0 120px}
-.ipad-sidebar .s-tab span,.ipad-sidebar .m-tab span{animation:sbLabel linear both;animation-timeline:scroll(root block);animation-range:0 120px}
-.ipad-sidebar>div:first-child>div:nth-child(2){animation:sbLabel linear both;animation-timeline:scroll(root block);animation-range:0 120px}
-.ipad-sidebar:hover,.ipad-sidebar:hover .s-tab,.ipad-sidebar:hover .m-tab,.ipad-sidebar:hover .s-tab span,.ipad-sidebar:hover .m-tab span,.ipad-sidebar:hover>div:first-child>div:nth-child(2){animation:none}
+html body .ipad-sidebar{animation:sbBar linear both!important;animation-timeline:scroll(root block)!important;animation-range:0 100px!important}
+html body .ipad-sidebar>div:first-child{animation:sbBrand linear both!important;animation-timeline:scroll(root block)!important;animation-range:0 100px!important}
+.ipad-sidebar .s-tab,.ipad-sidebar .m-tab{animation:sbTab linear both!important;animation-timeline:scroll(root block)!important;animation-range:0 100px!important}
+.ipad-sidebar .s-tab span,.ipad-sidebar .m-tab span{animation:sbLabel linear both!important;animation-timeline:scroll(root block)!important;animation-range:0 100px!important}
+.ipad-sidebar>div:first-child>div:nth-child(2){animation:sbLabel linear both!important;animation-timeline:scroll(root block)!important;animation-range:0 100px!important}
+.ipad-sidebar:hover,.ipad-sidebar:hover>div:first-child,.ipad-sidebar:hover .s-tab,.ipad-sidebar:hover .m-tab,.ipad-sidebar:hover .s-tab span,.ipad-sidebar:hover .m-tab span,.ipad-sidebar:hover>div:first-child>div:nth-child(2){animation:none!important}
 }
 }
 /* Leadership gateway tabs: square tiles with soft icon box, same style as the top navigation */

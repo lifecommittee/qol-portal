@@ -214,3 +214,9 @@ body:not(:has(.qol.dark)){background:#EDF3EF}
  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
  animation:qolShine .65s ease}
 .m-tab[aria-current="page"],.s-tab[aria-current="page"]{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 16px rgba(47,191,113,.3)!important}
+/* Safe area + floating buttons clear of content */
+.qol{padding-top:env(safe-area-inset-top)}
+.ipad-main{padding-bottom:110px!important}
+#qolSettingsBtn{bottom:150px!important}
+#museAssistantBtn{bottom:150px!important}
+#fTabs .f-tab:focus{outline:none}

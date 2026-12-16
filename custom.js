@@ -554,3 +554,12 @@ setTimeout(apply,800);})();
   }
   if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
 })();
+
+/* Confirm logout */
+(function(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('#supLogoutBtn,#logoutBtn,[id*=Logout]');
+    if(b&&!b.dataset.confirmed){e.preventDefault();e.stopImmediatePropagation();
+      if(confirm('تسجيل الخروج من البوابة؟')){b.dataset.confirmed='1';b.click();setTimeout(function(){delete b.dataset.confirmed;},500);}}
+  },true);
+})();

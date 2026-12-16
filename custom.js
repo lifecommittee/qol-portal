@@ -38,7 +38,7 @@
     window.QOL = { ready: false };
     return;
   }
-  if (SUPABASE_ANON_KEY === 'sb_publishable_0PS7c3_Qo-gLDwbTt1InZA_VLdZLaXf') {
+  if (SUPABASE_ANON_KEY === 'PASTE_ANON_KEY_HERE') {
     console.warn('[QOL] لم يُلصق مفتاح anon بعد — عدّل SUPABASE_ANON_KEY في custom.js');
   }
 
@@ -55,7 +55,7 @@
     if (/user not found/i.test(msg)) return 'لا يوجد حساب بهذا الاسم';
     if (/rate limit|too many requests|over_request_rate_limit/i.test(msg) || code === 'over_request_rate_limit')
       return 'محاولات كثيرة — انتظر قليلًا ثم حاول مرة أخرى';
-    if (/points rate limit/i.test(msg)) return 'وصلت حد منح النقاط لهذه الساعة (300 عملية)';
+    if (/points rate limit/i.test(msg)) return 'وصلت حد منح النقاط لهذه الساعة (60 عملية)';
     if (/cannot award points to yourself/i.test(msg)) return 'لا يمكنك منح نقاط لنفسك';
     if (/poll is closed/i.test(msg)) return 'هذا الاستفتاء مغلق';
     if (/option_index out of range/i.test(msg)) return 'خيار غير صالح في الاستفتاء';
@@ -218,11 +218,16 @@
   async function submitSuggestion(input) {
     try {
       input = input || {};
-      var res = await supabase.from('suggestions').insert({
+      var row = {
         title: String(input.title || '').trim(),
         description: String(input.description || '').trim(),
         anonymous: !!input.anonymous
-      }).select().single();
+      };
+      // Anonymous rows store no author (server trigger), so the read
+      // policy would block RETURNING — insert without .select().
+      var res = row.anonymous
+        ? await supabase.from('suggestions').insert(row)
+        : await supabase.from('suggestions').insert(row).select().single();
       return res.error ? fail(res.error) : ok(res.data);
     } catch (e) { return fail(e); }
   }

@@ -151,3 +151,9 @@ body:has(.qol.dark){background:#0A0E0C}
   .ipad-login-card{flex:1;display:flex;flex-direction:column;min-height:100dvh;border-radius:0!important}
   .ipad-login-form-pane{flex:1;display:flex;flex-direction:column;justify-content:center}
 }
+/* Members grid view */
+.qol-grid-view .sup-table thead{display:none}
+.qol-grid-view .sup-table tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.qol-grid-view .sup-table tr{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}
+.qol-grid-view .sup-table td{border:0!important;padding:2px 0!important}
+#hrTableBody tr{cursor:pointer}

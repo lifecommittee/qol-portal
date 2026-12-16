@@ -765,6 +765,41 @@ body{overflow-x:clip}
 .mhero.f-plat .p1{stroke:#A9DEFF}
 @keyframes mplatB{to{--mang:360deg}}
 @media (max-width: 1023px) and (prefers-reduced-motion: reduce){.mpulse .pw,.mhero.f-plat{animation:none}.mhero-bar i{transition:none}}
+
+/* Force defined CSS animations to run on large screens. */
+@media (min-width: 1024px) {
+  *, *::before, *::after {
+    animation-play-state: running !important;
+  }
+  #achGrid > *, .v-enter #achGrid > *,
+  #achSeason > *, .v-enter #achSeason > * {
+    animation: qFadeUp .5s ease backwards !important;
+    animation-delay: calc(var(--i, 0) * 45ms) !important;
+  }
+  #memOppList > *, .v-enter #memOppList > * {
+    animation: qFadeUp .5s ease backwards !important;
+  }
+  .bar-g, .v-enter .bar-g {
+    animation: barGrow 1s cubic-bezier(.2,.8,.2,1) backwards !important;
+    transform-origin: right;
+  }
+  .m-medal.mx-gold.mx-off {
+    animation: mxGold 2.4s ease-in-out infinite !important;
+  }
+  .m-medal.mx-plat.mx-off {
+    animation: mxPlatGlow 2.2s ease-in-out infinite !important;
+  }
+  .m-medal.mx-silver.mx-off::after,
+  .m-medal.mx-gold.mx-off::after {
+    display: block !important;
+    animation: mxTw 2s ease-in-out infinite !important;
+  }
+  .season-banner.theme-founding .sb-ic {
+    animation: swing 3s ease-in-out infinite !important;
+    transform-origin: 50% 0;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2459,7 +2494,7 @@ body{overflow-x:clip}
   ];
   const dayN = Math.floor(Date.now() / 864e5);
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-  const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const reduceMotion = () => window.innerWidth < 1024 && !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   function greet() {
     const h = new Date().getHours();
     return h < 12 ? 'صباح الخير' : 'مساء الخير';

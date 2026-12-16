@@ -184,3 +184,4 @@ body:has(.qol.dark) #qolSettingsBtn,body:has(.qol.dark) #museAssistantBtn{
 .qol.dark{background:radial-gradient(800px 520px at 90% -5%,rgba(47,191,113,.38),transparent 62%),radial-gradient(650px 480px at -10% 105%,rgba(20,184,166,.3),transparent 62%),#0B100D!important;background-attachment:fixed!important}
 .qol.dark section,.qol.dark .m-card,.qol.dark .ipad-login-card{background:rgba(255,255,255,.09)!important;-webkit-backdrop-filter:blur(22px) saturate(180%)!important;backdrop-filter:blur(22px) saturate(180%)!important}
 .qol.dark section{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#supOverview,.s-quick{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}

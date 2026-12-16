@@ -581,3 +581,33 @@ window.qolConfirm=function(title,msg,okLabel){
     ov.onclick=function(e){if(e.target===ov){ov.remove();resolve(false);}};
   });
 };
+
+/* UX/security polish: inactivity logout, live counters */
+(function(){
+  var last=Date.now();
+  ['click','keydown','touchstart'].forEach(function(ev){document.addEventListener(ev,function(){last=Date.now();},{passive:true});});
+  setInterval(function(){
+    if(window.QOL_PROFILE && Date.now()-last>30*60*1000){
+      if(window.QOL&&QOL.logout)QOL.logout();
+      location.reload();
+    }
+  },60000);
+  function counters(){
+    if(!window.QOL||!QOL.directory||!window.QOL_PROFILE)return;
+    QOL.directory().then(function(r){
+      if(r&&r.data){var el=document.getElementById('supKpiMembers');if(el)el.textContent=r.data.length;
+        var act=document.getElementById('supKpiActive');if(act)act.textContent=r.data.length+' نشط';}
+    });
+    if(QOL.leaderboard)QOL.leaderboard().then(function(r){
+      if(r&&r.data){var total=r.data.reduce(function(s,x){return s+(x.points||x.total_points||0);},0);
+        var el=document.getElementById('supKpiPoints');if(el&&total)el.textContent=total;}
+    });
+    if(QOL.announcements)QOL.announcements().then(function(r){
+      if(r&&r.data){var el=document.getElementById('supKpiAnn');if(el)el.textContent=r.data.length;}
+    });
+    if(QOL.opportunities)QOL.opportunities().then(function(r){
+      if(r&&r.data){var el=document.getElementById('supKpiOpps');if(el)el.textContent=r.data.length;}
+    });
+  }
+  setInterval(counters,20000);setTimeout(counters,3000);
+})();

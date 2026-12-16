@@ -1650,7 +1650,7 @@ body{overflow-x:clip}
     if (e.target.closest('.m-opp-btn')) { e.stopPropagation(); e.preventDefault(); showToast('سجّل الدخول كعضو للمشاركة'); }
   }, true);
 
-  const pwBtn = document.getElementById('pwBtn');
+  const supPwBtn = document.getElementById('supPwBtn'); if (supPwBtn) supPwBtn.addEventListener('click', () => openCredSetup(state.supKey || state.sUser, 'super'));
   if (pwBtn) pwBtn.addEventListener('click', () => { const m = me(); if (m) openCredSetup(m.name, 'change'); });
 
   if (logoutBtn) {

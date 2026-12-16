@@ -370,3 +370,16 @@
     };
   });
 })();
+
+/* ECG line on the login screen */
+(function(){
+  function add(){
+    var form=document.getElementById('loginForm');
+    if(!form||document.querySelector('.qol-ecg'))return;
+    var pts='0,27 60,27 78,27 90,10 104,44 116,27 170,27 188,27 200,8 214,46 226,27 280,27 298,27 310,10 324,44 336,27 400,27';
+    var div=document.createElement('div');
+    div.innerHTML='<svg class="qol-ecg" viewBox="0 0 400 54" preserveAspectRatio="none" aria-hidden="true"><polyline class="base" points="'+pts+'"/><polyline points="'+pts+'"/></svg>';
+    form.parentNode.insertBefore(div.firstChild,form);
+  }
+  if(document.readyState!=='loading')add();else document.addEventListener('DOMContentLoaded',add);
+})();

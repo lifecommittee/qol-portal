@@ -111,3 +111,16 @@ body:has(.qol.dark) #qolLoginAnim{background:#0A0E0C;color:#EDF3EF}
 #qolLoginAnim .heart{fill:#22c55e;opacity:0;transform-origin:center;animation:qolHeartIn .5s ease .9s forwards,qolBeat 1s ease-in-out 1.4s infinite}
 @keyframes qolHeartIn{to{opacity:1}}
 @keyframes qolBeat{0%,100%{transform:scale(1)}25%{transform:scale(1.14)}45%{transform:scale(1)}}
+/* Reduced motion fix: stop decorative motion, keep layout stable */
+.qol-reduced-motion *, .qol-reduced-motion *::before, .qol-reduced-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+body:has(.qol-reduced-motion) #qolLoginAnim .ecg-line,body:has(.qol-reduced-motion) #qolLoginAnim .heart{animation:none!important}
+body:has(.qol-reduced-motion) #qolLoginAnim .heart{opacity:1!important}
+body:has(.qol-reduced-motion) .qol-ecg polyline{animation:none!important;stroke-dasharray:none!important}
+/* Colorblind-friendly palette (blue/orange instead of green/red) */
+.qol-colorblind{--acc:#0072B2!important;--soft:#E1EFF7!important;--warn:#D55E00!important;--warnbg:#FBE9DC!important;--gold:#E69F00!important;--bronze:#CC79A7!important}
+.qol.dark.qol-colorblind{--acc:#56B4E9!important;--soft:#12303F!important;--warn:#F0A35E!important;--warnbg:#3A2410!important}
+.qol-colorblind .qol-ecg polyline{stroke:#0072B2}
+body:has(.qol-colorblind) #qolLoginAnim .ecg-line{stroke:#0072B2}
+body:has(.qol-colorblind) #qolLoginAnim .heart{fill:#0072B2}
+body:has(.qol-colorblind) #qolSettingsBtn{color:#0072B2;background:#E1EFF7}
+body:has(.qol.dark.qol-colorblind) #qolSettingsBtn{color:#56B4E9;background:#12303F}

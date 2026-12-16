@@ -342,6 +342,7 @@
     root.classList.toggle('qol-reduced-motion',!!s.motion);
     root.classList.toggle('qol-large-text',!!s.large);
     root.classList.toggle('qol-high-contrast',!!s.contrast);
+    root.classList.toggle('qol-colorblind',!!s.colorblind);
     if(s.theme==='dark')root.classList.add('dark');
     if(s.theme==='light')root.classList.remove('dark');
   }
@@ -359,12 +360,14 @@
         +row('setMotion','تقليل الحركة',s.motion)
         +row('setLarge','خط أكبر',s.large)
         +row('setContrast','تباين أعلى',s.contrast)
+        +row('setColorblind','نمط عمى الألوان',s.colorblind)
         +'<button id="setClose" style="width:100%;padding:13px;margin-top:16px;border:0;border-radius:12px;background:#0a7d4f;color:#fff;font-weight:700;cursor:pointer">تم</button></div>';
       document.body.appendChild(ov);
       ov.querySelector('#setDark').onchange=function(e){s.theme=e.target.checked?'dark':'light';save();};
       ov.querySelector('#setMotion').onchange=function(e){s.motion=e.target.checked;save();};
       ov.querySelector('#setLarge').onchange=function(e){s.large=e.target.checked;save();};
       ov.querySelector('#setContrast').onchange=function(e){s.contrast=e.target.checked;save();};
+      ov.querySelector('#setColorblind').onchange=function(e){s.colorblind=e.target.checked;save();};
       ov.querySelector('#setClose').onclick=function(){ov.remove();};
       ov.onclick=function(e){if(e.target===ov)ov.remove();};
     };

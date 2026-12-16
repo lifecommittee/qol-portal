@@ -88,3 +88,74 @@
     padding: 24px 32px 44px !important;
   }
 }
+/* ===== إصلاح الأنميشن على PC ===== */
+
+/* 1) تسريع الرسم عبر GPU، وتثبيت العناصر المتحركة لمنع الرعشة */
+.qol .portal-tab,
+.qol .portal-tab.active,
+.qol .btn,
+.qol .portal-panel,
+.qol .ecg-loader,
+.qol [class*="anim"],
+.qol [class*="shimmer"],
+.qol [class*="glow"]{
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 2) تدرج التبويب النشط: ألوان أقرب (يمنع الأصفر الباهت المتقطع)
+      وحجم أكبر عشان الحركة تكون ناعمة */
+.qol .portal-tab.active{
+  background: linear-gradient(135deg, #86efac 0%, #4ade80 50%, #22c55e 100%);
+  background-size: 200% 200%;
+  color: #052e16;
+  animation: tabShift 6s ease-in-out infinite alternate;
+}
+@keyframes tabShift{
+  from{ background-position: 0% 50%; }
+  to  { background-position: 100% 50%; }
+}
+
+/* 3) تحريك الخصائص الخفيفة فقط (لا تحرّك width/height/top/left) */
+.qol .portal-tab,
+.qol .btn{
+  transition: transform .18s cubic-bezier(.2,.8,.2,1),
+              background-color .2s ease,
+              color .2s ease,
+              border-color .2s ease,
+              box-shadow .2s ease;
+}
+.qol .portal-tab:hover{ transform: translateY(-1px); }
+.qol .portal-tab:active,
+.qol .btn:active{ transform: scale(.97); }
+
+/* 4) ظهور اللوحة عند تبديل التبويب بدون وميض */
+.qol .portal-panel.active{ animation: panelIn .22s ease-out both; }
+@keyframes panelIn{
+  from{ opacity:0; transform: translateY(6px); }
+  to  { opacity:1; transform: none; }
+}
+
+/* 5) منع القفزات عند ظهور/اختفاء السكرول (يثبّت العرض) */
+html{ scrollbar-gutter: stable; }
+
+/* 6) السكرول الداخلي ما يحرّك الصفحة كلها */
+.qol .m-list,
+.qol .portal-tabs{ overscroll-behavior: contain; }
+
+/* 7) شاشات PC فقط: ثبّت التمرير الناعم داخل القوائم */
+@media (hover:hover) and (pointer:fine){
+  .qol .m-list{ scroll-behavior: smooth; }
+}
+
+/* 8) احترام من يفضّل تقليل الحركة */
+@media (prefers-reduced-motion: reduce){
+  .qol *, .qol *::before, .qol *::after{
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

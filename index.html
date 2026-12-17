@@ -821,7 +821,7 @@ body{overflow-x:clip}
 }
 
 </style>
-<link rel="stylesheet" href="ux.css?v=1797525000">
+<link rel="stylesheet" href="ux.css?v=1797602000">
 </head>
 <body>
 <div id="qolRoot" class="qol light" dir="rtl" style="min-height: 100vh; background: var(--bg); color: var(--fg); font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.6; display: flex; flex-wrap: wrap">
@@ -1142,7 +1142,9 @@ body{overflow-x:clip}
           <button type="button" class="pts-template" data-pts="50" data-reason="تميز">تميز +50</button>
           <button type="button" class="pts-template neg" data-pts="-10" data-reason="خصم">خصم -10</button>
         </div>
+        <div class="ck-view" role="group" aria-label="طريقة اختيار العضو"><button type="button" class="ck-view-btn" data-ptsview="list">قائمة</button><button type="button" class="ck-view-btn" data-ptsview="grid">مربعات</button></div>
         <select id="ptsMemberSelect" class="sup-input"></select>
+        <div id="ptsGrid" class="pts-grid" hidden></div>
         <div style="display: flex; gap: 10px">
           <input id="ptsAmount" type="number" placeholder="عدد النقاط" aria-label="عدد النقاط، والخصم بالسالب" class="sup-input" style="flex: 1">
           <select id="ptsPreset" class="sup-input" style="flex: 1">
@@ -1780,6 +1782,13 @@ body{overflow-x:clip}
     } else {
       ptsSel.innerHTML = '<option value="">اختر العضو</option>' + members.map((m) => `<option value="${m.id}">${esc(m.name)} (${m.points} نقطة)</option>`).join('');
       if (ptsWas) ptsSel.value = ptsWas;
+    }
+    const ptsGrid = document.getElementById('ptsGrid');
+    if (ptsGrid) {
+      ptsGrid.innerHTML = members.map((m) => '<button type="button" class="pts-cell' + (String(m.id) === String(ptsSel.value) ? ' sel' : '') + '" data-id="' + esc(m.id) + '"><span class="pts-ava">' + esc((m.name || '؟').trim().charAt(0)) + '</span><span class="pts-nm">' + esc(m.name) + '</span><small>' + esc(m.committee || '') + ' · ' + (m.points || 0) + ' نقطة</small></button>').join('') || '<div class="m-mut13">لا يوجد أعضاء بعد.</div>';
+      const pv = localStorage.getItem('qol_pts_view') || 'list';
+      ptsGrid.hidden = pv !== 'grid'; ptsSel.style.display = pv === 'grid' ? 'none' : '';
+      document.querySelectorAll('[data-ptsview]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-ptsview') === pv));
     }
 
     const ptsLogEl = document.getElementById('ptsLogList');
@@ -2953,8 +2962,10 @@ body{overflow-x:clip}
 
   /* ---------- small helpers ---------- */
   function checklist(prefix, list, rowExtra) {
-    return '<input type="search" class="sp-in ck-q" data-for="' + prefix + '" placeholder="ابحث بالاسم..." style="width:100%;margin-bottom:8px">'
-      + '<div class="ck-list" id="' + prefix + 'List">' + (list.length ? list.map((m) => '<label class="ck-row" data-name="' + esc(norm(m.name)) + '"><input type="checkbox" value="' + esc(m.id) + '"' + (rowExtra && rowExtra(m).disabled ? ' disabled checked' : '') + '><span style="flex:1;min-width:0">' + esc(m.name) + '</span><small class="m-mut13">' + esc(m.committee) + '</small>' + (rowExtra ? rowExtra(m).html || '' : '') + '</label>').join('') : '<div class="m-mut13" style="padding:12px">لا يوجد أعضاء.</div>') + '</div>';
+    const gv = localStorage.getItem('qol_ck_view') || 'list';
+    return '<div class="ck-view" role="group" aria-label="طريقة العرض"><button type="button" class="ck-view-btn' + (gv === 'list' ? ' on' : '') + '" data-ckview="list" data-for="' + prefix + '">قائمة</button><button type="button" class="ck-view-btn' + (gv === 'grid' ? ' on' : '') + '" data-ckview="grid" data-for="' + prefix + '">مربعات</button></div>'
+      + '<input type="search" class="sp-in ck-q" data-for="' + prefix + '" placeholder="ابحث بالاسم..." style="width:100%;margin-bottom:8px">'
+      + '<div class="ck-list' + (gv === 'grid' ? ' ck-grid' : '') + '" id="' + prefix + 'List">' + (list.length ? list.map((m) => '<label class="ck-row" data-name="' + esc(norm(m.name)) + '"><input type="checkbox" value="' + esc(m.id) + '"' + (rowExtra && rowExtra(m).disabled ? ' disabled checked' : '') + '><span style="flex:1;min-width:0">' + esc(m.name) + '</span><small class="m-mut13">' + esc(m.committee) + '</small>' + (rowExtra ? rowExtra(m).html || '' : '') + '</label>').join('') : '<div class="m-mut13" style="padding:12px">لا يوجد أعضاء.</div>') + '</div>';
   }
   function overlay(html) {
     const root = document.getElementById('qolRoot') || document.body;
@@ -3081,6 +3092,28 @@ body{overflow-x:clip}
   }
 
   /* ---------- events ---------- */
+  document.addEventListener('click', (e) => {
+    const vb = e.target.closest && e.target.closest('[data-ckview]');
+    if (vb) {
+      const v = vb.getAttribute('data-ckview'); localStorage.setItem('qol_ck_view', v);
+      document.querySelectorAll('.ck-list').forEach((x) => x.classList.toggle('ck-grid', v === 'grid'));
+      document.querySelectorAll('[data-ckview]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-ckview') === v));
+      return;
+    }
+    const pb = e.target.closest && e.target.closest('[data-ptsview]');
+    if (pb) {
+      const v = pb.getAttribute('data-ptsview'); localStorage.setItem('qol_pts_view', v);
+      const g = document.getElementById('ptsGrid'), sel = document.getElementById('ptsMemberSelect');
+      if (g) g.hidden = v !== 'grid'; if (sel) sel.style.display = v === 'grid' ? 'none' : '';
+      document.querySelectorAll('[data-ptsview]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-ptsview') === v));
+      return;
+    }
+    const cell = e.target.closest && e.target.closest('.pts-cell');
+    if (cell) {
+      const sel = document.getElementById('ptsMemberSelect'); if (sel) sel.value = cell.getAttribute('data-id');
+      document.querySelectorAll('.pts-cell').forEach((x) => x.classList.toggle('sel', x === cell));
+    }
+  });
   document.addEventListener('input', (e) => {
     const q = e.target.closest && e.target.closest('.ck-q');
     if (q) {

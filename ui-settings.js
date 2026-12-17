@@ -8,8 +8,8 @@
     root.classList.toggle('qol-large-text',!!s.large);
     root.classList.toggle('qol-high-contrast',!!s.contrast);
     root.classList.toggle('qol-colorblind',!!s.colorblind);
-    if(s.theme==='dark')root.classList.add('dark');
-    if(s.theme==='light')root.classList.remove('dark');
+    if(s.theme==='dark'){root.classList.add('dark');root.classList.remove('light');}
+    if(s.theme==='light'){root.classList.remove('dark');root.classList.add('light');}
   }
   function save(){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}apply();}
   (function ready(fn){if(document.readyState!=='loading')fn();else document.addEventListener('DOMContentLoaded',fn)})(function(){

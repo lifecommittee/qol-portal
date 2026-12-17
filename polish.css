@@ -198,3 +198,10 @@ html body .qol-colorblind:not(.dark){--ring:0 0 0 3px rgba(0,114,178,.4)}
   border-radius:26px!important; max-height:82dvh!important; overflow:hidden;
 }
 #museAssistant #maLog{flex:1 1 auto;min-height:120px}
+
+/* الشعار: نسخة واحدة فقط حسب الوضع، بلا تداخل عند التبديل */
+.qol.dark .logo-light{display:none!important}
+.qol.dark .logo-dark{display:block!important}
+.qol:not(.dark) .logo-dark{display:none!important}
+.qol:not(.dark) .logo-light{display:block!important}
+.qol img.logo-light,.qol img.logo-dark{transition:none!important;animation:none!important}

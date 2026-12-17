@@ -644,3 +644,37 @@ window.qolConfirm=function(title,msg,okLabel){
   }
   setInterval(bind,1500);
 })();
+
+/* Simulation environment for test0001 only */
+(function(){
+  var done=false;
+  setInterval(function(){
+    if(done||!window.QOL_PROFILE||QOL_PROFILE.username!=='test0001')return;
+    var shell=document.getElementById('dashboardShell');if(!shell)return;
+    done=true;
+    ['pulse','bronze','silver','gold','secret','plat'].forEach(function(k){shell.classList.add('fx-'+k);});
+    var main=shell.querySelector('.ipad-main');if(!main)return;
+    var card=document.createElement('section');
+    card.className='m-card';card.id='simFeed';
+    card.style.cssText='display:flex;flex-direction:column;gap:12px';
+    card.innerHTML='<h2 class="m-h2">بيئة المحاكاة</h2>'
+      +'<div style="display:flex;flex-direction:column;gap:8px">'
+      +'<div>📣 <b>اللجنة الإعلامية:</b> اجتماعنا بكرة الساعة ٤، لا تنسون التصاميم.</div>'
+      +'<div>🔬 <b>اللجنة العلمية:</b> فتحنا باب المشاركة في ورشة الإسعافات.</div>'
+      +'<div>🤝 <b>العلاقات العامة:</b> شكرًا لكل من شارك في فعالية اليوم.</div>'
+      +'<div>✉️ <b>رسالة لك:</b> أحسنت في مهمة أمس، كمل كذا!</div></div>'
+      +'<div style="border-top:1px solid var(--line);padding-top:10px"><b>تصويت: موعد الاجتماع القادم؟</b>'
+      +'<div id="simPoll" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">'
+      +['الأحد ٤م','الاثنين ٥م','الأربعاء ٣م'].map(function(o,i){return '<button type="button" data-simvote="'+i+'" style="padding:10px 14px;border-radius:12px;border:1px solid var(--acc);background:var(--soft);cursor:pointer;font-weight:700">'+o+'</button>';}).join('')
+      +'</div><div id="simPollRes" style="margin-top:8px;opacity:.85"></div></div>';
+    main.insertBefore(card,main.children[1]||null);
+    var votes=[12,8,5];
+    card.querySelectorAll('[data-simvote]').forEach(function(b){
+      b.onclick=function(){
+        votes[+b.dataset.simvote]++;
+        var total=votes.reduce(function(a,c){return a+c;},0);
+        document.getElementById('simPollRes').textContent='النتائج: '+votes.map(function(v){return Math.round(v/total*100)+'%';}).join(' · ')+' ('+total+' صوت)';
+      };
+    });
+  },1000);
+})();

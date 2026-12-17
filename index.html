@@ -822,6 +822,7 @@ body{overflow-x:clip}
 
 </style>
 <link rel="stylesheet" href="ux.css?v=1797602000">
+<link rel="stylesheet" href="pillars.css?v=1798000000">
 </head>
 <body>
 <div id="qolRoot" class="qol light" dir="rtl" style="min-height: 100vh; background: var(--bg); color: var(--fg); font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.6; display: flex; flex-wrap: wrap">
@@ -885,6 +886,7 @@ body{overflow-x:clip}
 </div>
 <div style="display: flex; flex-direction: column; gap: 6px">
 <button type="button" class="m-tab" data-view="home"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"></path></svg><span>الرئيسية</span></button>
+<button type="button" class="m-tab" data-view="pillars" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3l7.800 4.500v9L12 21l-7.800-4.500v-9z"></path><circle cx="12" cy="12" r="2.800"></circle></svg><span>المحاور</span></button>
 <button type="button" class="m-tab" data-view="opps"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"></path><path d="M3.5 12.5h17"></path></svg><span>الفرص</span></button>
 <button type="button" class="m-tab" data-view="ach"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M8 4h8v5a4 4 0 0 1-8 0z"></path><path d="M8 6H5a3 3 0 0 0 3 4"></path><path d="M16 6h3a3 3 0 0 1-3 4"></path><path d="M12 13v4"></path><path d="M8.5 20h7"></path></svg><span>إنجازاتي</span></button>
 <button type="button" class="m-tab" data-view="committee"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="9" cy="8.5" r="3.2"></circle><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"></path><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8"></path><path d="M17.5 14.6a5.5 5.5 0 0 1 3 4.9"></path></svg><span>اللجنة</span></button>
@@ -916,6 +918,7 @@ body{overflow-x:clip}
 
 <div id="memPinned"></div>
 <div id="memPoll"></div>
+<div id="qpNotice"></div>
 <div class="m-view" data-view="home">
 <section class="m-card" id="myDayCard" aria-label="يومي" style="display:flex;flex-direction:column;gap:12px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><h2 class="m-h2">يومي</h2><span class="m-mut13">أهم ما ينتظرك اليوم في مكان واحد</span></div>
@@ -958,6 +961,8 @@ body{overflow-x:clip}
 </div>
 </div>
 </div>
+
+<div class="m-view" data-view="pillars" hidden><div id="qpMember" class="qp"></div></div>
 
 <div class="m-view" data-view="opps" hidden>
 <section style="display: flex; flex-direction: column; gap: 14px">
@@ -1008,6 +1013,7 @@ body{overflow-x:clip}
 
 <nav class="m-tabbar" aria-label="التنقل">
 <button type="button" class="m-tab m-tab-bar" data-view="home"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"></path></svg><span>الرئيسية</span></button>
+<button type="button" class="m-tab m-tab-bar" data-view="pillars" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3l7.800 4.500v9L12 21l-7.800-4.500v-9z"></path><circle cx="12" cy="12" r="2.800"></circle></svg><span>المحاور</span></button>
 <button type="button" class="m-tab m-tab-bar" data-view="opps"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"></path><path d="M3.5 12.5h17"></path></svg><span>الفرص</span></button>
 <button type="button" class="m-tab m-tab-bar" data-view="ach"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M8 4h8v5a4 4 0 0 1-8 0z"></path><path d="M8 6H5a3 3 0 0 0 3 4"></path><path d="M16 6h3a3 3 0 0 1-3 4"></path><path d="M12 13v4"></path><path d="M8.5 20h7"></path></svg><span>إنجازاتي</span></button>
 <button type="button" class="m-tab m-tab-bar" data-view="committee"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="9" cy="8.5" r="3.2"></circle><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"></path><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8"></path><path d="M17.5 14.6a5.5 5.5 0 0 1 3 4.9"></path></svg><span>اللجنة</span></button>
@@ -1030,6 +1036,7 @@ body{overflow-x:clip}
   <div style="display: flex; flex-direction: column; gap: 6px">
     <button type="button" class="s-tab " data-sview="home"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"></path></svg><span>الرئيسية</span></button>
     <button type="button" class="s-tab fo-nav" data-sview="founders" id="supSuperNav"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg><span>بوابة القيادة</span></button>
+    <button type="button" class="s-tab " data-sview="projects" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="4" y="5.500" width="16" height="15" rx="2"></rect><path d="M8 3.500v4"></path><path d="M16 3.500v4"></path><path d="M4 10.500h16"></path><polyline points="9,15.500 11.200,17.500 15,13.500"></polyline></svg><span>المشاريع</span></button>
     <button type="button" class="s-tab " data-sview="members"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="9" cy="8.5" r="3.2"></circle><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"></path><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8"></path><path d="M17.5 14.6a5.5 5.5 0 0 1 3 4.9"></path></svg><span>الأعضاء والنقاط</span></button>
 <a class="s-tab" href="leaders.html" id="supLeadNav" style="text-decoration:none"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 21V4"></path><path d="M6 4.5c4-2 7 2 12 0v9c-5 2-8-2-12 0"></path></svg><span>كؤوس القيادة</span></a>
         <button type="button" class="s-tab " data-sview="publish"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 10v4h3l7 4.5v-13L7 10H4z"></path><path d="M17.5 9a4 4 0 0 1 0 6"></path></svg><span>الإعلانات والفرص</span></button>
@@ -1171,6 +1178,7 @@ body{overflow-x:clip}
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" class="sp-btn" id="attAll">تحديد الكل</button><button type="button" class="sp-btn sp-pri" id="attSave">تسجيل الحضور (<span id="attN">0</span>)</button></div>
 </section>
 </div>
+<div class="s-view" data-sview="projects" hidden><div id="qpStaff" class="qp"></div></div>
 <div class="s-view" data-sview="publish" hidden>
 <section id="supAnnounce" style="flex: 1 1 360px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
       <h2 style="margin: 0; font-size: 19px; font-weight: 700">نشر الإعلانات</h2>
@@ -1231,6 +1239,7 @@ body{overflow-x:clip}
 <nav class="s-tabbar" aria-label="التنقل">
 <button type="button" class="s-tab s-tab-bar " data-sview="home"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"></path></svg><span>الرئيسية</span></button>
 <button type="button" class="s-tab s-tab-bar fo-nav" data-sview="founders"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"></path></svg><span>القيادة</span></button>
+<button type="button" class="s-tab s-tab-bar " data-sview="projects" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="4" y="5.500" width="16" height="15" rx="2"></rect><path d="M8 3.500v4"></path><path d="M16 3.500v4"></path><path d="M4 10.500h16"></path><polyline points="9,15.500 11.200,17.500 15,13.500"></polyline></svg><span>المشاريع</span></button>
 <button type="button" class="s-tab s-tab-bar " data-sview="members"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="9" cy="8.5" r="3.2"></circle><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"></path><path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.8"></path><path d="M17.5 14.6a5.5 5.5 0 0 1 3 4.9"></path></svg><span>الأعضاء</span></button>
 <a class="s-tab s-tab-bar" href="leaders.html" style="text-decoration:none"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 21V4"></path><path d="M6 4.5c4-2 7 2 12 0v9c-5 2-8-2-12 0"></path></svg><span>كؤوس القيادة</span></a>
 <button type="button" class="s-tab s-tab-bar " data-sview="publish"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 10v4h3l7 4.5v-13L7 10H4z"></path><path d="M17.5 9a4 4 0 0 1 0 6"></path></svg><span>النشر</span></button>
@@ -2319,16 +2328,19 @@ body{overflow-x:clip}
   function chip(text, cls) { return '<span class="m-chip' + (cls ? ' ' + cls : '') + '">' + esc(text) + '</span>'; }
 
   function showView(v) {
-    const views = ['home', 'opps', 'ach', 'committee'];
-    if (views.indexOf(v) === -1) v = 'home';
-    memberShell.querySelectorAll('.m-view').forEach((el) => { el.hidden = el.getAttribute('data-view') !== v; });
-    if (memberShell.dataset.v !== v) { memberShell.dataset.v = v; const ve = memberShell.querySelector('.m-view[data-view="' + v + '"]'); if (ve) { ve.classList.add('v-enter'); clearTimeout(ve._vt); ve._vt = setTimeout(() => ve.classList.remove('v-enter'), 1500); } }
+    const views = ['home', 'pillars', 'opps', 'ach', 'committee'];
+    let base = String(v).split(':')[0];
+    if (base === 'pillars' && !window.QOLPillars) window.QP_WANT = v;
+    if (views.indexOf(base) === -1 || (base === 'pillars' && !(window.QOLPillars && window.QOLPillars.allowed()))) v = base = 'home';
+    memberShell.querySelectorAll('.m-view').forEach((el) => { el.hidden = el.getAttribute('data-view') !== base; });
+    if (memberShell.dataset.v !== v) { memberShell.dataset.v = v; const ve = memberShell.querySelector('.m-view[data-view="' + base + '"]'); if (ve) { ve.classList.add('v-enter'); clearTimeout(ve._vt); ve._vt = setTimeout(() => ve.classList.remove('v-enter'), 1500); } }
     memberShell.querySelectorAll('.m-tab').forEach((b) => {
-      if (b.getAttribute('data-view') === v) b.setAttribute('aria-current', 'page');
+      if (b.getAttribute('data-view') === base) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
     });
     state.view = v;
     saveState();
+    if (base === 'pillars') window.QOLPillars.show(v);
     if (window.QOLCard) window.QOLCard.shine();
     if (window.QOL_UX) window.QOL_UX.view(v);
   }
@@ -2465,7 +2477,7 @@ body{overflow-x:clip}
           <span class="m-medal" aria-hidden="true" style="width:44px;height:44px">${ICON(COMM_ICON[o.committee] || P.brief, 24)}</span>
           <div style="min-width:0"><div style="font-weight:700;font-size:16px;line-height:1.45">${esc(o.title)}</div><div class="m-mut13">${esc(o.committee)}</div></div>
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px">${chip('مطلوب ' + (o.slots || 1))}${outside ? chip('خارج لجنتك', 'm-chip-out') : ''}${isNew(o) ? chip('جديد', 'm-chip-acc') : ''}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${chip('مطلوب ' + (o.slots || 1))}${window.QOLPillars ? window.QOLPillars.oppTag(o.id) : ''}${outside ? chip('خارج لجنتك', 'm-chip-out') : ''}${isNew(o) ? chip('جديد', 'm-chip-acc') : ''}</div>
         ${o.desc ? '<div style="color:var(--mut);font-size:14px;line-height:1.6;flex:1">' + esc(o.desc) + '</div>' : '<div style="flex:1"></div>'}
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:12px">
           <span class="m-mut13">${count}</span>
@@ -2479,7 +2491,8 @@ body{overflow-x:clip}
     document.getElementById('memSkills').innerHTML = sk.length ? sk.map((x) => chip(x, 'm-chip-acc')).join('') : '<span class="m-mut13">لم تُضف بعد</span>';
 
     // notifications badge
-    const unseen = anns.filter(isNew).length + opps.filter(isNew).length + newAwardsCount() + (isDemo() ? (state.demoN || []).filter((x) => !x.seen).length : 0);
+    const qpNews = window.QOLPillars ? window.QOLPillars.news() : [];
+    const unseen = qpNews.filter(isNew).length + anns.filter(isNew).length + opps.filter(isNew).length + newAwardsCount() + (isDemo() ? (state.demoN || []).filter((x) => !x.seen).length : 0);
     const badge = document.getElementById('notifBadge');
     badge.textContent = unseen;
     badge.hidden = unseen === 0;
@@ -2588,7 +2601,7 @@ body{overflow-x:clip}
     const row = (title, sub, fresh) => `<div style="padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)"><div style="color:var(--fg);font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${esc(title)}${fresh ? chip('جديد', 'm-chip-acc') : ''}</div><div style="font-size:12px">${esc(sub)}</div></div>`;
     const dm = isDemo() ? (state.demoN || []).slice(0, 8).map((x) => row(x.t, x.s, !x.seen)) : [];
     if (isDemo()) (state.demoN || []).forEach((x) => { x.seen = true; });
-    const items = dm.concat(awardRows(row)).concat(anns.map((a) => row(a.title, 'إعلان', isNew(a)))).concat(opps.map((o) => row(o.title, 'فرصة · ' + o.committee, isNew(o))));
+    const items = dm.concat((window.QOLPillars ? window.QOLPillars.news() : []).map((x) => row(x.title, x.sub, isNew(x)))).concat(awardRows(row)).concat(anns.map((a) => row(a.title, 'إعلان', isNew(a)))).concat(opps.map((o) => row(o.title, 'فرصة · ' + o.committee, isNew(o))));
     openModal('الإشعارات', items.length ? '<div style="display:flex;flex-direction:column;gap:8px">' + items.join('') + '</div>' : '<div class="m-empty">لا توجد إشعارات حاليًا.</div>');
     state.lastSeen[state.user] = Date.now();
     saveState();
@@ -2703,16 +2716,19 @@ body{overflow-x:clip}
   /* supervisor tabs */
   const supShell = document.getElementById('supervisorShell');
   function showSView(v) {
-    const views = ['home', 'founders', 'members', 'publish'];
-    if (views.indexOf(v) === -1 || (v === 'founders' && !hasPanel())) v = 'home';
+    const views = ['home', 'founders', 'projects', 'members', 'publish'];
+    let base = String(v).split(':')[0];
+    if (base === 'projects' && !window.QOLPillars) window.QP_WANT = v;
+    if (views.indexOf(base) === -1 || (v === 'founders' && !hasPanel()) || (base === 'projects' && !(window.QOLPillars && window.QOLPillars.allowed()))) v = base = 'home';
     if (v === 'members') setTimeout(renderAttend, 0);
-    supShell.querySelectorAll('.s-view').forEach((el) => { el.hidden = el.getAttribute('data-sview') !== v; });
+    supShell.querySelectorAll('.s-view').forEach((el) => { el.hidden = el.getAttribute('data-sview') !== base; });
     supShell.querySelectorAll('.s-tab').forEach((b) => {
-      if (b.getAttribute('data-sview') === v) b.setAttribute('aria-current', 'page');
+      if (b.getAttribute('data-sview') === base) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
     });
     state.sView = v;
     saveState();
+    if (base === 'projects') window.QOLPillars.showStaff(v);
     if (window.QOL_UX) window.QOL_UX.view(v);
   }
   supShell.addEventListener('click', (e) => {
@@ -2902,8 +2918,8 @@ body{overflow-x:clip}
   }
   function renderCal() {
     const el = document.getElementById('calList'); if (!el) return;
-    const ev = state.events || [];
-    el.innerHTML = ev.length ? ev.map((e) => '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span style="background:var(--soft);color:var(--acc);font-weight:600;font-size:13px;padding:4px 12px;border-radius:8px">' + esc(e.date) + '</span><span style="font-weight:600">' + esc(e.title) + '</span></div>').join('') : '<div class="m-mut13">لا توجد مواعيد قادمة.</div>';
+    const ev = state.events || [], qp = window.QOLPillars ? window.QOLPillars.calRows() : '';
+    el.innerHTML = qp + (ev.length ? ev.map((e) => '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><span style="background:var(--soft);color:var(--acc);font-weight:600;font-size:13px;padding:4px 12px;border-radius:8px">' + esc(e.date) + '</span><span style="font-weight:600">' + esc(e.title) + '</span></div>').join('') : qp ? '' : '<div class="m-mut13">لا توجد مواعيد قادمة.</div>') + (window.QOLPillars ? window.QOLPillars.calMore() : '');
   }
   function renderInits() {
     const el = document.getElementById('initList'); if (!el) return;
@@ -3455,7 +3471,7 @@ body{overflow-x:clip}
   function cardSync(k) { if (window.QOLCard) window.QOLCard.sync(k); }
   window.QOL_BRIDGE = {
     state: () => state, me, can, scopedAll, trophies, heldIds, commsOf, noComm: NO_COMM,
-    icon: tIcon, toast: showToast, overlay, save: saveState, log: logAct, reduce: reduceMotion, home: () => showView('home'),
+    icon: tIcon, svg: ICON, commIcon: (c) => COMM_ICON[c] || P.brief, esc, shared: () => state.events || [], toast: showToast, overlay, save: saveState, log: logAct, reduce: reduceMotion, home: () => showView('home'),
     go: (v) => (state.role === 'supervisor' ? showSView(v) : showView(v)), setDark: (on) => { if (state.dark !== on) toggleTheme(); },
     password: () => openCredSetup(), logout: () => (state.role === 'supervisor' ? supLogoutBtn : logoutBtn).click(), sync: srvSync, closeModal,
     signOut: (msg) => { state.user = null; window.QOL_PROFILE = window.QOL_MEMBER = null; saveState(); closeModal(); applyAuth(); if (msg) { loginError.textContent = msg; loginError.style.display = 'block'; } },
@@ -3919,6 +3935,7 @@ body{overflow-x:clip}
 <script src="assistant.js?v=1797600000"></script>
 <script src="ui-polish.js?v=1797600000"></script>
 <script src="simulation.js?v=1797600000"></script>
+<script src="pillars.js?v=1798000000"></script>
 <script src="ux.js?v=1797600000"></script>
 <script src="shared-sync.js?v=1797525000"></script>
 </body>

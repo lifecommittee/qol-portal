@@ -353,7 +353,7 @@
     var btn=document.createElement('button');btn.id='qolSettingsBtn';btn.type='button';btn.setAttribute('aria-label','الإعدادات');btn.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>';
     btn.style.display='none';
     document.body.appendChild(btn);
-    function refreshBtn(){ensureProfile().then(function(p){btn.style.display=(p&&(p.role==='supervisor'||p.role==='leader'))?'':'none';});}
+    function refreshBtn(){ensureProfile().then(function(p){btn.style.display=p?'':'none'; btn.setAttribute('aria-label',(p&&(p.role==='supervisor'||p.role==='leader'))?'مساعد المشرفين':'مساعد البوابة');});}
     refreshBtn(); setInterval(refreshBtn,4000);
     btn.onclick=function(){
       var ov=document.createElement('div');
@@ -531,7 +531,7 @@ setTimeout(apply,800);})();
     [/من انت|من أنت|muse|مساعد/, 'أنا مساعد البوابة، أجاوب على أسئلتك عن موقع لجنة جودة الحياة وأساعدك تتنقل فيه.']
   ];
   /* Layered assistant model: identity, retrieval, tools, permissions, guardrails, cache, logging */
-  var SYSTEM={name:'مساعد المشرفين',scope:'المشرفون والقيادة فقط'};
+  var SYSTEM={name:'مساعد البوابة',supName:'مساعد المشرفين',scope:'الأعضاء، ونسخة للمشرفين والقيادة'};
   var cache={};
   function logQ(q,route){try{var l=JSON.parse(localStorage.getItem('qol_assistant_log')||'[]');l.push({q:q.slice(0,120),route:route,t:Date.now()});localStorage.setItem('qol_assistant_log',JSON.stringify(l.slice(-50)));}catch(e){}}
   function guard(q){
@@ -564,12 +564,11 @@ setTimeout(apply,800);})();
     if(cache[q]){logQ(q,'cache');return cache[q];}
     await ensureProfile();
     var role=window.QOL_PROFILE?QOL_PROFILE.role:'زائر';
-    if(role!=='supervisor'&&role!=='leader'){logQ(q,'rbac-supervisors');return 'مساعد المشرفين متاح للمشرفين والقيادة فقط.';}
     var fromTool=await tool(q);
     if(fromTool){logQ(q,'tool');return fromTool;}
     try{
       if(window.QOL&&QOL.supabase&&window.QOL_PROFILE){
-        var fn=await QOL.supabase.functions.invoke('assistant',{body:{question:q,role:role}});
+        var fn=await QOL.supabase.functions.invoke('assistant',{body:{question:q,role:role,mode:(role==='supervisor'||role==='leader')?'supervisors':'members'}});
         if(fn&&fn.data&&fn.data.answer){logQ(q,'llm');cache[q]=fn.data.answer;return fn.data.answer;}
       }
     }catch(e){}
@@ -580,20 +579,23 @@ setTimeout(apply,800);})();
   }
   function init(){
     if(document.getElementById('museAssistantBtn'))return;
-    var btn=document.createElement('button');btn.id='museAssistantBtn';btn.type='button';btn.setAttribute('aria-label','مساعد المشرفين');
+    var btn=document.createElement('button');btn.id='museAssistantBtn';btn.type='button';btn.setAttribute('aria-label','مساعد البوابة');
     btn.textContent='✦';
     btn.style.cssText='position:fixed;bottom:92px;inset-inline-start:14px;z-index:80;width:48px;height:48px;border-radius:50%;border:1px solid var(--line,#ddd);background:#0a7d4f;color:#fff;font-size:22px;box-shadow:0 6px 20px rgba(0,0,0,.2);cursor:pointer';
     btn.style.display='none';
     document.body.appendChild(btn);
-    function refreshBtn(){ensureProfile().then(function(p){btn.style.display=(p&&(p.role==='supervisor'||p.role==='leader'))?'':'none';});}
+    function refreshBtn(){ensureProfile().then(function(p){btn.style.display=p?'':'none'; btn.setAttribute('aria-label',(p&&(p.role==='supervisor'||p.role==='leader'))?'مساعد المشرفين':'مساعد البوابة');});}
     refreshBtn(); setInterval(refreshBtn,4000);
     btn.onclick=function(){
       if(document.getElementById('museAssistant'))return;
+      var isSup=window.QOL_PROFILE&&(QOL_PROFILE.role==='supervisor'||QOL_PROFILE.role==='leader');
+      var aTitle=isSup?'مساعد المشرفين':'مساعد البوابة';
+      var aSub=isSup?'اسألني عن إدارة الأعضاء، النقاط، الفرص، والاستفتاءات…':'اسألني عن الموقع: الدخول، النقاط، الفرص…';
       var dk=document.querySelector('.qol.dark');
       var ov=document.createElement('div');ov.id='museAssistant';
       ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998;display:flex;align-items:flex-end;justify-content:center';
       ov.innerHTML='<div style="background:'+(dk?'#131916':'#fff')+';color:'+(dk?'#EDF3EF':'#111')+';border-radius:20px 20px 0 0;padding:18px;width:100%;max-width:480px;max-height:85vh;display:flex;flex-direction:column">'
-        +'<h3 style="margin:0 0 4px">✦ مساعد المشرفين</h3><div style="font-size:13px;opacity:.75;margin-bottom:10px">اسألني عن إدارة الأعضاء، النقاط، الفرص، والاستفتاءات…</div>'
+        +'<h3 style="margin:0 0 4px">✦ '+aTitle+'</h3><div style="font-size:13px;opacity:.75;margin-bottom:10px">'+aSub+'</div>'
         +'<div id="maLog" style="overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:140px"></div>'
         +'<div style="display:flex;gap:8px;margin-top:12px"><input id="maInput" placeholder="اكتب سؤالك…" style="flex:1;font-size:16px;min-width:0;padding:12px;border-radius:12px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit"><button id="maSend" style="padding:12px 18px;border:0;border-radius:12px;background:#0a7d4f;color:#fff;font-weight:700;cursor:pointer">إرسال</button></div>'
         +'<button id="maClose" style="width:100%;padding:10px;margin-top:8px;border:0;background:none;color:inherit;cursor:pointer;opacity:.7">إغلاق</button></div>';
@@ -604,7 +606,7 @@ setTimeout(apply,800);})();
         d.style.cssText='max-width:85%;padding:10px 14px;border-radius:16px;line-height:1.7;'+(me?'align-self:flex-start;background:#0a7d4f;color:#fff':'align-self:flex-end;background:rgba(128,128,128,.16)');
         d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;
       }
-      bubble('أهلًا! أنا مساعد المشرفين. كيف أقدر أساعدك في إدارة اللجنة اليوم؟');
+      bubble(isSup?'أهلًا! أنا مساعد المشرفين. كيف أقدر أساعدك في إدارة اللجنة اليوم؟':'أهلًا! كيف أقدر أساعدك في البوابة اليوم؟');
       function send(){var q=input.value.trim();if(!q)return;bubble(q,true);input.value='';answer(q).then(function(a){bubble(a);});}
       ov.querySelector('#maSend').onclick=send;
       input.addEventListener('keydown',function(e){if(e.key==='Enter')send();});

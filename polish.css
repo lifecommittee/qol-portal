@@ -189,3 +189,12 @@ html body .qol-colorblind:not(.dark){--ring:0 0 0 3px rgba(0,114,178,.4)}
 .qol-reduced-motion .ach-card *::before,.qol-reduced-motion .ach-card *::after{
   animation:revert!important; transition:revert!important;
 }
+
+/* المساعد داخل حدود البوابة: لوحة مدمجة بهوامش، لا تغطية كاملة */
+#museAssistant{padding:12px!important;box-sizing:border-box}
+#museAssistant .ma-sheet{
+  width:min(100%,480px)!important; max-width:480px!important; box-sizing:border-box;
+  margin:0 auto calc(6px + env(safe-area-inset-bottom))!important;
+  border-radius:26px!important; max-height:82dvh!important; overflow:hidden;
+}
+#museAssistant #maLog{flex:1 1 auto;min-height:120px}

@@ -544,10 +544,10 @@ setTimeout(apply,800);})();
   async function tool(q){
     if(!window.QOL||!window.QOL_PROFILE)return null;
     try{
-      if(/نقاطي|كم نقطة|رصيدي/.test(q)&&QOL.myPoints){var r=await QOL.myPoints();if(r&&r.data!=null)return 'نقاطك الحالية: '+(r.data.total!=null?r.data.total:r.data)+' نقطة.';}
+      if(!/خطة|كيف|ارفع|أرفع|ازيد|أزيد|اكسب|أكسب/.test(q)&&/(كم|وش|ايش|إيش).*(نقاطي|رصيدي|نقطة عندي)|^نقاطي[؟?]?$/.test(q)&&QOL.myPoints){var r=await QOL.myPoints();if(r&&r.data!=null)return 'نقاطك الحالية: '+(r.data.total!=null?r.data.total:r.data)+' نقطة.';}
       if(/فرص.*(مفتوح|متاح)|وش الفرص/.test(q)&&QOL.opportunities){var o=await QOL.opportunities();if(o&&o.data)return o.data.length?('فيه '+o.data.length+' فرصة مفتوحة، تلقاها في تبويب الفرص.'):'ما فيه فرص مفتوحة حاليًا.';}
       if(/استفتاء.*(مفتوح|جديد)/.test(q)&&QOL.polls){var p2=await QOL.polls();if(p2&&p2.data)return p2.data.length?('فيه '+p2.data.length+' استفتاء، تلقاه في الرئيسية.'):'ما فيه استفتاءات مفتوحة حاليًا.';}
-      if(/إعلان|اعلان|جديد/.test(q)&&QOL.announcements){var a=await QOL.announcements();if(a&&a.data&&a.data.length)return 'آخر إعلان: '+(a.data[0].title||a.data[0].body||'موجود في الرئيسية');}
+      if(/آخر إعلان|اخر اعلان|وش الجديد|ايش الجديد|إيش الجديد/.test(q)&&QOL.announcements){var a=await QOL.announcements();if(a&&a.data&&a.data.length)return 'آخر إعلان: '+(a.data[0].title||a.data[0].body||'موجود في الرئيسية');}
     }catch(e){}
     return null;
   }

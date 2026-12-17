@@ -607,7 +607,20 @@ setTimeout(apply,800);})();
         d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;
       }
       bubble('أهلًا! كيف أقدر أساعدك في البوابة اليوم؟');
-      function send(){var q=input.value.trim();if(!q)return;bubble(q,true);input.value='';answer(q).then(function(a){bubble(a);});}
+      var sending=false,lastSend=0;
+      function send(){
+        var q=input.value.trim();if(!q)return;
+        var now=Date.now();
+        if(sending||now-lastSend<3000){bubble('انتظر شوي بين الأسئلة عشان ما يصير سبام 🙏');return;}
+        var times=[];try{times=JSON.parse(localStorage.getItem('qol_assistant_times')||'[]');}catch(e){}
+        times=times.filter(function(t){return now-t<3600000;});
+        if(times.length>=30){bubble('وصلت حد الأسئلة هذي الساعة (30). جرّب بعد شوي.');return;}
+        times.push(now);try{localStorage.setItem('qol_assistant_times',JSON.stringify(times));}catch(e){}
+        sending=true;lastSend=now;
+        var sendBtn=ov.querySelector('#maSend');sendBtn.disabled=true;sendBtn.style.opacity='.55';
+        bubble(q,true);input.value='';
+        answer(q).then(function(a){bubble(a);}).finally(function(){sending=false;sendBtn.disabled=false;sendBtn.style.opacity='';});
+      }
       var chips=['كم نقاطي؟','كيف أكسب النقاط؟','وش الفرص المفتوحة؟','وش آخر إعلان؟','كيف أقدّم مقترح؟','وش اللجان الموجودة؟'];
       var chipBox=ov.querySelector('#maChips');
       chips.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.style.cssText='padding:8px 14px;border-radius:999px;border:1px solid rgba(10,125,79,.45);background:rgba(10,125,79,.10);color:inherit;font-size:14px;cursor:pointer';b.onclick=function(){input.value=c;send();};chipBox.appendChild(b);});

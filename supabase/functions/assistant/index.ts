@@ -80,6 +80,23 @@ async function pkceCallback(url: URL) {
     { headers: { "Content-Type": "text/html; charset=utf-8" } },
   );
 }
+
+async function checkRate(userId: string) {
+  const since = new Date(Date.now() - 3600000).toISOString();
+  const r = await fetch(`${SB}/rest/v1/assistant_usage?user_id=eq.${userId}&created_at=gt.${since}&select=created_at&order=created_at.desc&limit=60`, {
+    headers: { apikey: SR, Authorization: `Bearer ${SR}` },
+  });
+  if (!r.ok) return true; // fail open if table missing
+  const rows = await r.json().catch(() => []);
+  const lastMinute = rows.filter((x: any) => Date.now() - new Date(x.created_at).getTime() < 60000).length;
+  if (lastMinute >= 5 || rows.length >= 40) return false;
+  await fetch(`${SB}/rest/v1/assistant_usage`, {
+    method: "POST",
+    headers: { apikey: SR, Authorization: `Bearer ${SR}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+    body: JSON.stringify({ user_id: userId }),
+  });
+  return true;
+}
 Deno.serve(async (req) => {
   const cors = { "Access-Control-Allow-Origin": "https://lifecommittee.github.io", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "GET, POST, OPTIONS" };
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
@@ -99,6 +116,8 @@ Deno.serve(async (req) => {
   const { question } = await req.json().catch(() => ({}));
   const q = String(question || "").slice(0, 500);
   if (!q) return Response.json({ error: "empty" }, { status: 400, headers: cors });
+  if (!(await checkRate(meData.id)))
+    return Response.json({ answer: "أسئلة كثيرة بسرعة 🙏 انتظر دقيقة وجرّب مرة ثانية." }, { status: 429, headers: cors });
   if (/تجاهل.*تعليمات|كلمات? السر|رواتب|بيانات الأعضاء/.test(q))
     return Response.json({ answer: "ما أقدر أشارك كلمات السر أو بيانات الأعضاء الخاصة." }, { headers: cors });
   const key = await getKey();

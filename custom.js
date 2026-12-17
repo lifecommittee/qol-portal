@@ -541,8 +541,13 @@ setTimeout(apply,800);})();
     KB.forEach(function(item){var m=q.match(item[0]);if(m&&m[0].length>score){score=m[0].length;best=item[1];}});
     return best;
   }
+  async function ensureProfile(){
+    if(window.QOL_PROFILE)return window.QOL_PROFILE;
+    try{ if(window.QOL&&QOL.currentProfile){var r=await QOL.currentProfile(); var p=r&&r.data&&(r.data.profile||r.data); if(p){window.QOL_PROFILE=p; if(r.data.member)window.QOL_MEMBER=r.data.member; return p;}} }catch(e){}
+    return null;
+  }
   async function tool(q){
-    if(!window.QOL||!window.QOL_PROFILE)return null;
+    if(!window.QOL||!(await ensureProfile()))return null;
     try{
       if(!/خطة|كيف|ارفع|أرفع|ازيد|أزيد|اكسب|أكسب/.test(q)&&/(كم|وش|ايش|إيش).*(نقاطي|رصيدي|نقطة عندي)|^نقاطي[؟?]?$/.test(q)&&QOL.myPoints){var r=await QOL.myPoints();if(r&&r.data!=null)return 'نقاطك الحالية: '+(r.data.total!=null?r.data.total:r.data)+' نقطة.';}
       if(/فرص.*(مفتوح|متاح)|وش الفرص/.test(q)&&QOL.opportunities){var o=await QOL.opportunities();if(o&&o.data)return o.data.length?('فيه '+o.data.length+' فرصة مفتوحة، تلقاها في تبويب الفرص.'):'ما فيه فرص مفتوحة حاليًا.';}
@@ -554,6 +559,7 @@ setTimeout(apply,800);})();
   async function answer(q){
     var g=guard(q);if(g){logQ(q,'guardrail');return g;}
     if(cache[q]){logQ(q,'cache');return cache[q];}
+    await ensureProfile();
     var role=window.QOL_PROFILE?QOL_PROFILE.role:'زائر';
     if(/صلاحيات|منح نقاط|إدارة الأعضاء|ادارة الاعضاء/.test(q)&&role==='member'){logQ(q,'rbac');return 'هذي من صلاحيات المشرفين والقيادة، ما تظهر لحساب العضو.';}
     var fromTool=await tool(q);

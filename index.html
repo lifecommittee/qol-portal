@@ -8,7 +8,7 @@ function _0x1776(_0x180311,_0x33c0cb){_0x180311=_0x180311-0xa8;var _0x2e107e=_0x
   <link rel="stylesheet" href="polish.css?v=1797523000">
   <link rel="stylesheet" href="member-card.css?v=1797523000">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#13744A">
 <link rel="manifest" href="manifest.webmanifest">
 <title>لوحة أعضاء لجنة جودة الحياة</title>
@@ -821,6 +821,7 @@ body{overflow-x:clip}
 }
 
 </style>
+<link rel="stylesheet" href="ux.css?v=1797600000">
 </head>
 <body>
 <div id="qolRoot" class="qol light" dir="rtl" style="min-height: 100vh; background: var(--bg); color: var(--fg); font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.6; display: flex; flex-wrap: wrap">
@@ -845,27 +846,23 @@ body{overflow-x:clip}
     <div class="ipad-login-form-pane">
       <div style="display: flex; flex-direction: column; gap: 4px">
         <div style="font-size: 19px; font-weight: 700">تسجيل الدخول</div>
-        <div style="font-size: 13px; color: var(--mut)">أدخل اسم المستخدم وكلمة المرور</div>
-      </div>
-      <div class="role-switch" role="group" aria-label="نوع الحساب">
-        <button type="button" class="role-opt active" data-role="member">حساب عضو</button>
-        <button type="button" class="role-opt" data-role="supervisor">بوابة المشرفين</button>
+        <div style="font-size: 13px; color: var(--mut)">للأعضاء والمشرفين، وتُفتح لك صفحتك حسب حسابك</div>
       </div>
       <form id="loginForm" style="display: flex; flex-direction: column; gap: 14px">
       <div style="display: flex; flex-direction: column; gap: 6px">
         <label for="loginName" style="font-size: 13px; font-weight: 600">اسم المستخدم</label>
-        <input id="loginName" type="text" autocomplete="off" required placeholder="username" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; box-sizing: border-box; width: 100%">
+        <input id="loginName" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" dir="ltr" required style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; box-sizing: border-box; width: 100%">
       </div>
       <div style="display: flex; flex-direction: column; gap: 6px">
         <label for="loginPass" style="font-size: 13px; font-weight: 600">كلمة المرور</label>
-        <input id="loginPass" type="password" required placeholder="••••••••" style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; box-sizing: border-box; width: 100%">
+        <div class="ux-pw"><input id="loginPass" name="password" type="password" autocomplete="current-password" enterkeyhint="go" dir="ltr" required style="min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: inherit; box-sizing: border-box; width: 100%"><button type="button" class="ux-eye" data-eye="loginPass" aria-label="إظهار كلمة المرور" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="3"/><path class="ux-eye-x" d="M4 4l16 16"/></svg></button></div>
       </div>
-      <div id="loginError" style="display: none; font-size: 13px; color: var(--warn); background: var(--warnbg); padding: 8px 12px; border-radius: 8px"></div>
+      <div id="loginError" role="alert" style="display: none; font-size: 13px; color: var(--warn); background: var(--warnbg); padding: 8px 12px; border-radius: 8px"></div>
       <button type="submit" style="min-height: 46px; border-radius: 10px; border: none; background: var(--acc); color: var(--on); font-weight: 700; font-size: 15px; margin-top: 4px">تسجيل الدخول</button>
     </form>
-      <div style="display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px"><span style="flex:1;height:1px;background:var(--line)"></span>أو<span style="flex:1;height:1px;background:var(--line)"></span></div>
+      <div class="guest-alt" style="display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px"><span style="flex:1;height:1px;background:var(--line)"></span>أو<span style="flex:1;height:1px;background:var(--line)"></span></div>
       <button type="button" id="guestBtn" style="min-height:46px;border-radius:10px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-weight:700;font-size:15px;cursor:pointer">الدخول كزائر بدون تسجيل</button>
-      <div style="font-size:12px;color:var(--mut);text-align:center;margin-top:-6px">للاطلاع على الفعاليات القادمة وإرسال اقتراح فقط</div>
+      <div class="guest-alt" style="font-size:12px;color:var(--mut);text-align:center;margin-top:-6px">للاطلاع على الفعاليات القادمة وإرسال اقتراح فقط</div>
       
     </div>
   </div>
@@ -911,6 +908,7 @@ body{overflow-x:clip}
 <div style="display: flex; align-items: center; gap: 8px">
 <button type="button" id="themeToggleBtn" class="m-icon-btn" title="تبديل الوضع"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg><span id="themeLabel" class="m-hide-sm">الوضع الداكن</span></button>
 <button type="button" id="notifBtn" class="m-icon-btn" aria-label="الإشعارات" title="الإشعارات"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg><span id="notifBadge" class="m-badge" hidden>0</span></button>
+<button type="button" class="m-icon-btn ux-acc" data-ux="settings" aria-label="حسابي والإعدادات" title="حسابي والإعدادات"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="8" r="3.800"></circle><path d="M4.500 20a7.500 7.500 0 0 1 15 0"></path></svg></button>
 <button type="button" id="pwBtn" class="m-icon-btn" aria-label="تغيير كلمة السر" title="تغيير كلمة السر"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3"></path><path d="m16 7 3 3"></path></svg></button>
 <button type="button" id="logoutBtn" class="m-icon-btn" aria-label="تسجيل الخروج" title="تسجيل الخروج"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path><polyline points="9,8 5,12 9,16"></polyline><path d="M5 12h10"></path></svg></button>
 </div>
@@ -986,7 +984,7 @@ body{overflow-x:clip}
 <div style="flex: 1 1 220px; height: 8px; border-radius: 4px; background: var(--soft)"><div id="achBar" style="width: 0%; height: 8px; border-radius: 4px; background: var(--acc); transition: width .8s ease"></div></div>
 <div id="achTally" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
 </div>
-<div style="display: flex; align-items: flex-start; gap: 10px; color: var(--mut); font-size: 13px; line-height: 1.6"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: var(--acc); margin-top: 2px"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.3 2.4-5.4 3.6-8.3.7 1.6 1.7 2.6 2.9 3.2.3-2.5 1.4-4.6 3.3-6.2.2 3.4 3.2 5.6 3.2 10 0 4.6-2.9 7.5-6.5 7.5z"></path></svg><span>تحديات اللجنة (المذاكرة، المشي وغيرها) تُحتسب عند نشر إنجازك في تويتر مع هاشتاق اللجنة [#الهاشتاق]، وتراجع اللجنة المنشورات وتعتمد الكأس.</span></div>
+<div style="display: flex; align-items: flex-start; gap: 10px; color: var(--mut); font-size: 13px; line-height: 1.6"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; color: var(--acc); margin-top: 2px"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6.2 0-3.3 2.4-5.4 3.6-8.3.7 1.6 1.7 2.6 2.9 3.2.3-2.5 1.4-4.6 3.3-6.2.2 3.4 3.2 5.6 3.2 10 0 4.6-2.9 7.5-6.5 7.5z"></path></svg><span>تحديات اللجنة (المذاكرة، المشي وغيرها) تُحتسب عند نشر إنجازك في منصة X مع هاشتاق اللجنة، وتراجع اللجنة المنشورات وتعتمد الكأس.</span></div>
 <div id="achGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 16px"></div>
 </section>
 <section id="seasonSec" hidden style="display: flex; flex-direction: column; gap: 12px">
@@ -1051,6 +1049,7 @@ body{overflow-x:clip}
     <div style="display: flex; align-items: center; gap: 10px">
       <button type="button" id="supThemeToggleBtn" class="m-icon-btn" title="تبديل الوضع"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"></path></svg><span id="supThemeLabel" class="m-hide-sm">الوضع الداكن</span></button>
       <button type="button" id="supNotifBtn" class="m-icon-btn" aria-label="إشعارات المشرفين" title="الإشعارات" style="position:relative"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span id="supNotifDot" style="display:none;position:absolute;top:-4px;left:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--warn);color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;padding:0 4px"></span></button>
+      <button type="button" class="m-icon-btn ux-acc" data-ux="settings" aria-label="حسابي والإعدادات" title="حسابي والإعدادات"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="8" r="3.800"></circle><path d="M4.500 20a7.500 7.500 0 0 1 15 0"></path></svg></button>
       <button type="button" id="supPwBtn" class="m-icon-btn" style="display: none" aria-label="تغيير كلمة السر" title="تغيير كلمة السر"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="8" cy="15" r="4"></circle><path d="M10.8 12.2 20 3"></path><path d="m16 7 3 3"></path></svg></button>
       <button type="button" id="supLogoutBtn" class="m-icon-btn" aria-label="تسجيل الخروج" title="تسجيل الخروج"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path><polyline points="9,8 5,12 9,16"></polyline><path d="M5 12h10"></path></svg></button>
     </div>
@@ -1086,10 +1085,10 @@ body{overflow-x:clip}
 <div class="tip-acts"><button type="button" class="tip-more" id="supTipNext"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><polyline points="20,4 20,11 13,11"></polyline></svg><span>نصيحة أخرى</span></button></div>
 </section>
 <section class="s-quick" aria-label="إجراءات سريعة">
-<button type="button" class="m-action m-action-primary" data-sgo="members"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg><span>منح نقاط</span></button>
-<button type="button" class="m-action" data-sgo="publish"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 10v4h3l7 4.5v-13L7 10H4z"></path><path d="M17.5 9a4 4 0 0 1 0 6"></path></svg><span>نشر إعلان</span></button>
-<button type="button" class="m-action" data-sgo="members"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="5" y="4.5" width="14" height="16.5" rx="2"></rect><path d="M9 3h6v3H9z"></path><polyline points="8.5,13.5 11,16 15.5,11"></polyline></svg><span>تسجيل حضور</span></button>
-<button type="button" class="m-action" data-sgo="publish"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"></path><path d="M3.5 12.5h17"></path></svg><span>طرح فرصة</span></button>
+<button type="button" class="m-action m-action-primary" data-sgo="members" data-sec="supPoints"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"></path></svg><span>منح نقاط</span></button>
+<button type="button" class="m-action" data-sgo="publish" data-sec="supAnnounce"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M4 10v4h3l7 4.5v-13L7 10H4z"></path><path d="M17.5 9a4 4 0 0 1 0 6"></path></svg><span>نشر إعلان</span></button>
+<button type="button" class="m-action" data-sgo="members" data-sec="supAttend"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="5" y="4.5" width="14" height="16.5" rx="2"></rect><path d="M9 3h6v3H9z"></path><polyline points="8.5,13.5 11,16 15.5,11"></polyline></svg><span>تسجيل حضور</span></button>
+<button type="button" class="m-action" data-sgo="publish" data-sec="supTasks"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="3.5" y="7" width="17" height="12.5" rx="2"></rect><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"></path><path d="M3.5 12.5h17"></path></svg><span>طرح فرصة</span></button>
 </section>
 </div>
 <div class="s-view" data-sview="founders" hidden>
@@ -1100,9 +1099,10 @@ body{overflow-x:clip}
   </section>
 </div>
 <div class="s-view" data-sview="members" hidden>
+<div class="ux-jump" role="group" aria-label="أقسام الصفحة"><button type="button" data-jump="supHR">الأعضاء</button><button type="button" data-jump="supPoints">النقاط</button><button type="button" data-jump="supAttend">الحضور</button></div>
 <section id="supHR" style="background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
     <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
-      <h2 style="margin: 0; font-size: 19px; font-weight: 700">إدارة الموارد البشرية (الأعضاء)</h2>
+      <h2 style="margin: 0; font-size: 19px; font-weight: 700">الأعضاء</h2>
       <button type="button" id="addMemberOpenBtn" style="min-height: 42px; padding: 0 16px; border-radius: 10px; border: none; background: var(--acc); color: var(--on); font-weight: 600">+ إضافة عضو</button>
     </div>
     <div style="display: flex; flex-wrap: wrap; gap: 10px">
@@ -1144,7 +1144,7 @@ body{overflow-x:clip}
         </div>
         <select id="ptsMemberSelect" class="sup-input"></select>
         <div style="display: flex; gap: 10px">
-          <input id="ptsAmount" type="number" placeholder="النقاط (مثال: 20 أو -5)" class="sup-input" style="flex: 1">
+          <input id="ptsAmount" type="number" placeholder="عدد النقاط" aria-label="عدد النقاط، والخصم بالسالب" class="sup-input" style="flex: 1">
           <select id="ptsPreset" class="sup-input" style="flex: 1">
             <option value="">اختر سببًا سريعًا...</option>
             <option value="10|حضور اجتماع">حضور اجتماع (+10)</option>
@@ -1164,7 +1164,7 @@ body{overflow-x:clip}
 <section id="supAttend" style="background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-size: 19px; font-weight: 700">تسجيل الحضور</h2>
 <div class="m-mut13">حدّد الحاضرين في اجتماع أو فعالية، وتُضاف لهم نقاط الحضور مرة وحدة.</div>
-<div style="display: flex; gap: 8px; flex-wrap: wrap"><input id="attTitle" class="sup-input" style="flex: 2 1 220px" placeholder="اسم الاجتماع أو الفعالية"><select id="attPreset" class="sup-input" style="flex: 1 1 150px" aria-label="نقاط سريعة"><option value="">نقاط سريعة...</option><option value="10">حضور اجتماع (+10)</option><option value="15">تغطية فعالية (+15)</option><option value="0">بدون نقاط</option></select><input id="attPts" type="number" class="sup-input" value="10" style="flex: 0 1 100px" aria-label="النقاط لكل حاضر"></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><input id="attTitle" class="sup-input" style="flex: 2 1 220px" placeholder="اسم الاجتماع أو الفعالية"><select id="attPreset" class="sup-input" style="flex: 1 1 150px" aria-label="نقاط سريعة"><option value="">نقاط سريعة...</option><option value="10">حضور اجتماع (+10)</option><option value="15">تغطية فعالية (+15)</option><option value="0">بدون نقاط</option></select><label class="ux-inl"><span>النقاط لكل حاضر</span><input id="attPts" type="number" inputmode="numeric" class="sup-input" value="10"></label></div>
 <div id="attBox"></div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" class="sp-btn" id="attAll">تحديد الكل</button><button type="button" class="sp-btn sp-pri" id="attSave">تسجيل الحضور (<span id="attN">0</span>)</button></div>
 </section>
@@ -1204,7 +1204,7 @@ body{overflow-x:clip}
         <option value="الديكور والمكان">الديكور والمكان</option>
         </select>
       <input id="supOppDesc" type="text" placeholder="وصف مختصر (اختياري)" class="sup-input" style="flex: 2 1 220px">
-      <input id="supOppSlots" type="number" min="1" value="1" placeholder="العدد المطلوب" class="sup-input" style="flex: 0 1 110px">
+      <label class="ux-inl"><span>العدد المطلوب</span><input id="supOppSlots" type="number" inputmode="numeric" min="1" max="500" value="1" class="sup-input"></label>
       <button type="submit" style="min-height: 42px; padding: 0 18px; border-radius: 10px; border: none; background: var(--acc); color: var(--on); font-weight: 600">طرح الفرصة</button>
     </form>
     <div id="supOppList" style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--mut)"></div>
@@ -1297,6 +1297,24 @@ body{overflow-x:clip}
   let COMMS = ["اللجنة الإعلامية", "اللجنة العلمية", "القبول والتسجيل", "العلاقات العامة", "الديكور والمكان"];
   const norm = (v) => String(v || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim().toLowerCase();
   const findMember = (name) => { const n = norm(name); return n ? (state.members || []).find((m) => norm(m.name) === n) || null : null; };
+  /* بيانات الخادم للحساب الحالي (server-sync.js). تبقى في الذاكرة فقط ولا تُحفظ في المتصفح. */
+  const SX = () => { const q = window.QOL_SYNC; return q && state.user && window.QOL_PROFILE && q.data && q.data.uid === window.QOL_PROFILE.id ? q.data : null; };
+  const mix = (srv, local) => (srv && srv.length ? srv.concat((local || []).filter((x) => !/^seed-/.test(String(x.id)))) : (local || []));
+  const allAnns = () => mix(SX() && SX().anns, state.announcements);
+  const allOpps = () => mix(SX() && SX().opps, state.supOpps);
+  const allSugs = () => mix(SX() && SX().sugs, state.suggestions);
+  const srvMembers = () => (SX() && SX().members) || [];
+  const allMembers = () => { const sm = srvMembers(); return sm.length ? sm.concat((state.members || []).filter((m) => !sm.some((x) => x.id === m.id || norm(x.name) === norm(m.name)))) : (state.members || []); };
+  async function srvSync(force) {
+    if (!window.QOL_SYNC || !window.QOL_PROFILE || !state.user) return;
+    const uid = window.QOL_PROFILE.id, d = await window.QOL_SYNC.load(force);
+    if (!d || !state.user || !window.QOL_PROFILE || window.QOL_PROFILE.id !== uid) return;
+    if (state.role === 'member') {
+      const m = findMember(state.user);
+      if (m && d.me) { m.id = d.me.id; m.committee = d.me.committee || NO_COMM; m.comms2 = d.me.comms2; m.role = d.me.role; m.status = d.me.status; m.lbHide = d.me.lbHide; if (d.points != null) m.points = d.points; saveState(); }
+      renderMember();
+    } else if (state.role === 'supervisor') { renderSupervisor(); if (state.sView === 'members' && !document.querySelector('#attList input:checked')) renderAttend(); }
+  }
   const inComm = (m, c) => !!m && (m.committee === c || (m.comms2 || []).indexOf(c) !== -1);
   const commsOf = (m) => [m.committee].concat((m.comms2 || []).filter((c) => c !== m.committee));
   const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1337,11 +1355,12 @@ body{overflow-x:clip}
   let toastTimer = null;
   function showToast(msg) {
     toastEl.textContent = msg;
+    toastEl.classList.toggle('bad', /^(تعذ|لا |لم |ليس|هذا ال|اكتب|حدد|اختر|هذه ال|محاول|انته|النقاط يجب|وصلت حد|تتجاوز|تجاوزت|الملف|حدث خطأ|قيمة|الحذف|سجّل الدخول|بطاقات)/.test(msg));
     toastEl.style.display = 'flex';
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toastEl.style.display = 'none';
-    }, 3000);
+    }, Math.max(3000, String(msg).length * 70));
   }
 
   function openModal(title, htmlContent) {
@@ -1382,6 +1401,7 @@ body{overflow-x:clip}
       if (loginThemeLabel) loginThemeLabel.textContent = 'الوضع الداكن';
       if (supThemeLabel) supThemeLabel.textContent = 'الوضع الداكن';
     }
+    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = state.dark ? '#0D1310' : '#F4F2EC';
   }
 
   function applyAuth() {
@@ -1428,7 +1448,8 @@ body{overflow-x:clip}
 
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const nameVal = loginName.value.trim();
+    if (loginForm.dataset.busy) return;
+    const nameVal = loginName.value.trim().replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c));
     const passVal = loginPass.value.trim();
     if (!nameVal || !passVal) {
       loginError.textContent = 'يرجى إدخال اسم المستخدم وكلمة المرور';
@@ -1440,8 +1461,11 @@ body{overflow-x:clip}
     // Server-only login: names, roles and passwords live in Supabase, never in this code.
     if (!window.QOL || !window.QOL.login) { fail('تعذّر الاتصال بالخادم — تحقق من الإنترنت ثم حاول مرة أخرى'); return; }
     let res;
+    loginError.style.display = 'none'; loginForm.dataset.busy = '1';
+    const subBtn = loginForm.querySelector('button[type="submit"]'); subBtn.disabled = true; subBtn.textContent = 'جارٍ الدخول…';
     try { res = await window.QOL.login(nameVal, passVal); }
     catch (err) { fail('تعذّر الاتصال بالخادم — تحقق من الإنترنت ثم حاول مرة أخرى'); return; }
+    finally { delete loginForm.dataset.busy; subBtn.disabled = false; subBtn.textContent = 'تسجيل الدخول'; }
     if (!res || res.error || !res.data || !res.data.profile) { fail(res && res.error); return; }
     const prof = res.data.profile, mem = res.data.member;
     failN = 0;
@@ -1456,20 +1480,22 @@ body{overflow-x:clip}
       state.members.push({ id: (mem && mem.id) || ('srv-' + prof.username), name: state.user, committee: NO_COMM, role: (mem && mem.title) || 'عضو', status: 'نشط', points: 0 });
     }
     logAct('دخول', state.role === 'supervisor' ? 'تسجيل دخول مشرف' : 'تسجيل دخول عضو');
-    saveState(); applyAuth();
+    state.view = 'home'; state.sView = 'home';
+    saveState(); applyAuth(); srvSync(true);
     showToast('مرحبًا بك، ' + state.user);
     if (prof.must_change_password) {
       const ov=document.createElement('div'); ov.id='setupOverlay';
       ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
-      ov.innerHTML='<div style="background:var(--card,#fff);color:inherit;border-radius:16px;padding:22px;max-width:380px;width:100%"><h3 style="margin:0 0 6px">أهلًا بك 👋</h3><p style="margin:0 0 14px;opacity:.8">هذا أول دخول لك. اضبط كلمة مرور خاصة بك، واختر اسم مستخدم شخصي تدخل به بعد اليوم.</p><label>اسم المستخدم الجديد<input id="setupUser" dir="ltr" placeholder="مثال: ahmed.qol" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"></label><label>كلمة المرور الجديدة<input id="setupPass" type="password" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"></label><label>تأكيد كلمة المرور<input id="setupPass2" type="password" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"></label><div id="setupErr" style="color:#c0392b;min-height:20px"></div><button id="setupSave" style="width:100%;padding:12px;border:0;border-radius:10px;background:#0a7d4f;color:#fff;font-weight:700;cursor:pointer">حفظ والمتابعة</button><button id="setupLater" style="width:100%;padding:10px;border:0;background:none;cursor:pointer;opacity:.7">لاحقًا</button></div>';
-      document.body.appendChild(ov);
+      ov.innerHTML='<div style="background:var(--card,#fff);color:inherit;border-radius:16px;padding:22px;max-width:380px;width:100%"><h3 style="margin:0 0 6px">أهلًا بك 👋</h3><p style="margin:0 0 14px;opacity:.8">هذا أول دخول لك. اضبط كلمة مرور خاصة بك، واختر اسم مستخدم شخصي تدخل به بعد اليوم.</p><label>اسم المستخدم الجديد<input id="setupUser" dir="ltr" placeholder="مثال: ahmed.qol" autocomplete="username" autocapitalize="none" spellcheck="false" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"></label><label>كلمة المرور الجديدة<input id="setupPass" type="password" autocomplete="new-password" dir="ltr" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"></label><label>تأكيد كلمة المرور<input id="setupPass2" type="password" autocomplete="new-password" dir="ltr" style="width:100%;padding:10px;margin:6px 0 12px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box"></label><div id="setupErr" style="color:#c0392b;min-height:20px"></div><button id="setupSave" style="width:100%;padding:12px;border:0;border-radius:10px;background:#0a7d4f;color:#fff;font-weight:700;cursor:pointer">حفظ والمتابعة</button><button id="setupLater" style="width:100%;padding:10px;border:0;background:none;cursor:pointer;opacity:.7">لاحقًا</button></div>';
+      root.appendChild(ov);
       ov.querySelector('#setupLater').onclick=()=>ov.remove();
       ov.querySelector('#setupSave').onclick=async()=>{
         const u=ov.querySelector('#setupUser').value.trim(), pw=ov.querySelector('#setupPass').value, pw2=ov.querySelector('#setupPass2').value, err=ov.querySelector('#setupErr');
         if(!u){err.textContent='اختر اسم مستخدم';return;}
         if(pw.length<8){err.textContent='كلمة المرور 8 أحرف على الأقل';return;}
         if(pw!==pw2){err.textContent='كلمتا المرور غير متطابقتين';return;}
-        const r=await window.QOL.setupAccount(pw,u);
+        const sv=ov.querySelector('#setupSave'); if(sv.disabled)return; sv.disabled=true; err.textContent='جارٍ الحفظ…';
+        const r=await window.QOL.setupAccount(pw,u); sv.disabled=false;
         if(r.error){err.textContent=r.error;return;}
         window.QOL_PROFILE=r.data; ov.remove(); showToast('تم ضبط حسابك — دخولك القادم باسم: '+u);
       };
@@ -1629,6 +1655,7 @@ body{overflow-x:clip}
   const GUEST_OPEN = false; /* غيّرها إلى true لإعادة فتح واجهة الزوار */
   if (!GUEST_OPEN && state.role === 'guest') { state.user = null; state.role = null; saveState(); }
   const guestBtn = document.getElementById('guestBtn');
+  if (!GUEST_OPEN) document.documentElement.classList.add('guest-closed'); // تخفي ux.css زر الزوار ما دامت الواجهة مغلقة
   if (!GUEST_OPEN && guestBtn) { guestBtn.disabled = true; guestBtn.textContent = 'واجهة الزوار مغلقة مؤقتًا'; guestBtn.style.opacity = '.55'; guestBtn.style.cursor = 'not-allowed'; const gn = guestBtn.nextElementSibling; if (gn) gn.textContent = 'ستُفتح قريبًا'; }
   if (guestBtn) guestBtn.addEventListener('click', () => {
     if (!GUEST_OPEN) return;
@@ -1645,7 +1672,7 @@ body{overflow-x:clip}
 
   if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
-      state.user = null; if (window.QOL && window.QOL.logout) window.QOL.logout();
+      state.user = null; if (window.QOL && window.QOL.logout) window.QOL.logout(); window.QOL_PROFILE = window.QOL_MEMBER = null; if (window.QOL_SYNC) window.QOL_SYNC.clear();
       saveState();
       loginPass.value = '';
       applyAuth();
@@ -1656,7 +1683,7 @@ body{overflow-x:clip}
 
   if (supLogoutBtn) {
     supLogoutBtn.addEventListener('click', () => {
-      state.user = null; if (window.QOL && window.QOL.logout) window.QOL.logout();
+      state.user = null; if (window.QOL && window.QOL.logout) window.QOL.logout(); window.QOL_PROFILE = window.QOL_MEMBER = null; if (window.QOL_SYNC) window.QOL_SYNC.clear();
       saveState();
       loginPass.value = '';
       applyAuth();
@@ -1696,14 +1723,14 @@ body{overflow-x:clip}
   function renderSupervisor() {
     updSupDot();
     const scope = supScope();
-    const members = (state.members || []).filter((m) => !scope || inComm(m, scope));
+    const members = allMembers().filter((m) => !scope || inComm(m, scope));
     const activeCount = members.filter((m) => m.status === 'نشط').length;
     const totalPts = members.reduce((acc, m) => acc + (Number(m.points) || 0), 0);
     document.getElementById('supKpiMembers').textContent = members.length;
     document.getElementById('supKpiActive').textContent = activeCount + ' نشط';
     document.getElementById('supKpiPoints').textContent = totalPts;
-    document.getElementById('supKpiAnn').textContent = (state.announcements || []).length;
-    document.getElementById('supKpiOpps').textContent = (state.supOpps || []).length;
+    document.getElementById('supKpiAnn').textContent = allAnns().length;
+    document.getElementById('supKpiOpps').textContent = allOpps().length;
     countUp(['supKpiMembers', 'supKpiPoints', 'supKpiAnn', 'supKpiOpps']);
     renderSupTip();
 
@@ -1711,15 +1738,25 @@ body{overflow-x:clip}
     const filterComm = document.getElementById('hrCommitteeFilter').value;
     const tbody = document.getElementById('hrTableBody');
     const filtered = members.filter((m) => {
-      const okName = !searchQ || m.name.toLowerCase().includes(searchQ);
+      const okName = !searchQ || norm(m.name).includes(norm(searchQ));
       const okComm = filterComm === 'all' || inComm(m, filterComm);
       return okName && okComm;
     });
 
     if (filtered.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--mut);padding:20px">لا يوجد أعضاء مسجلون حاليًا. اضغط على «+ إضافة عضو» للبدء.</td></tr>';
+      const none = window.QOL_SYNC && window.QOL_SYNC.busy ? 'جارٍ تحميل الأعضاء…' : (window.QOL_SYNC && window.QOL_SYNC.failed && !members.length ? 'تعذّر تحميل الأعضاء. تأكد من الإنترنت ثم حدّث الصفحة.' : (members.length ? 'لا نتائج مطابقة. جرّب اسمًا آخر أو لجنة ثانية.' : 'لا يوجد أعضاء بعد.'));
+      tbody.innerHTML = '<tr class="hr-none"><td colspan="6" style="text-align:center;color:var(--mut);padding:20px">' + none + '</td></tr>';
     } else {
-      tbody.innerHTML = filtered.map((m) => `
+      tbody.innerHTML = filtered.map((m) => m.srv ? `
+        <tr>
+          <td style="font-weight:600">${esc(m.name)}</td>
+          <td>${esc(commsOf(m).join('، '))}</td>
+          <td>${esc(m.role)}</td>
+          <td><span class="hr-st${m.status === 'نشط' ? '' : ' off'}">${esc(m.status)}</span></td>
+          <td style="font-weight:700;color:var(--acc)">${m.points}</td>
+          <td><div style="display:flex;gap:6px"><button type="button" class="sp-btn hr-pts-btn" data-id="${esc(m.id)}">منح نقاط</button><button type="button" class="sp-btn hr-card-btn" data-n="${esc(m.name)}">البطاقة</button></div></td>
+        </tr>
+      ` : `
         <tr>
           <td style="font-weight:600">${esc(m.name)}</td>
           <td><div style="display:flex;gap:6px;align-items:center"><select class="hr-comm-sel sup-input" data-id="${esc(m.id)}" aria-label="لجنة ${esc(m.name)}" style="min-height:36px;min-width:150px;width:auto;flex:1">${[NO_COMM].concat(COMMS).map((c) => '<option' + (c === m.committee ? ' selected' : '') + '>' + esc(c) + '</option>').join('')}</select><button type="button" class="sp-btn hr-comms-btn" data-id="${esc(m.id)}">${(m.comms2 || []).length ? '+' + m.comms2.length + ' لجان' : '+ لجنة'}</button></div></td>
@@ -1737,10 +1774,12 @@ body{overflow-x:clip}
     }
 
     const ptsSel = document.getElementById('ptsMemberSelect');
+    const ptsWas = ptsSel.value;
     if (members.length === 0) {
-      ptsSel.innerHTML = '<option value="">أضف عضوًا أولًا لمنح النقاط</option>';
+      ptsSel.innerHTML = '<option value="">لا يوجد أعضاء بعد</option>';
     } else {
-      ptsSel.innerHTML = members.map((m) => `<option value="${m.id}">${esc(m.name)} (${m.points} نقطة)</option>`).join('');
+      ptsSel.innerHTML = '<option value="">اختر العضو</option>' + members.map((m) => `<option value="${m.id}">${esc(m.name)} (${m.points} نقطة)</option>`).join('');
+      if (ptsWas) ptsSel.value = ptsWas;
     }
 
     const ptsLogEl = document.getElementById('ptsLogList');
@@ -1756,10 +1795,10 @@ body{overflow-x:clip}
     }
 
     const annListEl = document.getElementById('supAnnList');
-    if ((state.announcements || []).length === 0) {
+    if (allAnns().length === 0) {
       annListEl.innerHTML = '<div style="color:var(--mut)">لم يتم نشر أي إعلانات بعد.</div>';
     } else {
-      annListEl.innerHTML = state.announcements.map((a) => `
+      annListEl.innerHTML = allAnns().map((a) => `
         <div style="padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
           <div>
             <div style="font-weight:700">${esc(a.title)}</div>
@@ -1772,10 +1811,10 @@ body{overflow-x:clip}
     }
 
     const oppListEl = document.getElementById('supOppList');
-    if ((state.supOpps || []).length === 0) {
+    if (allOpps().length === 0) {
       oppListEl.innerHTML = '<div>لا توجد فرص مطروحة حاليًا.</div>';
     } else {
-      oppListEl.innerHTML = state.supOpps.map((o) => {
+      oppListEl.innerHTML = allOpps().map((o) => {
         const names = (o.interested || []).map((n) => {
           const sk = (state.skills || {})[n] || [];
           return '<strong style="color:var(--fg)">' + esc(n) + '</strong>' + (sk.length ? ' (' + esc(sk.join('، ')) + ')' : '');
@@ -1792,10 +1831,10 @@ body{overflow-x:clip}
     }
 
     const sugEl = document.getElementById('supSugList');
-    if ((state.suggestions || []).length === 0) {
+    if (allSugs().length === 0) {
       sugEl.innerHTML = '<div>لم تصل مقترحات بعد.</div>';
     } else {
-      sugEl.innerHTML = state.suggestions.map((g) => `
+      sugEl.innerHTML = allSugs().map((g) => `
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)">
           <div><strong style="color:var(--fg)">${esc(g.title)}</strong> · من ${esc(g.user)}${g.desc ? '<div style="margin-top:4px">' + esc(g.desc) + '</div>' : ''}</div>
           <span class="sp-tag${g.status === 'no' ? ' tmp' : ''}">${SUG_ST[g.status || 'new']}</span>
@@ -1815,6 +1854,7 @@ body{overflow-x:clip}
           ${COMMS.map((c) => '<option>' + esc(c) + '</option>').join('')}
         </select>
         <input id="nmRole" type="text" value="عضو" placeholder="الدور (مثال: عضو / مصمم)" class="sup-input">
+        <div class="m-mut13">يُضاف إلى القائمة على هذا الجهاز فقط. حساب الدخول تنشئه القيادة من الخادم.</div>
         <button type="submit" style="min-height:42px;border-radius:10px;border:none;background:var(--acc);color:var(--on);font-weight:600">حفظ العضو</button>
       </form>
     `);
@@ -1844,6 +1884,9 @@ body{overflow-x:clip}
   });
 
   document.getElementById('hrTableBody').addEventListener('click', (e) => {
+    const cardB = e.target.closest('.hr-card-btn'), ptsB = e.target.closest('.hr-pts-btn');
+    if (cardB) { if (window.QOLCard) window.QOLCard.openByName(cardB.getAttribute('data-n')); return; }
+    if (ptsB) { document.getElementById('ptsMemberSelect').value = ptsB.getAttribute('data-id'); if (window.QOL_UX) window.QOL_UX.toSection(document.getElementById('supPoints')); return; }
     const cmb = e.target.closest('.hr-comms-btn');
     if (cmb) { openCommsModal(cmb.getAttribute('data-id')); return; }
     const toggleBtn = e.target.closest('.hr-toggle-btn');
@@ -1892,7 +1935,8 @@ body{overflow-x:clip}
     const memberId = document.getElementById('ptsMemberSelect').value;
     const delta = parseInt(document.getElementById('ptsAmount').value, 10);
     const reason = document.getElementById('ptsReason').value.trim() || 'تعديل نقاط إداري';
-    const m = state.members.find((x) => x.id === memberId);
+    const m = allMembers().find((x) => x.id === memberId), subB = e.target.querySelector('button[type="submit"]');
+    if (subB.disabled) return;
     if (!m || isNaN(delta) || delta === 0) {
       showToast('اختر عضوًا وأدخل عدد نقاط صحيحًا');
       return;
@@ -1908,7 +1952,9 @@ body{overflow-x:clip}
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(m.id || ''));
     if (isUuid && window.QOL && window.QOL.awardPoints) {
       let srv;
+      subB.disabled = true; subB.textContent = 'جارٍ الحفظ…';
       try { srv = await window.QOL.awardPoints(m.id, delta, reason); } catch (err) { srv = { error: 'تعذّر الاتصال بالخادم' }; }
+      subB.disabled = false; subB.textContent = 'تطبيق النقاط';
       if (!srv || srv.error) { showToast((srv && srv.error) || 'تعذّر منح النقاط من السيرفر'); return; }
     }
     m.points = Math.max(0, (Number(m.points) || 0) + delta);
@@ -1919,56 +1965,73 @@ body{overflow-x:clip}
     document.getElementById('ptsReason').value = '';
     document.getElementById('ptsPreset').value = '';
     renderSupervisor();
-    showToast('تم تحديث نقاط ' + m.name);
+    showToast((delta > 0 ? '+' : '') + delta + ' نقطة لـ ' + m.name + '. المجموع ' + m.points);
+    if (m.srv && window.QOLCard && window.QOLCard.fresh) window.QOLCard.fresh();
   });
 
-  document.getElementById('announceForm').addEventListener('submit', (e) => {
+  // النشر على الخادم: يرجع true إذا وصل، ويعرض سبب الفشل ويُبقي النص في النموذج
+  async function publish(form, commName, send) {
+    const b = form.querySelector('button[type="submit"]'), was = b.textContent;
+    if (b.disabled) return false;
+    b.disabled = true; b.textContent = 'جارٍ النشر…';
+    let r;
+    try { const cid = commName ? await window.QOL_SYNC.committeeId(commName) : null; r = commName && !cid ? { error: 'هذه اللجنة غير مسجلة على الخادم' } : await send(cid); } catch (err) { r = null; }
+    b.disabled = false; b.textContent = was;
+    if (!r || r.error) { showToast((r && r.error) || 'تعذّر النشر. نصك باقٍ، حاول مرة ثانية'); return false; }
+    return true;
+  }
+  const onServer = () => !!(window.QOL && window.QOL.ready && window.QOL_PROFILE && window.QOL_SYNC);
+  document.getElementById('announceForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const title = document.getElementById('annTitle').value.trim();
     const target = document.getElementById('annTarget').value;
     const body = document.getElementById('annBody').value.trim();
     if (!title || !body) return;
-    state.announcements.unshift({ id: String(Date.now()), title, target, body });
-    logAct('إعلان', title);
-    saveState();
-    e.target.reset();
-    renderSupervisor();
-    showToast('تم نشر الإعلان بنجاح');
+    if (!onServer()) { showToast('تعذّر الاتصال بالخادم. نصك باقٍ، حدّث الصفحة وحاول مرة ثانية'); return; }
+    const form = e.target;
+    if (!(await publish(form, target === ALL ? null : target, (cid) => window.QOL.createAnnouncement({ title, body, committeeId: cid })))) return;
+    logAct('إعلان', title); saveState(); form.reset(); await srvSync(true);
+    showToast('نُشر الإعلان لـ ' + (target === ALL ? 'جميع الأعضاء' : target));
   });
 
   document.getElementById('supAnnList').addEventListener('click', (e) => {
     const btn = e.target.closest('.ann-del-btn');
     if (!btn) return;
     const id = btn.getAttribute('data-id');
-    state.announcements = state.announcements.filter((a) => a.id !== id);
-    saveState();
-    renderSupervisor();
-    showToast('تم حذف الإعلان');
+    const it = (allAnns()).find((x) => x.id === id); if (!it) return;
+    window.qolConfirm('حذف الإعلان؟', 'لن يظهر «' + esc(it.title) + '» للأعضاء بعدها.', 'حذف').then(async (ok) => {
+      if (!ok) return;
+      if (it.srv) { const r = await window.QOL.deleteAnnouncement(id); if (!r || r.error) { showToast((r && r.error) || 'تعذّر الحذف، حاول مرة ثانية'); return; } await srvSync(true); }
+      else { state.announcements = state.announcements.filter((x) => x.id !== id); saveState(); renderSupervisor(); }
+      showToast('تم حذف الإعلان');
+    });
   });
 
-  document.getElementById('supOppForm').addEventListener('submit', (e) => {
+  document.getElementById('supOppForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const title = document.getElementById('supOppTitle').value.trim();
     const committee = document.getElementById('supOppCommittee').value;
     const slots = document.getElementById('supOppSlots').value || '1';
     if (!title) return;
     const desc = (document.getElementById('supOppDesc').value || '').trim();
-    state.supOpps.unshift({ id: String(Date.now()), title, committee, slots, desc, interested: [] });
-    logAct('فرصة', title);
-    saveState();
-    e.target.reset();
-    renderSupervisor();
-    showToast('تم طرح الفرصة للأعضاء');
+    if (!onServer()) { showToast('تعذّر الاتصال بالخادم. نصك باقٍ، حدّث الصفحة وحاول مرة ثانية'); return; }
+    const form = e.target;
+    if (!(await publish(form, committee, (cid) => window.QOL.createOpportunity({ title, description: desc, slots, committeeId: cid })))) return;
+    logAct('فرصة', title); saveState(); form.reset(); await srvSync(true);
+    showToast('طُرحت الفرصة للأعضاء');
   });
 
   document.getElementById('supOppList').addEventListener('click', (e) => {
     const btn = e.target.closest('.sup-opp-del');
     if (!btn) return;
     const id = btn.getAttribute('data-id');
-    state.supOpps = state.supOpps.filter((o) => o.id !== id);
-    saveState();
-    renderSupervisor();
-    showToast('تمت إزالة الفرصة');
+    const it = (allOpps()).find((x) => x.id === id); if (!it) return;
+    window.qolConfirm('إزالة الفرصة؟', 'لن يظهر «' + esc(it.title) + '» للأعضاء بعدها.', 'إزالة').then(async (ok) => {
+      if (!ok) return;
+      if (it.srv) { const r = await window.QOL.deleteOpportunity(id); if (!r || r.error) { showToast((r && r.error) || 'تعذّر الحذف، حاول مرة ثانية'); return; } await srvSync(true); }
+      else { state.supOpps = state.supOpps.filter((x) => x.id !== id); saveState(); renderSupervisor(); }
+      showToast('تمت إزالة الفرصة');
+    });
   });
 
   document.getElementById('supSugList').addEventListener('click', (e) => {
@@ -2041,7 +2104,7 @@ body{overflow-x:clip}
     const pt = document.getElementById('panelTitle'); if (pt) pt.textContent = fo ? 'بوابة القيادة' : 'لوحة التحكم';
     const ps2 = document.getElementById('panelSub'); if (ps2) ps2.textContent = fo ? 'كل ما تحتاجه لإدارة اللجنة بدون تعديل الموقع' : 'أقسام منحك إياها القيادة';
     document.querySelectorAll('.s-tab[data-sview="founders"] span').forEach((sp, i2) => { sp.textContent = fo ? (sp.closest('.s-tab-bar') ? 'القيادة' : 'بوابة القيادة') : (sp.closest('.s-tab-bar') ? 'التحكم' : 'لوحة التحكم'); });
-    const pb = document.getElementById('supPwBtn'); if (pb) pb.style.display = (fo || sc) ? 'flex' : 'none';
+    const pb = document.getElementById('supPwBtn'); if (pb) pb.style.display = (fo || sc || window.QOL_PROFILE) ? 'flex' : 'none';
     const badge = document.querySelector('#supGreeting + div span');
     const accT = supAccKey() && (state.supAcc || {})[supAccKey()];
     if (badge) badge.textContent = fo ? 'صلاحية قيادة' : (accT ? (TITLES[accT.title || 'sup'][0]) + ' · ' + accT.committee : 'صلاحية مشرف');
@@ -2103,6 +2166,8 @@ body{overflow-x:clip}
     if (tab === 'sups') h += tabPerms(card);
     if (tab === 'adm') h = tabAccounts(card) + (supScope() ? '' : h);
     if (tab === 'rep') h = tabRepExtra(card) + h;
+    // صراحة مع القيادة: هذه الأقسام غير مربوطة بالخادم بعد
+    if (tab !== 'poll') h = '<p class="ux-local">' + (tab === 'sug' ? 'مقترحات الأعضاء الواردة من الخادم في صفحة «الإعلانات والفرص». المعروض هنا محفوظ على هذا الجهاز فقط.' : 'هذا القسم يُحفظ على هذا الجهاز فقط، ولا يظهر للأعضاء على أجهزتهم.') + '</p>' + h;
     body.innerHTML = h;
   }
 
@@ -2138,7 +2203,15 @@ body{overflow-x:clip}
     else if (t.id === 'fAddSup') { addSupervisor(); }
     else if (c.contains('f-sup-pw')) { showToast('كلمات مرور المشرفين تُدار من السيرفر (Supabase)'); }
     else if (c.contains('f-sup-del')) { const u = d('u'); spConfirm('ستُلغى صلاحية المشرف «' + state.supAcc[u].name + '».', () => { logAct('مشرف', 'إلغاء صلاحية ' + state.supAcc[u].name); delete state.supAcc[u]; saveRender(); }); }
-    else if (t.id === 'fPollAdd') { const q = document.getElementById('fPollQ').value.trim(), o = document.getElementById('fPollO').value.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 6); if (!q || o.length < 2) return showToast('اكتب السؤال وخيارين على الأقل'); state.polls = state.polls || []; state.polls.unshift({ id: 'p' + Date.now(), q, opts: o, end: document.getElementById('fPollE').value || '', anon: document.getElementById('fPollA').checked, closed: false, votes: {}, t: Date.now() }); logAct('استفتاء', 'نشر: ' + q.slice(0, 40)); saveRender(); showToast('تم نشر الاستفتاء'); }
+    else if (t.id === 'fPollAdd') { const q = document.getElementById('fPollQ').value.trim(), o = document.getElementById('fPollO').value.split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 6); if (!q || o.length < 2) return showToast('اكتب السؤال وخيارين على الأقل'); if (q.length < 3) return showToast('اكتب سؤالًا من 3 أحرف على الأقل');
+      if (!onServer()) return showToast('تعذّر الاتصال بالخادم. نصك باقٍ، حاول مرة ثانية');
+      if (t.disabled) return; t.disabled = true;
+      window.QOL.createPoll({ question: q, options: o, anonymous: document.getElementById('fPollA').checked, endsOn: document.getElementById('fPollE').value }).then(async (r) => { t.disabled = false; if (!r || r.error) return showToast((r && r.error) || 'تعذّر النشر. نصك باقٍ، حاول مرة ثانية'); logAct('استفتاء', 'نشر: ' + q.slice(0, 40)); await srvSync(true); saveRender(); showToast('نُشر الاستفتاء للأعضاء'); });
+    }
+    else if (c.contains('sp-close') || c.contains('sp-drop')) {
+      const del = c.contains('sp-drop'), id = t.getAttribute('data-id');
+      window.qolConfirm(del ? 'حذف الاستفتاء؟' : 'إغلاق الاستفتاء؟', del ? 'تُحذف معه كل الأصوات.' : 'لن يقدر أحد يصوّت بعد الإغلاق.', del ? 'حذف' : 'إغلاق').then(async (y) => { if (!y) return; const r = await (del ? window.QOL.deletePoll(id) : window.QOL.closePoll(id)); if (!r || r.error) return showToast((r && r.error) || 'تعذّر الحفظ، حاول مرة ثانية'); await srvSync(true); renderFounder(); showToast(del ? 'تم حذف الاستفتاء' : 'تم إغلاق الاستفتاء'); });
+    }
     else if (c.contains('f-poll-tg')) { const pl = (state.polls || []).find((x) => x.id === d('id')); if (pl) { if (pollOpen(pl)) pl.closed = true; else { pl.closed = false; if (pl.end && pl.end < new Date().toISOString().slice(0, 10)) pl.end = ''; } logAct('استفتاء', (pl.closed ? 'إغلاق: ' : 'فتح: ') + pl.q.slice(0, 30)); saveRender(); } }
     else if (c.contains('f-poll-del')) { const id = d('id'); spConfirm('سيُحذف الاستفتاء ونتائجه.', () => { state.polls = (state.polls || []).filter((x) => x.id !== id); logAct('استفتاء', 'حذف'); saveRender(); }); }
     else if (c.contains('f-sug')) { const g = (state.suggestions || []).find((x) => x.id === d('id')); if (g) { g.status = d('s'); logAct('مقترح', SUG_ST[g.status] + ': ' + g.title); saveRender(); } }
@@ -2173,8 +2246,24 @@ body{overflow-x:clip}
 
 
   function openCredSetup(memberName, mode) {
-    // Passwords are managed on the server (Supabase Auth) only — no local credential storage.
-    showToast('كلمة المرور تُدار من السيرفر — تواصل مع القيادة لإعادة تعيينها');
+    // كلمة المرور على الخادم (Supabase Auth) فقط، ولا تُحفظ هنا.
+    if (!window.QOL || !window.QOL.ready || !window.QOL_PROFILE) { showToast('تعذّر الاتصال بالخادم، حدّث الصفحة وحاول مرة ثانية'); return; }
+    const fld = (id, lb) => '<div class="cred-f"><label for="' + id + '">' + lb + '</label><div class="ux-pw"><input id="' + id + '" type="password" class="sup-input" autocomplete="new-password" dir="ltr" required minlength="8"></div></div>';
+    const ov = overlay('<h2 class="cred-t" id="cpT">تغيير كلمة المرور</h2><p class="cred-s">8 أحرف على الأقل. تدخل بها من أي جهاز بعد الحفظ.</p><form id="cpForm">' + fld('cpA', 'كلمة المرور الجديدة') + fld('cpB', 'أعد كتابتها') + '<label class="ux-check"><input type="checkbox" id="cpShow"><span>إظهار كلمة المرور</span></label><div id="cpErr" class="cred-err" role="alert"></div><div class="cred-act"><button type="submit" class="cred-pri">حفظ</button><button type="button" class="cred-sec">إلغاء</button></div></form>');
+    const q = (x) => ov.querySelector(x), bad = (m) => { q('#cpErr').textContent = m; q('#cpErr').style.display = 'block'; };
+    q('.cred-sec').onclick = () => ov.remove();
+    q('#cpShow').onchange = (e) => { q('#cpA').type = q('#cpB').type = e.target.checked ? 'text' : 'password'; };
+    q('#cpForm').onsubmit = async (e) => {
+      e.preventDefault(); const a = q('#cpA').value, b = q('.cred-pri'); if (b.disabled) return;
+      if (a.length < 8) return bad('كلمة المرور 8 أحرف على الأقل');
+      if (a !== a.trim()) return bad('احذف المسافة من أول أو آخر كلمة المرور');
+      if (a !== q('#cpB').value) return bad('كلمتا المرور غير متطابقتين');
+      b.disabled = true; b.textContent = 'جارٍ الحفظ…';
+      const r = await window.QOL.setupAccount(a, '');
+      b.disabled = false; b.textContent = 'حفظ';
+      if (!r || r.error) return bad((r && r.error) || 'تعذّر الحفظ، حاول مرة ثانية');
+      ov.remove(); showToast('تم تغيير كلمة المرور');
+    };
   }
 
   function seed() {
@@ -2213,10 +2302,10 @@ body{overflow-x:clip}
   }
   function myAnnouncements() {
     const m = me();
-    return (state.announcements || []).filter((a) => a.target === ALL || (m && inComm(m, a.target)));
+    return allAnns().filter((a) => a.srv || a.target === ALL || (m && inComm(m, a.target)));
   }
   function isNew(item) {
-    const t = Number(item.id);
+    const t = item.t || Number(item.id);
     return !isNaN(t) && t > (state.lastSeen[state.user] || 0);
   }
   function chip(text, cls) { return '<span class="m-chip' + (cls ? ' ' + cls : '') + '">' + esc(text) + '</span>'; }
@@ -2233,12 +2322,13 @@ body{overflow-x:clip}
     state.view = v;
     saveState();
     if (window.QOLCard) window.QOLCard.shine();
+    if (window.QOL_UX) window.QOL_UX.view(v);
   }
 
 
   /* ---------- يومي + تقدم الكأس ---------- */
   let myDaySeq = 0;
-  const dayItem = (k, t, sub) => '<div class="myday-item"><div class="myday-k">' + esc(k) + '</div><div class="myday-t">' + esc(t) + '</div>' + (sub ? '<div class="myday-s">' + esc(sub) + '</div>' : '') + '</div>';
+  const dayItem = (k, t, sub, go, off) => '<button type="button" class="myday-item' + (off ? ' off' : '') + '" data-day="' + go + '"><span class="myday-k">' + esc(k) + '</span><span class="myday-t">' + esc(t) + '</span>' + (sub ? '<span class="myday-s">' + esc(sub) + '</span>' : '') + '</button>';
   function localWeekPoints() {
     const since = Date.now() - 7 * 24 * 60 * 60 * 1000;
     return (state.pointsLog || []).filter((l) => l.member === state.user && Number(l.t) >= since).reduce((a, l) => a + (Number(l.delta) || 0), 0);
@@ -2278,17 +2368,17 @@ body{overflow-x:clip}
     renderTrophyProgress(null);
     // Local fallbacks first so the card is never blank.
     const localAnn = myAnnouncements()[0];
-    const localOpp = (state.supOpps || [])[0];
+    const localOpp = allOpps()[0];
     const localPoll = (state.polls || []).find((x) => !x.closed);
     const m = me();
     const localTotal = m ? (Number(m.points) || 0) : 0;
     const paint = (ann, opp, poll, total, week, fromServer) => {
       if (seq !== myDaySeq) return;
       body.innerHTML =
-        dayItem('إعلان اليوم', ann ? ann.title : 'لا إعلانات جديدة', ann ? (ann.body || '') : 'ستظهر إعلانات اللجنة هنا أولًا بأول.') +
-        dayItem('فرصة مفتوحة', opp ? opp.title : 'لا فرص مفتوحة الآن', opp ? (opp.description || opp.desc || (opp.slots ? 'المقاعد المطلوبة: ' + opp.slots : '')) : 'تابع تبويب الفرص، وستصلك الفرص الجديدة هنا.') +
-        dayItem('استفتاء بانتظارك', poll ? (poll.question || poll.q) : 'لا استفتاء مفتوح', poll ? 'شارك بصوتك من بطاقة الاستفتاء في الصفحة.' : 'عند طرح استفتاء سيظهر هنا.') +
-        dayItem('نقاطي', total + ' نقطة', 'هذا الأسبوع: ' + (week > 0 ? '+' : '') + week + (fromServer ? ' · من السيرفر' : ' · محليًا'));
+        dayItem('إعلان اليوم', ann ? ann.title : 'لا إعلانات جديدة', ann ? (ann.body || '') : '', 'memAnnList', !ann) +
+        dayItem('فرصة مفتوحة', opp ? opp.title : 'لا فرص مفتوحة الآن', opp ? (opp.description || opp.desc || (opp.slots ? 'المقاعد المطلوبة: ' + opp.slots : '')) : '', 'opps', !opp) +
+        dayItem('استفتاء بانتظارك', poll ? (poll.question || poll.q) : 'لا استفتاء مفتوح', poll ? 'اضغط للتصويت' : '', 'memPoll', !poll) +
+        dayItem('نقاطي', total + ' نقطة', 'هذا الأسبوع: ' + (week > 0 ? '+' : '') + week, 'ach');
       renderTrophyProgress(fromServer ? total : null);
     };
     paint(localAnn, localOpp, localPoll, localTotal, localWeekPoints(), false);
@@ -2320,6 +2410,7 @@ body{overflow-x:clip}
     } catch (e) { /* keep local paint */ }
   }
 
+  const oppN = (n) => (n === 0 ? 'لا فرص مفتوحة' : n === 1 ? 'فرصة واحدة مفتوحة' : n === 2 ? 'فرصتان مفتوحتان' : n <= 10 ? n + ' فرص مفتوحة' : n + ' فرصة مفتوحة');
   function renderMember() {
     renderMyDay();
     renderMemberHero();
@@ -2335,16 +2426,17 @@ body{overflow-x:clip}
       (m ? commsOf(m).map((c) => chip(c)).join('') : (state.role === 'guest' ? '' : chip('لم تُحدَّد لجنتك بعد'))) +
       (m && m.role && m.role !== 'عضو' ? chip(m.role) : '');
 
-    const opps = state.supOpps || [];
-    const mineOpps = opps.filter((o) => (o.interested || []).indexOf(user) !== -1).length;
+    const opps = allOpps();
+    const isMine = (o) => (o.srv ? o.mine : (o.interested || []).indexOf(user) !== -1);
+    const mineOpps = opps.filter(isMine).length;
     document.getElementById('memPoints').textContent = m ? (Number(m.points) || 0) : 0;
     document.getElementById('memOppCount').textContent = mineOpps + (isDemo() ? ((state.demoB || {}).o || 0) : 0);
-    document.getElementById('memOppSub').textContent = opps.length + ' فرص مفتوحة';
-    document.getElementById('memSugCount').textContent = (state.suggestions || []).filter((g) => g.user === user).length + (isDemo() ? ((state.demoB || {}).s || 0) : 0);
+    document.getElementById('memOppSub').textContent = oppN(opps.length);
+    document.getElementById('memSugCount').textContent = allSugs().filter((g) => g.user === user).length + (isDemo() ? ((state.demoB || {}).s || 0) : 0);
 
     // announcements
     const anns = myAnnouncements();
-    document.getElementById('memAnnCount').textContent = anns.length ? anns.length + ' إعلانات' : '';
+    document.getElementById('memAnnCount').textContent = anns.length ? (anns.length === 1 ? 'إعلان واحد' : anns.length === 2 ? 'إعلانان' : anns.length + (anns.length <= 10 ? ' إعلانات' : ' إعلانًا')) : '';
     document.getElementById('memAnnList').innerHTML = anns.length ? anns.slice(0, 5).map((a) => `
       <div class="m-ann">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-weight:600">${esc(a.title)}</span>${isNew(a) ? chip('جديد', 'm-chip-acc') : ''}</div>
@@ -2353,12 +2445,12 @@ body{overflow-x:clip}
       </div>`).join('') : '<div class="m-empty">لا توجد إعلانات حاليًا.</div>';
 
     // opportunities
-    document.getElementById('memOppTotal').textContent = opps.length ? opps.length + ' فرص مفتوحة' : '';
+    document.getElementById('memOppTotal').textContent = opps.length ? oppN(opps.length) : '';
     document.getElementById('memOppList').innerHTML = opps.length ? opps.map((o) => {
       const list = o.interested || [];
-      const joined = list.indexOf(user) !== -1;
+      const joined = isMine(o);
       const outside = m && m.committee !== NO_COMM && o.committee && !inComm(m, o.committee);
-      const count = list.length === 0 ? 'كن أول المهتمين' : (list.length === 1 ? 'مهتم واحد' : list.length + ' مهتمين');
+      const count = o.srv ? (joined ? 'اهتمامك وصل للمشرفين' : 'ينتظر المهتمين') : list.length === 0 ? 'كن أول المهتمين' : (list.length === 1 ? 'مهتم واحد' : list.length + ' مهتمين');
       return `
       <article class="m-card m-opp">
         <div style="display:flex;align-items:center;gap:14px">
@@ -2398,20 +2490,37 @@ body{overflow-x:clip}
   memberShell.addEventListener('click', (e) => {
     const tab = e.target.closest('.m-tab');
     if (tab) { showView(tab.getAttribute('data-view')); window.scrollTo(0, 0); return; }
+    const day = e.target.closest('[data-day]');
+    if (day) {
+      const to = day.getAttribute('data-day');
+      if (to === 'opps' || to === 'ach') { showView(to); window.scrollTo(0, 0); return; }
+      const box = document.getElementById(to), sec = box && box.innerHTML ? (box.closest('section') || box) : null;
+      if (sec && window.QOL_UX) window.QOL_UX.toSection(sec);
+      return;
+    }
     const go = e.target.closest('[data-go]');
     if (go) { showView(go.getAttribute('data-go')); window.scrollTo(0, 0); return; }
 
     const oppBtn = e.target.closest('.m-opp-btn');
     if (oppBtn) {
-      const o = (state.supOpps || []).find((x) => x.id === oppBtn.getAttribute('data-opp'));
+      const o = allOpps().find((x) => x.id === oppBtn.getAttribute('data-opp'));
       if (!o) return;
+      if (o.srv) {
+        if (oppBtn.disabled) return; oppBtn.disabled = true;
+        const want = !o.mine;
+        (want ? window.QOL.expressInterest(o.id) : window.QOL.removeInterest(o.id)).then((r) => {
+          if (!r || r.error) { oppBtn.disabled = false; showToast((r && r.error) || 'تعذّر الحفظ، حاول مرة ثانية'); return; }
+          o.mine = want; renderMember(); showToast(want ? 'وصل اهتمامك للمشرفين' : 'تم إلغاء اهتمامك بالفرصة');
+        });
+        return;
+      }
       o.interested = o.interested || [];
       const k = o.interested.indexOf(state.user);
       if (k === -1) o.interested.push(state.user); else o.interested.splice(k, 1);
       logAct('اهتمام بفرصة', (k === -1 ? 'اهتمام: ' : 'إلغاء اهتمام: ') + o.title);
       saveState();
       renderMember();
-      showToast(k === -1 ? 'وصل اهتمامك للمشرفين' : 'تم إلغاء اهتمامك بالفرصة');
+      showToast(k === -1 ? 'حُفظ اهتمامك على هذا الجهاز فقط، بلّغ مشرف اللجنة' : 'تم إلغاء اهتمامك بالفرصة');
       return;
     }
 
@@ -2439,28 +2548,35 @@ body{overflow-x:clip}
       openModal('قدّم مقترحًا', `
         <form id="sugForm" style="display:flex;flex-direction:column;gap:10px">
           <label for="sugTitle" style="color:var(--fg);font-weight:600;font-size:13px">عنوان المقترح</label>
-          <input id="sugTitle" type="text" class="sup-input" required placeholder="مثال: ركن قهوة هادئ وقت الاختبارات">
+          <input id="sugTitle" type="text" class="sup-input" required minlength="3" maxlength="120" placeholder="مثال: ركن قهوة هادئ وقت الاختبارات">
           <label for="sugDesc" style="color:var(--fg);font-weight:600;font-size:13px">وصف مختصر (اختياري)</label>
-          <textarea id="sugDesc" rows="3" class="sup-textarea" placeholder="فكرتك باختصار..."></textarea>
+          <textarea id="sugDesc" rows="3" maxlength="1000" class="sup-textarea" placeholder="فكرتك باختصار..."></textarea>
+          <label class="ux-check"><input type="checkbox" id="sugAnon"><span>أرسله بدون اسمي</span></label>
+          <div id="sugErr" class="cred-err" role="alert"></div>
           <button type="submit" style="min-height:44px;border-radius:10px;border:none;background:var(--acc);color:var(--on);font-weight:600">إرسال للمشرفين</button>
         </form>`);
-      document.getElementById('sugForm').addEventListener('submit', (ev) => {
+      document.getElementById('sugForm').addEventListener('submit', async (ev) => {
         ev.preventDefault();
-        const t = document.getElementById('sugTitle').value.trim();
-        if (!t) return;
-        state.suggestions.unshift({ id: String(Date.now()), user: state.user, title: t, desc: document.getElementById('sugDesc').value.trim() });
-        logAct('مقترح جديد', t);
-        saveState();
+        const t = document.getElementById('sugTitle').value.trim(), desc = document.getElementById('sugDesc').value.trim();
+        const anon = document.getElementById('sugAnon').checked, er = document.getElementById('sugErr'), sb = ev.target.querySelector('button[type="submit"]');
+        const bad = (m) => { er.textContent = m; er.style.display = 'block'; };
+        if (sb.disabled) return;
+        if (t.length < 3) return bad('اكتب عنوانًا من 3 أحرف على الأقل');
+        if (!window.QOL || !window.QOL.ready) return bad('تعذّر الاتصال بالخادم. نصك محفوظ هنا، حاول بعد شوي.');
+        sb.disabled = true; sb.textContent = 'جارٍ الإرسال…'; er.style.display = 'none';
+        const r = await window.QOL.submitSuggestion({ title: t, description: desc, anonymous: anon });
+        sb.disabled = false; sb.textContent = 'إرسال للمشرفين';
+        if (!r || r.error) return bad((r && r.error) || 'تعذّر الإرسال، حاول مرة ثانية');
         closeModal();
-        renderMember();
-        showToast('وصل مقترحك للمشرفين');
+        showToast(anon ? 'وصل مقترحك للمشرفين بدون اسمك' : 'وصل مقترحك للمشرفين');
+        srvSync(true);
       });
     }
   });
 
   notifBtn.addEventListener('click', () => {
     const anns = myAnnouncements().slice(0, 5);
-    const opps = (state.supOpps || []).slice(0, 3);
+    const opps = allOpps().slice(0, 3);
     const row = (title, sub, fresh) => `<div style="padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)"><div style="color:var(--fg);font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap">${esc(title)}${fresh ? chip('جديد', 'm-chip-acc') : ''}</div><div style="font-size:12px">${esc(sub)}</div></div>`;
     const dm = isDemo() ? (state.demoN || []).slice(0, 8).map((x) => row(x.t, x.s, !x.seen)) : [];
     if (isDemo()) (state.demoN || []).forEach((x) => { x.seen = true; });
@@ -2589,12 +2705,16 @@ body{overflow-x:clip}
     });
     state.sView = v;
     saveState();
+    if (window.QOL_UX) window.QOL_UX.view(v);
   }
   supShell.addEventListener('click', (e) => {
     const t = e.target.closest('.s-tab, [data-sgo]');
     if (!t) return;
-    showSView(t.getAttribute('data-sview') || t.getAttribute('data-sgo'));
-    window.scrollTo(0, 0);
+    const to = t.getAttribute('data-sview') || t.getAttribute('data-sgo');
+    if (!to) return; // «كؤوس القيادة» رابط لصفحة ثانية
+    showSView(to);
+    const sec = document.getElementById(t.getAttribute('data-sec') || '');
+    if (sec && window.QOL_UX) window.QOL_UX.toSection(sec); else window.scrollTo(0, 0);
   });
 
   /* ================= v4: permissions, trophies, content, accounts, attendance ================= */
@@ -2705,7 +2825,13 @@ body{overflow-x:clip}
 
   /* ---------- member: trophies, calendar, initiatives, committee ---------- */
   document.addEventListener('change', (e) => {
-    if (e.target && e.target.id === 'lbOpt') { const m = findMember(state.user); if (!m) return; m.lbHide = e.target.checked; logAct('لوحة المتصدرين', m.lbHide ? 'أخفى بياناته' : 'أظهر بياناته'); saveState(); renderLeaderboard(); showToast(m.lbHide ? 'تم إخفاؤك من لوحة المتصدرين' : 'ستظهر في لوحة المتصدرين'); }
+    if (e.target && e.target.id === 'lbOpt') {
+      const m = findMember(state.user), box = e.target; if (!m) return;
+      const want = box.checked, done = () => { m.lbHide = want; saveState(); renderLeaderboard(); showToast(want ? 'تم إخفاؤك من لوحة المتصدرين' : 'ستظهر في لوحة المتصدرين'); };
+      if (!SX() || !SX().me) { done(); return; }
+      box.disabled = true;
+      window.QOL.setLeaderboardHidden(want).then((r) => { box.disabled = false; if (!r || r.error) { box.checked = !want; showToast((r && r.error) || 'تعذّر الحفظ، حاول مرة ثانية'); return; } m.lbHide = want; saveState(); srvSync(true).then(done); });
+    }
   });
   function renderMemberHero() {
     const el = document.getElementById('memHero'); if (!el) return;
@@ -2727,12 +2853,13 @@ body{overflow-x:clip}
     const el = document.getElementById('lbList'); if (!el) return;
     const meM = state.role === 'member' ? findMember(state.user) : null, ow = document.getElementById('lbOptW'), oc = document.getElementById('lbOpt');
     if (ow) { ow.hidden = !meM; ow.style.display = meM ? 'flex' : 'none'; if (oc && meM) oc.checked = !!meM.lbHide; }
-    const ms = (state.members || []).filter((m) => !m.lbHide && !m.demo && (Number(m.points) || 0) > 0).slice().sort((a, b) => (Number(b.points) || 0) - (Number(a.points) || 0));
+    const ms = (SX() && SX().lb ? SX().lb : (state.members || [])).filter((m) => !m.lbHide && !m.demo && (Number(m.points) || 0) > 0).slice().sort((a, b) => (Number(b.points) || 0) - (Number(a.points) || 0));
     if (!ms.length) { el.innerHTML = '<li class="m-mut13" style="padding:8px 2px">لا توجد نقاط بعد. أول من يجمع نقاطًا يتصدر اللوحة.</li>'; return; }
     let rank = 0, prev = null;
     const medals = ['#d9a82b', '#9aa3ad', '#b87333'];
-    el.innerHTML = ms.slice(0, 10).map((m, i) => {
+    el.innerHTML = ms.map((m, i) => {
       const p = Number(m.points) || 0; if (p !== prev) { rank = i + 1; prev = p; }
+      if (i > 9 && !(state.role === 'member' && m.name === state.user)) return ''; // أول 10، ومعهم ترتيبي لو كنت بعدهم
       const me = state.role === 'member' && m.name === state.user ? 'background:var(--soft);border-color:var(--acc);' : '';
       const badge = rank <= 3 ? '<span style="width:30px;height:30px;border-radius:50%;background:' + medals[rank - 1] + ';color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800">' + rank + '</span>' : '<span style="width:30px;text-align:center;font-weight:700;color:var(--mut)">' + rank + '</span>';
       return '<li class="lb-row" style="' + me + 'display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:12px">' + badge + '<span style="flex:1;font-weight:' + (rank <= 3 ? 700 : 500) + '">' + esc(m.name) + '</span><b style="color:var(--acc)">' + p + ' نقطة</b></li>';
@@ -2823,6 +2950,8 @@ body{overflow-x:clip}
     ov.querySelector('#celGo').onclick = () => done(true);
   }
 
+  document.getElementById('fTabs').addEventListener('click', (e) => { if (e.target.closest('.f-tab') && window.QOL_UX) setTimeout(() => window.QOL_UX.toSection(document.getElementById('fBody')), 30); });
+
   /* ---------- small helpers ---------- */
   function checklist(prefix, list, rowExtra) {
     return '<input type="search" class="sp-in ck-q" data-for="' + prefix + '" placeholder="ابحث بالاسم..." style="width:100%;margin-bottom:8px">'
@@ -2852,16 +2981,29 @@ body{overflow-x:clip}
     const list = state.polls || [];
     const add = card('استفتاء جديد', '<div style="display:flex;flex-direction:column;gap:8px"><input id="fPollQ" ' + 'class="sp-in" style="height:44px" maxlength="140" placeholder="نص السؤال"><textarea id="fPollO" class="sp-in" rows="4" placeholder="الخيارات، كل خيار في سطر (من 2 إلى 6)"></textarea><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label style="font-size:13px">ينتهي في (اختياري) <input id="fPollE" type="date" class="sp-in"></label><label style="font-size:13px;display:flex;gap:6px;align-items:center"><input id="fPollA" type="checkbox"> التصويت مجهول</label></div><button type="button" class="sp-btn sp-pri" id="fPollAdd">نشر الاستفتاء</button></div>');
     const rows = list.length ? list.map((pl) => '<div style="padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--card)"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px"><b>' + esc(pl.q) + '</b><span class="m-mut13">' + (pollOpen(pl) ? 'مفتوح' : 'مغلق') + (pl.end ? ' · حتى ' + esc(pl.end) : '') + (pl.anon ? ' · مجهول' : '') + '</span></div>' + pollBars(pl) + (!pl.anon && Object.keys(pl.votes || {}).length ? '<div class="m-mut13" style="margin-top:6px">المصوّتون: ' + Object.keys(pl.votes).map((u) => esc(u) + ' ← ' + esc(pl.opts[pl.votes[u]] || '')).join('، ') + '</div>' : '') + '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="sp-btn f-poll-tg" data-id="' + esc(pl.id) + '">' + (pollOpen(pl) ? 'إغلاق' : 'إعادة فتح') + '</button><button type="button" class="sp-btn f-poll-del" data-id="' + esc(pl.id) + '">حذف</button></div></div>').join('') : '<div style="font-size:13px;color:var(--mut)">لا توجد استفتاءات بعد.</div>';
-    return add + card('الاستفتاءات (' + list.length + ')', rows);
+    const sp = (SX() && SX().polls) || [];
+    const srvRows = sp.map((pl) => { const n = pl.counts ? pl.counts.reduce((a, b) => a + b, 0) : 0;
+      return '<div class="sp-poll"><b>' + esc(pl.q) + '</b><div class="m-mut13">' + (pollOpen(pl) ? 'مفتوح' : 'مغلق') + (pl.end ? ' · حتى ' + esc(pl.end) : '') + (pl.anon ? ' · مجهول، ولا تظهر أصواته هنا' : ' · الأصوات: ' + n) + '</div>'
+        + (pl.counts ? pl.opts.map((o, i) => '<div class="sp-opt"><span>' + esc(o) + '</span><b>' + pl.counts[i] + '</b><i style="width:' + (n ? Math.round(pl.counts[i] / n * 100) : 0) + '%"></i></div>').join('') : '')
+        + '<div class="tr-acts">' + (pollOpen(pl) ? '<button type="button" class="sp-btn sp-close" data-id="' + esc(pl.id) + '">إغلاق</button>' : '') + '<button type="button" class="sp-btn sp-warn sp-drop" data-id="' + esc(pl.id) + '">حذف</button></div></div>'; }).join('');
+    return add + card('الاستفتاءات المنشورة (' + sp.length + ')', srvRows || '<div class="m-mut13">لا توجد استفتاءات منشورة.</div>') + (list.length ? card('استفتاءات قديمة على هذا الجهاز (' + list.length + ')', rows) : '');
   }
   function renderPoll() {
     const el = document.getElementById('memPoll'); if (!el) return;
     const list = (state.polls || []).filter((pl) => pollOpen(pl) || (pl.votes || {})[state.user] !== undefined).slice(0, 3);
-    if (state.role !== 'member' || !list.length) { el.innerHTML = ''; return; }
-    el.innerHTML = list.map((pl) => { const open = pollOpen(pl), voted = (pl.votes || {})[state.user] !== undefined;
+    const sp = ((SX() && SX().polls) || []).filter(pollOpen).slice(0, 3);
+    if (state.role !== 'member' || !(list.length + sp.length)) { el.innerHTML = ''; return; }
+    el.innerHTML = sp.map((pl) => '<section class="m-card" style="display:flex;flex-direction:column;gap:10px"><div style="font-weight:700">استفتاء: ' + esc(pl.q) + '</div>' + pl.opts.map((o, i) => '<button type="button" class="poll-opt tip-more' + (pl.my === i ? ' mine' : '') + '" data-id="' + esc(pl.id) + '" data-i="' + i + '" aria-pressed="' + (pl.my === i) + '">' + (pl.my === i ? ICON(P.check, 18) : '') + '<span>' + esc(o) + '</span></button>').join('') + '<div class="m-mut13">' + (pl.my === null ? (pl.anon ? 'التصويت مجهول، ولا يظهر اسمك للقيادة.' : 'اختر إجابتك.') : 'وصل صوتك، وتقدر تغيّره حتى الإغلاق.') + '</div></section>').join('') + list.map((pl) => { const open = pollOpen(pl), voted = (pl.votes || {})[state.user] !== undefined;
       return '<section class="m-card" style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px"><div style="font-weight:700">استفتاء: ' + esc(pl.q) + '</div>' + (open ? pl.opts.map((o, i) => '<button type="button" class="poll-opt tip-more" data-id="' + esc(pl.id) + '" data-i="' + i + '" style="min-height:44px;justify-content:flex-start;text-align:right;' + (voted && pl.votes[state.user] === i ? 'border-color:var(--acc);background:var(--soft);' : '') + '">' + esc(o) + '</button>').join('') : '') + (voted || !open ? pollBars(pl) : '<div class="m-mut13">اختر إجابتك لترى النتائج.' + (pl.anon ? ' التصويت مجهول.' : '') + '</div>') + (open && voted ? '<div class="m-mut13">يمكنك تغيير صوتك حتى إغلاق الاستفتاء.</div>' : '') + '</section>'; }).join('');
   }
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.poll-opt'); if (!b) return; const pl = (state.polls || []).find((x) => x.id === b.dataset.id); if (!pl || !pollOpen(pl) || state.role !== 'member') return; pl.votes = pl.votes || {}; pl.votes[state.user] = parseInt(b.dataset.i, 10); logAct('تصويت', pl.anon ? 'صوّت في استفتاء' : pl.q.slice(0, 30)); saveState(); renderPoll(); showToast('تم تسجيل صوتك'); });
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.poll-opt'); if (!b) return;
+    const sv = ((SX() && SX().polls) || []).find((x) => x.id === b.dataset.id);
+    if (sv) {
+      const i = parseInt(b.dataset.i, 10); if (state.role !== 'member' || sv.my === i || sv.busy) return; sv.busy = true;
+      window.QOL.vote(sv.id, i).then((r) => { sv.busy = false; if (!r || r.error) return showToast((r && r.error) || 'تعذّر التصويت، حاول مرة ثانية'); sv.my = i; renderPoll(); showToast('تم تسجيل صوتك'); });
+      return;
+    }
+    const pl = (state.polls || []).find((x) => x.id === b.dataset.id); if (!pl || !pollOpen(pl) || state.role !== 'member') return; pl.votes = pl.votes || {}; pl.votes[state.user] = parseInt(b.dataset.i, 10); logAct('تصويت', pl.anon ? 'صوّت في استفتاء' : pl.q.slice(0, 30)); saveState(); renderPoll(); showToast('تم تسجيل صوتك'); });
   function tabTrophies(card) {
     const all = trophies(), mem = scopedAll();
     const sel = '<select id="trAwardT" class="sp-in">' + all.filter((t) => !t.auto).map((t) => '<option value="' + esc(t.id) + '"' + (t.id === state.trSel ? ' selected' : '') + '>' + esc(t.name) + ' (' + TIERS[t.tier] + ')</option>').join('') + '</select>';
@@ -2934,7 +3076,8 @@ body{overflow-x:clip}
   /* ---------- supervisor: attendance ---------- */
   function renderAttend() {
     const el = document.getElementById('attBox'); if (!el) return;
-    el.innerHTML = checklist('att', scopedMembers());
+    const sc = supScope();
+    el.innerHTML = checklist('att', allMembers().filter((m) => m.status === 'نشط' && (!sc || inComm(m, sc))));
     document.getElementById('attN').textContent = '0';
   }
 
@@ -2991,12 +3134,32 @@ body{overflow-x:clip}
       if (!ids.length) return showToast('حدد الحاضرين أولًا');
       const sc = supScope();
       if (sc && state.cap > 0 && pts > 0) { const mk = monthKey(Date.now()); const used = (state.pointsLog || []).filter((l) => l.by === state.supKey && l.t && monthKey(l.t) === mk && l.delta > 0).reduce((a, l) => a + l.delta, 0); if (used + pts * ids.length > state.cap) return showToast('تتجاوز السقف الشهري. المتبقي ' + Math.max(0, state.cap - used)); }
-      const names = [];
-      ids.forEach((id) => { const m = state.members.find((x) => x.id === id); if (!m) return; names.push(m.name); if (pts) { m.points = Math.max(0, (Number(m.points) || 0) + pts); state.pointsLog.unshift({ member: m.name, delta: pts, reason: 'حضور: ' + title, by: state.supKey || state.sUser || 'admin', t: Date.now() }); } });
-      state.attendance.unshift({ id: 'a' + Date.now(), title, t: Date.now(), pts, names, by: state.user });
-      logAct('حضور', title + ' · ' + names.length + ' حاضر'); if (pts) state.log[0].n = pts * names.length;
-      document.getElementById('attTitle').value = '';
-      saveRender(); renderAttend(); showToast('سُجّل حضور ' + names.length + ' عضو' + (pts ? ' و+' + pts + ' نقطة لكل واحد' : ''));
+      const picked = ids.map((id) => allMembers().find((x) => x.id === id)).filter(Boolean);
+      if (t.disabled) return; t.disabled = true;
+      (async () => {
+        const names = [], failed = []; let why = '';
+        for (const m of picked) {
+          if (m.srv && pts) {
+            let r; try { r = await window.QOL.awardPoints(m.id, pts, 'حضور: ' + title); } catch (er) { r = null; }
+            if (!r || r.error) { failed.push(m); why = (r && r.error) || 'تعذّر الاتصال بالخادم'; continue; }
+          }
+          names.push(m.name);
+          if (pts) { m.points = Math.max(0, (Number(m.points) || 0) + pts); state.pointsLog.unshift({ member: m.name, delta: pts, reason: 'حضور: ' + title, by: state.supKey || state.sUser || 'admin', t: Date.now() }); }
+        }
+        t.disabled = false;
+        if (names.length) {
+          state.attendance.unshift({ id: 'a' + Date.now(), title, t: Date.now(), pts, names, by: state.user });
+          logAct('حضور', title + ' · ' + names.length + ' حاضر'); if (pts) state.log[0].n = pts * names.length;
+        }
+        if (!failed.length) document.getElementById('attTitle').value = '';
+        saveRender(); renderAttend();
+        if (window.QOLCard && window.QOLCard.fresh) window.QOLCard.fresh();
+        if (failed.length) { // يبقى من لم يُسجَّل محددًا، فلا تتكرر النقاط لغيره
+          failed.forEach((m) => { const x = document.querySelector('#attList input[value="' + m.id + '"]'); if (x) x.checked = true; });
+          document.getElementById('attN').textContent = failed.length;
+          showToast('لم يُسجَّل ' + failed.length + ' من ' + picked.length + ': ' + why + '. باقون محددين، حاول مرة ثانية');
+        } else showToast('سُجّل الحضور: ' + names.length + (pts ? '، و+' + pts + ' نقطة لكل واحد' : ''));
+      })();
       return;
     }
     if (!hasPanel()) return;
@@ -3259,6 +3422,9 @@ body{overflow-x:clip}
   window.QOL_BRIDGE = {
     state: () => state, me, can, scopedAll, trophies, heldIds, commsOf, noComm: NO_COMM,
     icon: tIcon, toast: showToast, overlay, save: saveState, log: logAct, reduce: reduceMotion, home: () => showView('home'),
+    go: (v) => (state.role === 'supervisor' ? showSView(v) : showView(v)), setDark: (on) => { if (state.dark !== on) toggleTheme(); },
+    password: () => openCredSetup(), logout: () => (state.role === 'supervisor' ? supLogoutBtn : logoutBtn).click(), sync: srvSync, closeModal,
+    signOut: (msg) => { state.user = null; window.QOL_PROFILE = window.QOL_MEMBER = null; saveState(); closeModal(); applyAuth(); if (msg) { loginError.textContent = msg; loginError.style.display = 'block'; } },
     refresh: () => (state.role === 'supervisor' ? renderSupervisor() : renderMember())
   };
 
@@ -3710,14 +3876,15 @@ body{overflow-x:clip}
 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
-<script src="api.js?v=1797521000"></script>
-<script src="ui-settings.js?v=1797521000"></script>
-<script src="welcome.js?v=1797521000"></script>
-<script src="member-card.js?v=1797521000"></script>
-<script src="members.js?v=1797521000"></script>
-<script src="assistant.js?v=1797521000"></script>
-<script src="ui-polish.js?v=1797521000"></script>
-<script src="simulation.js?v=1797521000"></script>
-<script src="server-sync.js?v=1797522000"></script>
+<script src="api.js?v=1797600000"></script>
+<script src="server-sync.js?v=1797600000"></script>
+<script src="ui-settings.js?v=1797600000"></script>
+<script src="welcome.js?v=1797600000"></script>
+<script src="member-card.js?v=1797600000"></script>
+<script src="members.js?v=1797600000"></script>
+<script src="assistant.js?v=1797600000"></script>
+<script src="ui-polish.js?v=1797600000"></script>
+<script src="simulation.js?v=1797600000"></script>
+<script src="ux.js?v=1797600000"></script>
 </body>
 </html>

@@ -3926,7 +3926,7 @@ body{overflow-x:clip}
 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
-<script src="api.js?v=1798103000"></script>
+<script src="api.js?v=1798104000"></script>
 <script src="server-sync.js?v=1797600000"></script>
 <script src="ui-settings.js?v=1797600000"></script>
 <script src="welcome.js?v=1797600001"></script>
@@ -3946,5 +3946,6 @@ body{overflow-x:clip}
 (function(){var tick=false;function shrink(){tick=false;var y=window.scrollY||0;document.querySelectorAll('.season-banner').forEach(function(b){b.classList.toggle('sb-shrink',y>120)});document.querySelectorAll('div').forEach(function(d){if(d.textContent&&d.textContent.indexOf('رسالة هامة')===0&&d.children.length===0){d.classList.add('sim-urgent');d.classList.toggle('sb-shrink',y>120)}})}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(shrink)}},{passive:true});shrink();})();
 </script>
+<script src="backgrounds.js?v=1"></script>
 </body>
 </html>

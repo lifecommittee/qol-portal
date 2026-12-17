@@ -1663,7 +1663,7 @@ body{overflow-x:clip}
     });
   }
 
-  const GUEST_OPEN = false; /* غيّرها إلى true لإعادة فتح واجهة الزوار */
+  const GUEST_OPEN = true; /* غيّرها إلى true لإعادة فتح واجهة الزوار */
   if (!GUEST_OPEN && state.role === 'guest') { state.user = null; state.role = null; saveState(); }
   const guestBtn = document.getElementById('guestBtn');
   if (!GUEST_OPEN) document.documentElement.classList.add('guest-closed'); // تخفي ux.css زر الزوار ما دامت الواجهة مغلقة
@@ -3938,5 +3938,6 @@ body{overflow-x:clip}
 <script src="pillars.js?v=1798001000"></script>
 <script src="ux.js?v=1797600000"></script>
 <script src="shared-sync.js?v=1797525000"></script>
+<script src="visitor.js?v=1798002000"></script>
 </body>
 </html>

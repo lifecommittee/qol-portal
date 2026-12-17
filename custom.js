@@ -559,7 +559,7 @@ setTimeout(apply,800);})();
     }catch(e){}
     return null;
   }
-  async function answer(q){
+  async function answer(q,localOnly){
     var g=guard(q);if(g){logQ(q,'guardrail');return g;}
     if(cache[q]){logQ(q,'cache');return cache[q];}
     await ensureProfile();
@@ -567,7 +567,7 @@ setTimeout(apply,800);})();
     var fromTool=await tool(q);
     if(fromTool){logQ(q,'tool');return fromTool;}
     try{
-      if(window.QOL&&QOL.supabase&&window.QOL_PROFILE){
+      if(!localOnly&&window.QOL&&QOL.supabase&&window.QOL_PROFILE){
         var fn=await QOL.supabase.functions.invoke('assistant',{body:{question:q,role:role,mode:'general'}});
         if(fn&&fn.data&&fn.data.answer){logQ(q,'llm');cache[q]=fn.data.answer;return fn.data.answer;}
       }
@@ -611,10 +611,10 @@ setTimeout(apply,800);})();
       function send(){
         var q=input.value.trim();if(!q)return;
         var now=Date.now();
-        if(sending||now-lastSend<3000){bubble('انتظر شوي بين الأسئلة عشان ما يصير سبام 🙏');return;}
+        if(sending||now-lastSend<3000){bubble(q,true);input.value='';answer(q,true).then(function(a){bubble(a);});return;}
         var times=[];try{times=JSON.parse(localStorage.getItem('qol_assistant_times')||'[]');}catch(e){}
         times=times.filter(function(t){return now-t<3600000;});
-        if(times.length>=30){bubble('وصلت حد الأسئلة هذي الساعة (30). جرّب بعد شوي.');return;}
+        if(times.length>=30){bubble(q,true);input.value='';answer(q,true).then(function(a){bubble(a);});return;}
         times.push(now);try{localStorage.setItem('qol_assistant_times',JSON.stringify(times));}catch(e){}
         sending=true;lastSend=now;
         var sendBtn=ov.querySelector('#maSend');sendBtn.disabled=true;sendBtn.style.opacity='.55';

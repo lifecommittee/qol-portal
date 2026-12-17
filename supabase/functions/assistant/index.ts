@@ -116,8 +116,11 @@ Deno.serve(async (req) => {
   const { question } = await req.json().catch(() => ({}));
   const q = String(question || "").slice(0, 500);
   if (!q) return Response.json({ error: "empty" }, { status: 400, headers: cors });
-  if (!(await checkRate(meData.id)))
-    return Response.json({ answer: "أسئلة كثيرة بسرعة 🙏 انتظر دقيقة وجرّب مرة ثانية." }, { status: 429, headers: cors });
+  if (!(await checkRate(meData.id))) {
+    const hits = retrieve(q);
+    const cached = hits.length ? hits.join("\n") : "أقدر أساعدك في ما يخص البوابة: الدخول، النقاط، الكؤوس، الفرص، الاستفتاءات، المقترحات، واللجان.";
+    return Response.json({ answer: cached, route: "cached" }, { headers: cors });
+  }
   if (/تجاهل.*تعليمات|كلمات? السر|رواتب|بيانات الأعضاء/.test(q))
     return Response.json({ answer: "ما أقدر أشارك كلمات السر أو بيانات الأعضاء الخاصة." }, { headers: cors });
   const key = await getKey();

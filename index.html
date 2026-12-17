@@ -3387,7 +3387,7 @@ body{overflow-x:clip}
   function renderSeason(own) {
     const user = state.user;
     const list = trophies().filter((t) => t.tier === 'season');
-    const vis = list.filter((t) => { const st = seasonState(t), on = own.indexOf(t.id) !== -1; return on || st.s === 'active' || (st.s === 'upcoming' && st.d <= 30) || (st.s === 'ended' && st.d <= 30); });
+    const vis = list.filter((t) => { const st = seasonState(t), on = own.indexOf(t.id) !== -1; return state.role === 'supervisor' || on || st.s === 'active' || (st.s === 'upcoming' && st.d <= 30) || (st.s === 'ended' && st.d <= 30); });
     const sec = document.getElementById('seasonSec'), grid = document.getElementById('achSeason');
     if (sec) sec.hidden = !vis.length;
     if (grid) grid.innerHTML = vis.map((t, ix) => {

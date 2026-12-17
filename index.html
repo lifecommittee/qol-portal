@@ -820,7 +820,7 @@ body{overflow-x:clip}
   }
 }
 
-</style>
+.season-banner{transition:padding .25s ease,border-radius .25s ease}.season-banner.sb-shrink{padding:8px 14px;border-radius:14px}.season-banner.sb-shrink .sb-ic{transform:scale(.7)}.sim-urgent{transition:padding .25s ease,font-size .25s ease,opacity .25s ease}.sim-urgent.sb-shrink{padding:6px 10px!important;font-size:13px;opacity:.85}</style>
 <link rel="stylesheet" href="ux.css?v=1797602000">
 <link rel="stylesheet" href="pillars.css?v=1798100000">
 <link rel="stylesheet" href="services.css?v=1798101000">
@@ -1676,9 +1676,12 @@ body{overflow-x:clip}
 
   if (logoutBtn) {
     logoutBtn.addEventListener('click', () => {
-      state.user = null; if (window.QOL && window.QOL.logout) window.QOL.logout(); window.QOL_PROFILE = window.QOL_MEMBER = null; if (window.QOL_SYNC) window.QOL_SYNC.clear();
-      saveState();
-      loginPass.value = '';
+      state.user = null; state.role = null; window.QOL_PROFILE = window.QOL_MEMBER = null; if (window.QOL_SYNC) window.QOL_SYNC.clear();
+      saveState(); loginPass.value = '';
+      Promise.resolve(window.QOL && window.QOL.logout ? window.QOL.logout() : null).catch(function(){}).finally(function(){
+        try { Object.keys(localStorage).forEach(function(k){ if (/supabase|sb-.*auth/i.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+        location.replace(location.pathname + '?v=' + Date.now());
+      });
       applyAuth();
       showToast('تم تسجيل الخروج');
     });
@@ -1687,9 +1690,12 @@ body{overflow-x:clip}
 
   if (supLogoutBtn) {
     supLogoutBtn.addEventListener('click', () => {
-      state.user = null; if (window.QOL && window.QOL.logout) window.QOL.logout(); window.QOL_PROFILE = window.QOL_MEMBER = null; if (window.QOL_SYNC) window.QOL_SYNC.clear();
-      saveState();
-      loginPass.value = '';
+      state.user = null; state.role = null; window.QOL_PROFILE = window.QOL_MEMBER = null; if (window.QOL_SYNC) window.QOL_SYNC.clear();
+      saveState(); loginPass.value = '';
+      Promise.resolve(window.QOL && window.QOL.logout ? window.QOL.logout() : null).catch(function(){}).finally(function(){
+        try { Object.keys(localStorage).forEach(function(k){ if (/supabase|sb-.*auth/i.test(k)) localStorage.removeItem(k); }); } catch (e) {}
+        location.replace(location.pathname + '?v=' + Date.now());
+      });
       applyAuth();
       showToast('تم تسجيل الخروج');
     });
@@ -3936,5 +3942,9 @@ body{overflow-x:clip}
 <script src="calc.js?v=1151"></script>
 <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
 <script src="card-studio.js?v=1153"></script>
+<script>
+(function(){var tick=false;function shrink(){tick=false;var y=window.scrollY||0;document.querySelectorAll('.season-banner').forEach(function(b){b.classList.toggle('sb-shrink',y>120)});document.querySelectorAll('div').forEach(function(d){if(d.textContent&&d.textContent.indexOf('رسالة هامة')===0&&d.children.length===0){d.classList.add('sim-urgent');d.classList.toggle('sb-shrink',y>120)}})}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(shrink)}},{passive:true});shrink();})();
+</script>
 </body>
 </html>

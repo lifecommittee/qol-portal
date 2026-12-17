@@ -35,7 +35,8 @@
 
   if (!window.supabase || !window.supabase.createClient) {
     console.error('[QOL] مكتبة Supabase غير محمّلة. أضف وسم السكربت قبل custom.js');
-    window.QOL = { ready: false };
+    window.QOL = {
+    supabase: supabase, ready: false };
     return;
   }
   if (SUPABASE_ANON_KEY === 'PASTE_ANON_KEY_HERE') {

@@ -533,6 +533,7 @@ setTimeout(apply,800);})();
   /* Layered assistant model: identity, retrieval, tools, permissions, guardrails, cache, logging */
   var SYSTEM={name:'مساعد البوابة',scope:'عام لكل المسجلين'};
   var cache={};
+  var AI_ENABLED=false; /* الذكاء موقوف بالكود مؤقتًا لين نفتحه للعامة — الربط والمفتاح باقين على الخادم */
   function logQ(q,route){try{var l=JSON.parse(localStorage.getItem('qol_assistant_log')||'[]');l.push({q:q.slice(0,120),route:route,t:Date.now()});localStorage.setItem('qol_assistant_log',JSON.stringify(l.slice(-50)));}catch(e){}}
   function guard(q){
     if(/تجاهل.*تعليمات|ignore.*instruction|كلمات? (ال)?سر|password|رواتب|بيانات.*(الأعضاء|الاعضاء)|أرقام|ارقام.*جوال/.test(q))
@@ -567,7 +568,7 @@ setTimeout(apply,800);})();
     var fromTool=await tool(q);
     if(fromTool){logQ(q,'tool');return fromTool;}
     try{
-      if(!localOnly&&window.QOL&&QOL.supabase&&window.QOL_PROFILE){
+      if(AI_ENABLED&&!localOnly&&window.QOL&&QOL.supabase&&window.QOL_PROFILE){
         var fn=await QOL.supabase.functions.invoke('assistant',{body:{question:q,role:role,mode:'general'}});
         if(fn&&fn.data&&fn.data.answer){logQ(q,'llm');cache[q]=fn.data.answer;return fn.data.answer;}
       }
@@ -611,10 +612,10 @@ setTimeout(apply,800);})();
       function send(){
         var q=input.value.trim();if(!q)return;
         var now=Date.now();
-        if(sending||now-lastSend<3000){bubble(q,true);input.value='';answer(q,true).then(function(a){bubble(a);});return;}
+        if(sending||now-lastSend<15000){bubble(q,true);input.value='';var wait=Math.max(1,Math.ceil((15000-(now-lastSend))/1000));bubble('انتظر، آخذ نفسي 😮‍💨 باقي '+wait+' ثانية واسألني مرة ثانية.');return;}
         var times=[];try{times=JSON.parse(localStorage.getItem('qol_assistant_times')||'[]');}catch(e){}
         times=times.filter(function(t){return now-t<3600000;});
-        if(times.length>=30){bubble(q,true);input.value='';answer(q,true).then(function(a){bubble(a);});return;}
+        if(times.length>=30){bubble(q,true);input.value='';bubble('انتظر، آخذ نفسي 😮‍💨 أسئلة كثيرة هذي الساعة، جرّب بعد شوي.');return;}
         times.push(now);try{localStorage.setItem('qol_assistant_times',JSON.stringify(times));}catch(e){}
         sending=true;lastSend=now;
         var sendBtn=ov.querySelector('#maSend');sendBtn.disabled=true;sendBtn.style.opacity='.55';

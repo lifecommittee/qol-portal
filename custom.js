@@ -657,12 +657,15 @@ window.qolConfirm=function(title,msg,okLabel){
     var card=document.createElement('section');
     card.className='m-card';card.id='simFeed';
     card.style.cssText='display:flex;flex-direction:column;gap:12px';
-    card.innerHTML='<h2 class="m-h2">بيئة المحاكاة</h2>'
+    card.innerHTML='<div style="background:rgba(220,60,60,.14);border:1px solid rgba(220,60,60,.5);border-radius:12px;padding:10px 12px;font-weight:700">⚠️ رسالة هامة: تأكيد حضور فعالية الغد قبل الساعة ٩ مساءً</div><h2 class="m-h2">بيئة المحاكاة</h2>'
       +'<div style="display:flex;flex-direction:column;gap:8px">'
       +'<div>📣 <b>اللجنة الإعلامية:</b> اجتماعنا بكرة الساعة ٤، لا تنسون التصاميم.</div>'
       +'<div>🔬 <b>اللجنة العلمية:</b> فتحنا باب المشاركة في ورشة الإسعافات.</div>'
       +'<div>🤝 <b>العلاقات العامة:</b> شكرًا لكل من شارك في فعالية اليوم.</div>'
-      +'<div>✉️ <b>رسالة لك:</b> أحسنت في مهمة أمس، كمل كذا!</div></div>'
+      +'<div>✉️ <b>رسالة لك:</b> أحسنت في مهمة أمس، كمل كذا!</div>'
+      +'<div>🏆 <b>إعلان:</b> فازت اللجنة العلمية بتحدي الأسبوع.</div>'
+      +'<div>📅 <b>فرصة جديدة:</b> تنظيم ركن التعريف باللجنة، +٢٥ نقطة.</div>'
+      +'<div>🎯 <b>تحدي اليوم:</b> شارك مقترحًا واحدًا واكسب ١٠ نقاط.</div></div>'
       +'<div style="border-top:1px solid var(--line);padding-top:10px"><b>تصويت: موعد الاجتماع القادم؟</b>'
       +'<div id="simPoll" style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">'
       +['الأحد ٤م','الاثنين ٥م','الأربعاء ٣م'].map(function(o,i){return '<button type="button" data-simvote="'+i+'" style="padding:10px 14px;border-radius:12px;border:1px solid var(--acc);background:var(--soft);cursor:pointer;font-weight:700">'+o+'</button>';}).join('')

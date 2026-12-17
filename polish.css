@@ -150,3 +150,42 @@ html body .qol section{background:transparent!important;border:0!important;box-s
 .qol-colorblind{--acc:#0072B2;--soft:#E1EFF7;--warn:#D55E00;--warnbg:#FBE9DC}
 .qol.dark.qol-colorblind{--acc:#56B4E9;--soft:#12303F;--warn:#F0A35E;--warnbg:#3A2410}
 html body .qol-colorblind:not(.dark){--ring:0 0 0 3px rgba(0,114,178,.4)}
+
+/* ---------- 13. إصلاحات المستخدم: أزرار عائمة خضراء زجاجية يسارًا فوق بعض ---------- */
+#qolSettingsBtn,#museAssistantBtn{
+  position:fixed!important; left:14px!important; right:auto!important;
+  inset-inline-start:auto!important; inset-inline-end:auto!important;
+  width:52px!important; height:52px!important; min-height:52px!important; border-radius:50%!important;
+  background:linear-gradient(145deg,rgba(47,191,113,.85),rgba(10,125,79,.82))!important;
+  color:#fff!important; border:1px solid rgba(255,255,255,.45)!important;
+  box-shadow:0 10px 26px rgba(10,125,79,.38),inset 0 1px 0 rgba(255,255,255,.5)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(170%)!important; backdrop-filter:blur(18px) saturate(170%)!important;
+  display:flex; align-items:center; justify-content:center; z-index:9990;
+}
+#museAssistantBtn{bottom:calc(96px + env(safe-area-inset-bottom))!important}
+#qolSettingsBtn{bottom:calc(160px + env(safe-area-inset-bottom))!important}
+#qolSettingsBtn:active,#museAssistantBtn:active{transform:scale(.93)}
+
+/* إشعار تنفيذ الإجراء: أعلى الشاشة بالمنتصف، واضح */
+.qol-toast,#qolToast{
+  position:fixed!important; top:calc(14px + env(safe-area-inset-top))!important;
+  bottom:auto!important; left:50%!important; right:auto!important;
+  transform:translateX(-50%)!important; z-index:10050!important;
+  max-width:min(92vw,430px); width:max-content;
+  background:linear-gradient(145deg,rgba(23,112,74,.92),rgba(10,90,58,.92))!important;
+  color:#fff!important; border:1px solid rgba(255,255,255,.4)!important; border-radius:16px!important;
+  padding:13px 18px!important; font-size:16px!important; font-weight:700!important; text-align:center;
+  box-shadow:0 14px 34px rgba(10,90,58,.4)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(160%); backdrop-filter:blur(18px) saturate(160%);
+}
+.qol-toast::before{content:"✓ ";font-weight:900}
+
+/* الكؤوس: خارج طبقة polish تمامًا — تفاعلها وحركتها كما قبل التحديث */
+.qol .ach-card{transition:none}
+.qol .ach-card:active{transform:none}
+@media (hover:hover){.qol .ach-card:hover{border-color:inherit!important}}
+.qol-reduced-motion .ach-card,.qol-reduced-motion .ach-card *,
+.qol-reduced-motion .ach-card::before,.qol-reduced-motion .ach-card::after,
+.qol-reduced-motion .ach-card *::before,.qol-reduced-motion .ach-card *::after{
+  animation:revert!important; transition:revert!important;
+}

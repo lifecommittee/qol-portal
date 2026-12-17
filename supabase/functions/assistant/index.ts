@@ -87,7 +87,7 @@ async function checkRate(userId: string) {
   const r = await fetch(`${SB}/rest/v1/assistant_usage?user_id=eq.${userId}&created_at=gt.${since}&select=created_at&order=created_at.desc&limit=60`, {
     headers: { apikey: SR, Authorization: `Bearer ${SR}` },
   });
-  if (!r.ok) return true; // fail open if table missing
+  if (!r.ok) return false; // fail closed: cached answers only
   const rows = await r.json().catch(() => []);
   const lastMinute = rows.filter((x: any) => Date.now() - new Date(x.created_at).getTime() < 60000).length;
   if (lastMinute >= 5 || rows.length >= 40) return false;

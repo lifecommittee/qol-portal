@@ -396,7 +396,14 @@
   function hook(){
     var form=document.getElementById('loginForm');
     if(!form||form.dataset.animHook)return; form.dataset.animHook='1';
+    var loadersLoading=false;
+    function ensureLoaders(){
+      if(window.QOL_LOADERS||loadersLoading)return; loadersLoading=true;
+      var sc=document.createElement('script');sc.src='loaders.js?v=1797466113';document.head.appendChild(sc);
+    }
+    form.addEventListener('focusin',ensureLoaders);
     form.addEventListener('submit',function(){
+      ensureLoaders();
       var ov=document.getElementById('ecgLoader')||document.createElement('div');ov.id='ecgLoader';ov.className='ecg-loader active';ov.style.display='flex';
       if(window.QOL_LOADERS){
         var dark=document.querySelector('.qol.dark');

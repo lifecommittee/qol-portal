@@ -395,6 +395,24 @@
     form.addEventListener('submit',function(){
       if(document.getElementById('ecgLoader'))return;
 var ov=document.createElement('div');ov.id='ecgLoader';ov.className='ecg-loader active';
+      if(window.QOL_LOADERS){
+        var dark=document.querySelector('.qol.dark');
+        var arr=window.QOL_LOADERS[dark?'dark':'light'];
+        var src=arr[Math.floor(Math.random()*arr.length)];
+        ov.innerHTML='<img src="'+src+'" alt="" style="width:100vw;height:100dvh;object-fit:cover;display:block">';
+        ov.style.cssText='position:fixed;inset:0;z-index:9998;background:'+(dark?'#0B100D':'#F2F0E9');
+        document.body.appendChild(ov);
+        var start2=Date.now();
+        var iv2=setInterval(function(){
+          var err=document.getElementById('loginError');
+          var scr=document.getElementById('loginScreen');
+          var failed=err&&err.style.display!=='none'&&err.textContent;
+          var done=scr&&(scr.style.display==='none'||!scr.offsetParent);
+          if((failed||done)&&Date.now()-start2>2600){clearInterval(iv2);ov.remove();}
+          if(Date.now()-start2>12000){clearInterval(iv2);ov.remove();}
+        },200);
+        return;
+      }
       ov.innerHTML='<div class="ecg-svg-wrap"><svg viewBox="0 0 340 110" width="100%" height="110" fill="none" style="overflow:visible">'
         +'<path class="ecg-trace" d="M 10,58 L 58,58 L 68,46 L 78,72 L 90,14 L 104,96 L 116,42 L 126,66 L 134,58 L 166,58 L 176,46 L 186,72 L 198,14 L 212,96 L 224,42 L 234,66 L 242,58 L 260,58" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
         +'</svg>'

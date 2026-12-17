@@ -1,0 +1,81 @@
+/* © 2026 لجنة جودة الحياة — QOL-WM-7f3a9c21 */
+/* 11.5.0: بوابة المستفيد. تبني على أصناف g- الموجودة ومتغيرات polish.css */
+#guestApp .g-hero,#guestApp .g-chal{background:#0E3B27!important}
+#guestApp button{white-space:normal}
+#guestApp .g-nav button{min-height:62px;border-radius:0}
+#guestApp .g-m{color:var(--mut)}
+#guestApp p{margin:0}
+#guestApp .g-hero h1{color:#fff}
+#guestApp .g-game small{color:inherit!important}
+#guestApp .g-nav{background:#FFFEFB}
+.qol.dark #guestApp .g-nav{background:#111714}
+#guestApp a{color:var(--acc);font-weight:600}
+#guestApp .g-foot a,#guestApp .g-foot button{color:#BFE8D2;background:none;border:0;min-height:44px;padding:0 8px;font-size:14px;font-weight:600;display:inline-flex;align-items:center}
+#guestApp .g-foot b{font-size:16px}
+.sv-fl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px}
+.sv-fl.start{justify-content:flex-start;gap:4px 18px}
+.sv-fl:empty{display:none}
+.sv-prev{position:sticky;top:0;z-index:40;background:#6E3006;color:#fff;text-align:center;font-weight:600;font-size:13.5px;padding:8px 14px}
+.sv-row{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;width:100%}
+.sv-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sv-grid2,.sv-menu{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.sv-tile b,.sv-ev b{font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.sv-tile:disabled{opacity:.6}
+.sv-ev{width:100%;min-height:0!important}
+.sv-meta{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.6}
+.sv-meta svg,#guestApp .qp-fact>svg{color:var(--acc);flex:none;margin-top:2px}
+#guestApp .g-ev+.sv-ev{margin-top:-4px}
+.sv-pil{flex-direction:row!important;align-items:flex-start;gap:16px!important}
+.sv-pil .m-medal{margin:4px}
+#guestApp .sv-wide{width:100%;text-align:start;color:var(--fg);gap:2px;font-size:15px}
+#guestApp .sv-wide.warn{background:var(--warnbg);border-color:transparent}
+#guestApp .sv-wide.warn b,#guestApp .sv-wide.warn .g-m{color:var(--warn)}
+#guestApp .sv-back{align-self:flex-start;display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--acc);font-weight:600;font-size:15px;padding:0 2px;margin-bottom:-6px}
+#guestApp .sv-link{border:0;background:none;color:var(--acc);font-weight:600;font-size:14px;text-align:start;padding:0;align-self:flex-start;text-decoration:underline;text-underline-offset:4px}
+.sv-title{font-size:24px!important;line-height:1.45;overflow-wrap:anywhere}
+.sv-warn{display:flex;gap:10px;align-items:flex-start;background:var(--warnbg);color:var(--warn);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.75}
+.sv-warn svg{flex:none;margin-top:2px}
+.sv-form{gap:14px!important}
+.sv-form label:not(.sv-ok){display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.sv-form .g-in,.sv-form .g-ta{font-weight:400}
+.sv-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.sv-form legend{padding:0;font-size:14px;font-weight:600;margin-bottom:8px}
+.sv-picks{display:flex;flex-wrap:wrap;gap:8px}
+#guestApp .sv-picks button{padding:0 16px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-weight:600;font-size:14px}
+#guestApp .sv-picks button[aria-pressed=true]{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.sv-ok{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.75;cursor:pointer}
+.qol #guestApp .sv-ok input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--acc);margin:2px 0 0}
+.sv-hp{position:absolute!important;opacity:0;height:1px!important;min-height:0!important;width:1px!important;pointer-events:none;inset-inline-start:0}
+.sv-form .cred-err{margin:0}
+#guestApp .sv-go{min-height:50px;font-size:16px}
+.sv-done{align-items:center;text-align:center}
+.sv-code{font-size:26px;font-weight:700;letter-spacing:2px;color:var(--acc);background:var(--soft);border-radius:14px;padding:12px 18px;user-select:all}
+.sv-ci{letter-spacing:2px;text-align:center}
+.sv-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sv-pre{white-space:pre-line;overflow-wrap:anywhere;line-height:1.8}
+#guestApp .sv-call{flex-direction:row!important;align-items:center;gap:16px!important;text-decoration:none;color:var(--fg)}
+.sv-call>b{font-size:20px;color:var(--acc);flex:none;min-width:64px;text-align:center}
+.sv-call>span{display:flex;flex-direction:column}
+.sv-two{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.sv-ct{font-weight:600;align-self:flex-start;min-height:32px;display:inline-flex;align-items:center}
+.sv-qr{width:min(240px,70vw);margin:0 auto 12px;background:#fff;border-radius:16px;padding:12px}
+.sv-qr svg{display:block;width:100%;height:auto}
+.sv-url{font-size:13px;word-break:break-all;text-align:center;margin-bottom:12px}
+.qol .qp a.sp-btn{text-decoration:none;min-height:44px;box-sizing:border-box;color:var(--fg)}
+.qol .qp .qp-date input.sv-gc{flex:none}
+@media(min-width:700px){#guestApp{max-width:1040px}
+#guestApp .g-nav{max-width:1040px}
+#guestApp .g-sec{padding:24px}
+.sv-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sv-grid2,.sv-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+#guestApp .g-grid2{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#guestApp .g-hero{padding:32px 28px}
+#guestApp .g-cta{max-width:440px}
+#guestApp .g-foot{padding-bottom:40px}}
+@media(min-width:860px){.sv-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+html body .qol.dark #guestApp .g-logo .logo-light{display:block!important}
+html body:has(#guestApp[style*="flex"]) #qolSettingsBtn{display:none!important}
+#guestApp .sv-fl a{min-height:44px;display:inline-flex;align-items:center}
+#guestApp .g-btn.o{min-height:44px!important}
+.sv-ct{min-height:44px}
+html body:has(#guestApp[style*="flex"]) .ux-sheet .ux-panel{background:var(--card,#fffffc)!important}

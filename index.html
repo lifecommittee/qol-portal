@@ -822,7 +822,8 @@ body{overflow-x:clip}
 
 </style>
 <link rel="stylesheet" href="ux.css?v=1797602000">
-<link rel="stylesheet" href="pillars.css?v=1798000000">
+<link rel="stylesheet" href="pillars.css?v=1798100000">
+<link rel="stylesheet" href="services.css?v=1798100000">
 </head>
 <body>
 <div id="qolRoot" class="qol light" dir="rtl" style="min-height: 100vh; background: var(--bg); color: var(--fg); font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 15px; line-height: 1.6; display: flex; flex-wrap: wrap">
@@ -862,8 +863,8 @@ body{overflow-x:clip}
       <button type="submit" style="min-height: 46px; border-radius: 10px; border: none; background: var(--acc); color: var(--on); font-weight: 700; font-size: 15px; margin-top: 4px">تسجيل الدخول</button>
     </form>
       <div class="guest-alt" style="display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px"><span style="flex:1;height:1px;background:var(--line)"></span>أو<span style="flex:1;height:1px;background:var(--line)"></span></div>
-      <button type="button" id="guestBtn" style="min-height:46px;border-radius:10px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-weight:700;font-size:15px;cursor:pointer">الدخول كزائر بدون تسجيل</button>
-      <div class="guest-alt" style="font-size:12px;color:var(--mut);text-align:center;margin-top:-6px">للاطلاع على الفعاليات القادمة وإرسال اقتراح فقط</div>
+      <button type="button" id="guestBtn" style="min-height:46px;border-radius:10px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font:inherit;font-weight:700;font-size:15px;cursor:pointer">بوابة المستفيد، بدون حساب</button>
+      <div class="guest-alt" style="font-size:12px;color:var(--mut);text-align:center;margin-top:-6px">فعاليات وخدمات اللجنة لكل الطلاب والمجتمع</div>
       
     </div>
   </div>
@@ -1357,7 +1358,9 @@ body{overflow-x:clip}
     if (saved) state = Object.assign(state, JSON.parse(saved));
   } catch (e) {}
 
+  if (/^#preview/.test(location.hash)) { window.QP_PREVIEW = true; state.user = 'زائر'; state.role = 'guest'; state.view = 'home'; }
   function saveState() {
+    if (window.QP_PREVIEW) return;
     try {
       STORE.setItem('qol_member_dashboard_state', JSON.stringify(state));
     } catch (e) {}
@@ -1542,55 +1545,52 @@ body{overflow-x:clip}
     ['تعبان', 'M8.5 16.5c1.5-1.5 5.5-1.5 7 0', 'خذ كوب ماء، وأجّل الشيء الثقيل ساعة. وإذا أردت تغيير الجو العب جولة سريعة.', 'ألعاب سريعة', 'games'],
     ['مضغوط', 'M8 16l2-1 2 1 2-1 2 1', 'قسّم مذاكرتك إلى جلسات ٢٥ دقيقة. الراحة بينها جزء من الخطة.', 'مؤقت المذاكرة', 'tools'],
     ['عادي', 'M8.5 15.5h7', 'وقت مناسب لتمشي ١٠ دقائق بين المحاضرات.', 'تحدي اليوم', 'tools'],
-    ['مرتاح', 'M8.5 14.5c1.5 1.5 5.5 1.5 7 0', 'استغل المزاج الجميل وسجّل في فعالية هذا الأسبوع.', 'الفعاليات', 'events'],
-    ['نشيط', 'M8 13.5c1 3 7 3 8 0z', 'طاقتك عالية؟ هناك فرص تطوع تنتظرك.', 'التطوع', 'vol']
+    ['مرتاح', 'M8.5 14.5c1.5 1.5 5.5 1.5 7 0', 'استغل المزاج الجميل واختر فعالية تناسبك.', 'الفعاليات', 'events'],
+    ['نشيط', 'M8 13.5c1 3 7 3 8 0z', 'طاقتك عالية؟ شارك معنا متطوعًا.', 'التطوع', 'f:volunteer']
   ];
   const G_Q = [{ q: 'كم ساعة تنام غالبًا؟', o: ['أقل من ٥', 'من ٥ إلى ٧', '٧ وأكثر'] }, { q: 'كم كوب ماء تشرب باليوم؟', o: ['كوب أو كوبان', '٣ إلى ٥', '٦ وأكثر'] }, { q: 'متى آخر مرة مشيت ٢٠ دقيقة؟', o: ['لا أذكر', 'هذا الأسبوع', 'اليوم'] }];
-  const G_FAQ = [['كيف أصير عضوًا في اللجنة؟', 'التقديم مغلق حاليًا، وحين يفتح نعلن عنه في الرئيسية. وإلى ذلك الوقت تستطيع التطوع معنا.'], ['هل الفعاليات لكل الطلاب؟', 'أغلبها مفتوحة للجميع، وفي كل فعالية يُذكر من يستطيع الحضور.'], ['ما الفرق بين العضو والمتطوع؟', 'العضو ضمن لجنة فرعية ويشارك بانتظام، والمتطوع يشارك في فرصة أو فعالية واحدة.']];
+  const G_FAQ = [['كيف أصير عضوًا في اللجنة؟', 'تفتح اللجنة طلبات الانضمام في أوقات محددة، وتجدها في «الخدمات» حين تفتح. وإلى ذلك الوقت تستطيع التطوع معنا.'], ['كيف أتابع طلبي أو تسجيلي؟', 'يظهر لك رمز متابعة بعد الإرسال. اكتبه في «متابعة طلبي» لترى الحالة والرد، أو لتلغي وتحذف بياناتك.'], ['ماذا تحفظون عني؟', 'الاسم ووسيلة تواصل واحدة فقط، ولغرض الطلب نفسه. التفاصيل في صفحة «الخصوصية» من القائمة.'], ['هل الفعاليات لكل الطلاب؟', 'أغلبها مفتوحة للجميع، وفي كل فعالية يُذكر من يستطيع الحضور.'], ['ما الفرق بين العضو والمتطوع؟', 'العضو ضمن لجنة فرعية ويشارك بانتظام، والمتطوع يشارك في فرصة أو فعالية واحدة.']];
   const G_WHEEL = ['امشِ ١٠ دقائق الآن', 'اشرب كوب ماء', 'تنفّس بعمق ٥ مرات', 'مدّ جسمك دقيقتين', 'أرسل رسالة شكر لصديق', 'ابتعد عن الشاشة ٥ دقائق', 'اكتب ٣ أشياء ممتنّ لها', 'اصعد الدرج بدل المصعد'];
   const G_TF = [['الاستحمام بماء بارد يعالج الزكام.', false, 'لا يوجد دليل على ذلك. الراحة والسوائل أنفع.'], ['شرب الماء يساعد على التركيز.', true, 'الجفاف الخفيف قد يضعف التركيز والمزاج.'], ['السهر ثم النوم الطويل يعوّض النقص بالكامل.', false, 'انتظام النوم أهم من تعويض الأيام الماضية.'], ['المشي القصير بين المحاضرات يفيد الذهن.', true, 'الحركة الخفيفة ترفع اليقظة وتقلل التوتر.'], ['وجبة الإفطار شرط لنجاح كل شخص.', false, 'يختلف الأمر من شخص لآخر، والمهم جودة الأكل ككل.']];
   const gFlat = (s) => s;
-  function gNextEvents() { const now = Date.now(); const ev = (state.events || []); return { all: ev, next: ev.filter((e) => e.ts && e.ts > now).sort((a, b) => a.ts - b.ts)[0] || null }; }
   function gCountdown(ts) { const df = Math.max(0, ts - Date.now()); const p = (n) => String(n).padStart(2, '0'); return [[Math.floor(df / 864e5), 'يوم'], [p(Math.floor(df / 36e5) % 24), 'ساعة'], [p(Math.floor(df / 6e4) % 60), 'دقيقة'], [p(Math.floor(df / 1e3) % 60), 'ثانية']].map((x) => '<div><b>' + x[0] + '</b><small>' + x[1] + '</small></div>').join(''); }
+  /* تحدي الأيام السبعة: سلسلة حقيقية محفوظة على جهاز الزائر */
+  const chKey = (n) => { const d = new Date(Date.now() - n * 864e5); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+  const chToday = (D) => (D.ch || []).indexOf(chKey(0)) !== -1;
+  const chDays = (D) => { const c = D.ch || []; let n = 0, i = chToday(D) ? 0 : 1; while (n < 7 && c.indexOf(chKey(i)) !== -1) { n++; i++; } return n; };
   function gHome() {
-    const D = gd(), ne = gNextEvents(), comms = (state.comms || COMMS || []).filter((c) => c !== NO_COMM);
+    const D = gd(), SV = window.QOLServe, comms = (state.comms || COMMS || []).filter((c) => c !== NO_COMM);
     const cn = comms[GST.comm] || comms[0] || '';
     const mm = G_MOODS[GST.mood];
     const face = 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9 10h.01M15 10h.01';
     const res = GST.score >= 5 ? ['نبضك عالٍ', 'أسلوب حياتك ممتاز. كن قدوة وشاركنا في التحديات.'] : GST.score >= 3 ? ['على الطريق الصحيح', 'قريب جدًا. تحدي الشهر سيرفعك درجة.'] : ['بطارية تحتاج شحنًا', 'ابدأ بخطوة واحدة: كوب ماء الآن، ونوم أبكر الليلة.'];
-    const tick = ['نم ٧ ساعات', 'اشرب ٨ أكواب', 'امشِ ٢٠ دقيقة', 'خذ راحة كل ٢٥ دقيقة'];
+    const tick = ['نم ٧ ساعات', 'اشرب ماءً كافيًا', 'امشِ ٢٠ دقيقة', 'خذ راحة كل ٢٥ دقيقة'];
     const tk = tick.concat(tick).concat(tick).concat(tick).map((t) => '<span>' + t + '</span><span>·</span>').join('');
-    const opps = (state.supOpps || []);
-    const volItems = (opps.length ? opps.map((o) => ({ n: o.title, m: o.committee })) : [{ n: 'تصميم', m: 'من بيتك' }, { n: 'تنظيم واستقبال', m: 'يوم الفعالية' }, { n: 'تصوير وتغطية', m: 'يوم الفعالية' }, { n: 'تجهيز المكان', m: 'قبل الفعالية' }]);
-    const chal = state.challenge && state.challenge.text ? state.challenge.text : '١٠ آلاف خطوة يوميًا';
-    const evCard = ne.next ? '<div class="g-ev"><div class="t"><span class="g-m">تبدأ بعد</span><div class="g-cd" id="gCd" style="margin-top:8px">' + gCountdown(ne.next.ts) + '</div></div><div class="b"><div style="font-weight:700;font-size:18px">' + esc(ne.next.title) + '</div><div class="g-m">' + esc(ne.next.date) + '</div><button class="g-btn' + (D.going[ne.next.id] ? '' : ' o') + '" data-g="go" data-id="' + esc(ne.next.id) + '">' + (D.going[ne.next.id] ? 'سجّلناك! نذكّرك قبلها بيوم' : 'أبي أحضر') + '</button></div></div>' : '<div class="g-card"><div class="g-m">لا توجد فعالية قادمة بموعد محدد الآن. تابعنا وسنعلن عن القادم.</div></div>';
-    return '<section class="g-hero"><div style="display:flex;align-items:center;gap:10px"><span class="g-beat" style="width:40px;height:40px;border-radius:20px;background:rgba(76,195,138,.18);color:#4CC38A;display:flex;align-items:center;justify-content:center">' + gIcon(gI.heart, 22, 1) + '</span><span style="font-size:14px;color:#BFE8D2">لجنة جودة الحياة · لكل الطلاب</span></div><h1>يومك الجامعي<br><span class="g-words"><span>أخف</span><span>أصح</span><span>أحلى</span></span></h1><p style="margin:0;font-size:15px;line-height:1.7;color:#D6EDE0">فعاليات وتحديات وأدوات بسيطة تعمل من جوالك بدون حساب.</p><svg width="100%" height="56" viewBox="0 0 350 56" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 H120 l8 -14 l8 28 l10 -42 l11 48 l8 -22 l6 8 H350" stroke="#4CC38A" stroke-opacity=".18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="g-ecg" d="M0 30 H120 l8 -14 l8 28 l10 -42 l11 48 l8 -22 l6 8 H350" stroke="#4CC38A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="g-cta"><button class="p" data-g="scroll" data-to="gEvents">شوف الفعاليات</button><button data-g="scroll" data-to="gVol">تطوّع معنا</button></div></section>'
+    const chal = state.challenge && state.challenge.text ? state.challenge.text : 'مشي ٢٠ دقيقة يوميًا';
+    return '<section class="g-hero"><div style="display:flex;align-items:center;gap:10px"><span class="g-beat" style="width:40px;height:40px;border-radius:20px;background:rgba(76,195,138,.18);color:#4CC38A;display:flex;align-items:center;justify-content:center">' + gIcon(gI.heart, 22, 1) + '</span><span style="font-size:14px;color:#BFE8D2">لجنة جودة الحياة · بوابة المستفيد</span></div><h1>يومك الجامعي<br><span class="g-words"><span>أخف</span><span>أصح</span><span>أحلى</span></span></h1><p style="margin:0;font-size:15px;line-height:1.7;color:#D6EDE0">فعاليات وخدمات وأدوات بسيطة من جوالك، بدون حساب.</p><svg width="100%" height="56" viewBox="0 0 350 56" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 H120 l8 -14 l8 28 l10 -42 l11 48 l8 -22 l6 8 H350" stroke="#4CC38A" stroke-opacity=".18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path class="g-ecg" d="M0 30 H120 l8 -14 l8 28 l10 -42 l11 48 l8 -22 l6 8 H350" stroke="#4CC38A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="g-cta"><button class="p" data-g="goto" data-to="services">الخدمات</button><button data-g="goto" data-to="events">الفعاليات</button></div></section>'
       + '<div class="g-tick" aria-hidden="true"><div>' + tk + '</div></div><div class="g-sec">'
-      + '<div class="g-card"><h2 class="g-h" style="font-size:18px">كيف نبضك اليوم؟</h2><div class="g-moods">' + G_MOODS.map((m, i) => '<button class="' + (GST.mood === i ? 'on' : '') + '" data-g="mood" data-i="' + i + '" aria-pressed="' + (GST.mood === i) + '">' + gIcon(face + m[1], 26) + m[0] + '</button>').join('') + '</div>' + (mm ? '<div class="g-m" style="color:var(--fg)">' + mm[2] + '</div><button class="g-btn o" data-g="goto" data-to="' + mm[4] + '">جرّب: ' + mm[3] + '</button>' : '<div class="g-m">اختر حالتك ونعطيك اقتراحًا يناسبها.</div>') + '</div>'
-      + '<div class="g-lock"><span style="width:44px;height:44px;border-radius:22px;background:var(--soft);color:var(--mut);display:flex;align-items:center;justify-content:center">' + gIcon(gI.lock, 22) + '</span><div style="flex:1"><div style="font-weight:700">التقديم على العضوية مغلق</div><div class="g-m">نعلن هنا أول ما يفتح. تستطيع التطوع الآن.</div></div><button class="g-btn" data-g="scroll" data-to="gVol">تطوّع</button></div>'
-      + '<h2 class="g-h" id="gEvents">الفعالية الجاية</h2>' + evCard
-      + (ne.all.length ? '<div class="g-card"><div style="font-weight:700">كل المواعيد</div>' + ne.all.map((e) => '<div style="display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)"><span style="font-weight:600">' + esc(e.title) + '</span><span class="g-m" style="text-align:left">' + esc(e.date) + '</span></div>').join('') + '</div>' : '')
+      + (SV ? SV.homeTop() : '')
+      + '<div class="g-card"><h2 class="g-h" style="font-size:18px">كيف نبضك اليوم؟</h2><div class="g-moods">' + G_MOODS.map((m, i) => '<button class="' + (GST.mood === i ? 'on' : '') + '" data-g="mood" data-i="' + i + '" aria-pressed="' + (GST.mood === i) + '">' + gIcon(face + m[1], 26) + m[0] + '</button>').join('') + '</div>' + (mm ? '<div class="g-m" style="color:var(--fg)">' + mm[2] + '</div><button class="g-btn o" data-g="goto" data-to="' + mm[4] + '">جرّب: ' + mm[3] + '</button>' : '<div class="g-m">اختر حالتك ونعطيك اقتراحًا يناسبها. لا يُحفظ اختيارك.</div>') + '<button class="sv-link" data-g="goto" data-to="help">تحتاج دعمًا أو من تتحدث معه؟</button></div>'
+      + (SV ? SV.homePillars() : '')
       + '<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="g-h">ألعاب سريعة</h2><button class="g-btn o" style="min-height:34px" data-g="goto" data-to="games">العب</button></div><div class="g-row"><button class="g-game" style="background:#13744A;color:#fff" data-g="game" data-n="mem">' + gIcon(gI.game, 26) + 'ذاكرة الصحة<small>طابق الأزواج</small></button><button class="g-game" style="background:#0D1410;color:#4CC38A" data-g="game" data-n="rx">' + gIcon(gI.pulse, 26) + 'التقط النبضة<small>اختبر سرعتك</small></button><button class="g-game" style="background:#F7EED6;color:#5C4300" data-g="game" data-n="tf">' + gIcon(gI.check, 26) + 'صح ولا خطأ<small>خرافات صحية</small></button></div>'
-      + '<div class="g-card"><h2 class="g-h" style="font-size:18px">اختبر نمط حياتك</h2>' + (GST.qi < 3 ? '<div class="g-m">سؤال ' + ['١', '٢', '٣'][GST.qi] + ' من ٣</div><div style="font-weight:700;font-size:17px">' + G_Q[GST.qi].q + '</div>' + G_Q[GST.qi].o.map((o, i) => '<button class="g-opt" data-g="qa" data-i="' + i + '">' + o + '</button>').join('') : '<div style="background:var(--soft);border-radius:14px;padding:14px"><div class="g-m">لقبك</div><div style="font-weight:700;font-size:20px;color:var(--acc)">' + res[0] + '</div><div class="g-m" style="color:var(--fg)">' + res[1] + '</div></div><div style="display:flex;gap:8px"><button class="g-btn" data-g="scroll" data-to="gVol">تطوّع معنا</button><button class="g-btn o" data-g="qre">أعد</button></div>') + '</div>'
-      + '<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="g-h">أدوات جودة الحياة</h2><button class="g-btn o" style="min-height:34px" data-g="goto" data-to="tools">افتحها</button></div><div class="g-grid2">' + [['مؤقت مذاكرة', '٢٥ دقيقة تركيز و٥ راحة', gI.timer], ['عجلة التحدي', 'لفّها وخذ تحدي اليوم', gI.wheel], ['عدّاد الماء', 'كم كوبًا شربت اليوم؟', gI.drop], ['حاسبة النوم', 'متى تنام لتصحو نشيطًا', gI.moon]].map((t) => '<button class="g-tool" data-g="goto" data-to="tools"><span class="i">' + gIcon(t[2], 22) + '</span><b style="font-size:15px">' + t[0] + '</b><span class="g-m">' + t[1] + '</span></button>').join('') + '</div>'
-      + '<div class="g-chal"><span style="font-size:12px;color:#BFE8D2">تحدي الشهر · مفتوح للجميع</span><div style="font-weight:700;font-size:20px">' + esc(chal) + '</div><div class="g-days">' + ['١', '٢', '٣', '٤', '٥', '٦', '٧'].map((n, i) => '<span class="' + (D.joined && i === 0 ? 'on' : '') + '">' + n + '</span>').join('') + '</div><div style="font-size:13px;color:#D6EDE0">' + (D.joined ? 'يومك الأول بدأ. ارجع غدًا وكمّل السلسلة.' : 'ابدأ اليوم وأكمل سلسلتك.') + '</div><button class="g-btn" style="background:' + (D.joined ? '#BFE8D2' : '#4CC38A') + ';color:#07100B;border-color:transparent" data-g="join">' + (D.joined ? 'أنت مشارك' : 'شارك بالتحدي') + '</button></div>'
+      + '<div class="g-card"><h2 class="g-h" style="font-size:18px">اختبر نمط حياتك</h2>' + (GST.qi < 3 ? '<div class="g-m">سؤال ' + ['١', '٢', '٣'][GST.qi] + ' من ٣</div><div style="font-weight:700;font-size:17px">' + G_Q[GST.qi].q + '</div>' + G_Q[GST.qi].o.map((o, i) => '<button class="g-opt" data-g="qa" data-i="' + i + '">' + o + '</button>').join('') : '<div style="background:var(--soft);border-radius:14px;padding:14px"><div class="g-m">لقبك</div><div style="font-weight:700;font-size:20px;color:var(--acc)">' + res[0] + '</div><div class="g-m" style="color:var(--fg)">' + res[1] + '</div></div><div style="display:flex;gap:8px"><button class="g-btn" data-g="goto" data-to="events">شوف الفعاليات</button><button class="g-btn o" data-g="qre">أعد</button></div>') + '</div>'
+      + '<div style="display:flex;justify-content:space-between;align-items:center"><h2 class="g-h">أدوات جودة الحياة</h2><button class="g-btn o" style="min-height:34px" data-g="goto" data-to="tools">افتحها</button></div><div class="g-grid2">' + [['مؤقت مذاكرة', '٢٥ دقيقة تركيز و٥ راحة', gI.timer], ['عجلة التحدي', 'لفّها وخذ تحدي اليوم', gI.wheel], ['عدّاد الماء', 'كم كوبًا شربت اليوم؟', gI.drop], ['حاسبة النوم', 'متى تنام لتكمل سبع ساعات', gI.moon]].map((t) => '<button class="g-tool" data-g="goto" data-to="tools"><span class="i">' + gIcon(t[2], 22) + '</span><b style="font-size:15px">' + t[0] + '</b><span class="g-m">' + t[1] + '</span></button>').join('') + '</div>'
+      + '<div class="g-chal"><span style="font-size:12px;color:#BFE8D2">تحدي الشهر · مفتوح للجميع</span><div style="font-weight:700;font-size:20px">' + esc(chal) + '</div><div class="g-days" aria-label="أيامك المنجزة: ' + chDays(D) + ' من 7">' + [1, 2, 3, 4, 5, 6, 7].map((n) => '<span class="' + (n <= chDays(D) ? 'on' : '') + '">' + n + '</span>').join('') + '</div><div style="font-size:13px;color:#D6EDE0">' + (chDays(D) >= 7 ? 'أكملت سبعة أيام. ابدأ سلسلة جديدة متى شئت.' : chToday(D) ? 'أنجزت اليوم. ارجع غدًا وأكمل السلسلة.' : chDays(D) ? 'سلسلتك مستمرة. أضف يومك.' : 'سبعة أيام متصلة، وبلا خصم إذا انقطعت. يُحفظ على جهازك فقط.') + '</div><button class="g-btn" style="background:' + (chToday(D) ? '#BFE8D2' : '#4CC38A') + ';color:#07100B;border-color:transparent" data-g="join">' + (chToday(D) ? 'تم اليوم · تراجع' : 'أنجزت اليوم') + '</button></div>'
       + (comms.length ? '<h2 class="g-h">لجاننا</h2><div class="g-chips">' + comms.map((c, i) => '<button class="' + (i === GST.comm ? 'on' : '') + '" data-g="comm" data-i="' + i + '">' + esc(c.replace(/^اللجنة /, '')) + '</button>').join('') + '</div><div class="g-card"><div style="font-weight:700">' + esc(cn.replace(/^اللجنة /, '')) + '</div><div class="g-m">' + esc(G_COMM_DESC[cn] || 'إحدى لجان لجنة جودة الحياة.') + '</div></div>' : '')
-      + '<h2 class="g-h">اللجنة بالأرقام</h2><div class="g-nums"><div><b>' + (state.members || []).length + '</b>عضوًا</div><div><b>' + (state.events || []).length + '</b>موعدًا</div><div><b>' + comms.length + '</b>لجان</div></div>'
-      + '<h2 class="g-h" id="gVol">تطوّع معنا</h2>' + (GST.volSent ? '<div class="g-card" style="background:var(--soft)"><b>سجّلناك متطوعًا!</b><div class="g-m">في: ' + esc(GST.vol.map((i) => volItems[i] && volItems[i].n).filter(Boolean).join('، ')) + '. سنتواصل معك قبل الفعالية.</div><button class="g-btn o" data-g="volEdit">تعديل اختياري</button></div>' : '<div class="g-m">مفتوح لأي طالب حتى لو لم يكن عضوًا. اختر ما يناسبك:</div>' + volItems.map((v, i) => '<button class="g-vol' + (GST.vol.includes(i) ? ' on' : '') + '" data-g="vsel" data-i="' + i + '"><span class="ck">' + gIcon(gI.check, 16) + '</span><span style="flex:1"><b style="display:block">' + esc(v.n) + '</b><span class="g-m">' + esc(v.m) + '</span></span></button>').join('') + '<input id="gvName" class="g-in" placeholder="اسمك" maxlength="40"><input id="gvContact" class="g-in" placeholder="جوالك أو بريدك للتواصل" maxlength="60" inputmode="email"><button class="g-btn' + (GST.vol.length ? '' : ' dis') + '" data-g="vsend">' + (GST.vol.length ? 'سجّلني متطوعًا (' + GST.vol.length + ')' : 'اختر فرصة واحدة على الأقل') + '</button>')
-      + '<h2 class="g-h">صندوق الاقتراحات</h2>' + (GST.sent ? '<div class="g-card" style="background:var(--soft)"><b>وصل اقتراحك، شكرًا</b><button class="g-btn o" data-g="again">اكتب اقتراحًا آخر</button></div>' : '<div class="g-m">فكرة فعالية؟ ملاحظة؟ اكتبها بدون اسم.</div><textarea id="gSug" class="g-ta" maxlength="500" placeholder="اكتب اقتراحك هنا...">' + esc(GST.sugg) + '</textarea><button class="g-btn" style="background:#0D1410;border-color:#0D1410;color:#fff" data-g="send">أرسل</button>')
+      + (SV ? SV.homeImpact() : '')
       + '<h2 class="g-h">أسئلة شائعة</h2>' + G_FAQ.map((f, i) => '<div class="g-faq"><button data-g="faq" data-i="' + i + '" aria-expanded="' + (GST.faq === i) + '">' + f[0] + '<span style="transform:rotate(' + (GST.faq === i ? 180 : 0) + 'deg);display:flex">' + gIcon(gI.chev, 18) + '</span></button>' + (GST.faq === i ? '<div>' + f[1] + '</div>' : '') + '</div>').join('')
-      + '</div><footer class="g-foot"><div>لجنة جودة الحياة</div></footer>';
+      + '</div>' + (SV ? SV.foot() : '<footer class="g-foot"><div>لجنة جودة الحياة</div></footer>');
   }
   function gTools() {
     const D = gd();
     const m = String(Math.floor(GST.tleft / 60)).padStart(2, '0') + ':' + String(GST.tleft % 60).padStart(2, '0');
     const wk = (GST.wake || '07:00').split(':'); const wm = (+wk[0]) * 60 + (+wk[1]);
-    const bt2 = [6, 5, 4, 3].map((c) => { const t = ((wm - c * 90 - 15) % 1440 + 1440) % 1440; return [String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'), (c * 1.5) + ' ساعات نوم']; });
+    const bt2 = [9, 8, 7].map((c) => { const t = ((wm - c * 60 - 15) % 1440 + 1440) % 1440; return [String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'), c + ' ساعات نوم']; });
     return '<div class="g-sec"><h2 class="g-h">أدوات جودة الحياة</h2>'
       + '<div class="g-card"><b>مؤقت المذاكرة</b><div class="g-big" id="gTim">' + m + '</div><div class="g-m" style="text-align:center" id="gTmode">' + GST.tmode + '</div><div style="display:flex;gap:8px"><button class="g-btn" style="flex:1" data-g="tgo">' + (GST.tgo ? 'إيقاف مؤقت' : 'ابدأ') + '</button><button class="g-btn o" data-g="trs">إعادة</button></div></div>'
       + '<div class="g-card"><b>عجلة التحدي</b><div class="g-m" id="gWheel" style="color:var(--fg);font-size:17px;font-weight:600;text-align:center;min-height:28px">' + (GST.wheel || 'اضغط «لفّ» وخذ تحديًا صغيرًا لليوم.') + '</div><button class="g-btn" data-g="spin">لفّ</button></div>'
-      + '<div class="g-card"><b>عدّاد الماء</b><div class="g-big">' + D.water + '<span style="font-size:18px;color:var(--mut)"> من ٨ أكواب</span></div><div style="height:10px;border-radius:5px;background:var(--line);overflow:hidden"><div style="height:100%;width:' + Math.min(100, D.water * 12.5) + '%;background:var(--acc)"></div></div><div style="display:flex;gap:8px"><button class="g-btn" style="flex:1" data-g="w" data-d="1">+ كوب</button><button class="g-btn o" data-g="w" data-d="-1">- كوب</button></div><div class="g-m">يُحفظ على جهازك فقط.</div></div>'
-      + '<div class="g-card"><b>حاسبة النوم</b><label class="g-m" for="gWake">متى تريد أن تصحو؟</label><input id="gWake" type="time" class="g-in" value="' + (GST.wake || '07:00') + '"><div class="g-m">نم في أحد هذه الأوقات لتصحو في نهاية دورة نوم:</div><div class="g-grid2">' + bt2.map((b) => '<div style="background:var(--soft);border-radius:12px;padding:10px;text-align:center"><b style="font-size:20px;color:var(--acc);direction:ltr;display:block">' + b[0] + '</b><span class="g-m">' + b[1] + '</span></div>').join('') + '</div></div></div>';
+      + '<div class="g-card"><b>عدّاد الماء</b><div class="g-big">' + D.water + '<span style="font-size:18px;color:var(--mut)"> من ٨ أكواب</span></div><div style="height:10px;border-radius:5px;background:var(--line);overflow:hidden"><div style="height:100%;width:' + Math.min(100, D.water * 12.5) + '%;background:var(--acc)"></div></div><div style="display:flex;gap:8px"><button class="g-btn" style="flex:1" data-g="w" data-d="1">+ كوب</button><button class="g-btn o" data-g="w" data-d="-1">- كوب</button></div><div class="g-m">رقم تقريبي، واحتياج كل شخص يختلف. يُحفظ على جهازك فقط.</div></div>'
+      + '<div class="g-card"><b>حاسبة النوم</b><label class="g-m" for="gWake">متى تريد أن تصحو؟</label><input id="gWake" type="time" class="g-in" value="' + (GST.wake || '07:00') + '"><div class="g-m">أوقات النوم المناسبة، مع ربع ساعة للدخول في النوم:</div><div class="g-grid2">' + bt2.map((b) => '<div style="background:var(--soft);border-radius:12px;padding:10px;text-align:center"><b style="font-size:20px;color:var(--acc);direction:ltr;display:block">' + b[0] + '</b><span class="g-m">' + b[1] + '</span></div>').join('') + '</div><div class="g-m">يُنصح البالغون من 18 إلى 60 سنة بسبع ساعات أو أكثر. المصدر: <a href="https://www.cdc.gov/sleep/about/" target="_blank" rel="noopener">CDC</a></div></div></div>';
   }
   function gGames() {
     const body = GST.game === 'mem' ? gMem() : GST.game === 'rx' ? gRx() : GST.game === 'tf' ? gTf() : '<div class="g-grid2"><button class="g-game" style="width:auto;background:#13744A;color:#fff" data-g="game" data-n="mem">' + gIcon(gI.game, 26) + 'ذاكرة الصحة<small>طابق الأزواج</small></button><button class="g-game" style="width:auto;background:#0D1410;color:#4CC38A" data-g="game" data-n="rx">' + gIcon(gI.pulse, 26) + 'التقط النبضة<small>اختبر سرعتك</small></button><button class="g-game" style="width:auto;background:#F7EED6;color:#5C4300" data-g="game" data-n="tf">' + gIcon(gI.check, 26) + 'صح ولا خطأ<small>خرافات صحية</small></button></div>';
@@ -1602,24 +1602,24 @@ body{overflow-x:clip}
   function gTf() { const T = GST.tf || (GST.tf = { i: 0, sc: 0, a: null }); if (T.i >= G_TF.length) return '<div class="g-card"><b>' + T.sc + ' / ' + G_TF.length + '</b><div class="g-m">' + (T.sc >= 4 ? 'ثقافتك الصحية ممتازة.' : 'تعلّمت اليوم شيئًا جديدًا.') + '</div><button class="g-btn" data-g="tfre">العب مرة ثانية</button></div>'; const q = G_TF[T.i]; return '<div class="g-card"><div class="g-m">' + (T.i + 1) + ' / ' + G_TF.length + ' · صح: ' + T.sc + '</div><div style="font-weight:700;font-size:17px;line-height:1.6">«' + q[0] + '»</div>' + (T.a === null ? '<div class="g-grid2"><button class="g-btn" data-g="tf" data-v="1">صح</button><button class="g-btn o" data-g="tf" data-v="0">خطأ</button></div>' : '<div style="background:var(--soft);border-radius:12px;padding:12px"><b>' + ((T.a === q[1]) ? 'إجابة صحيحة' : 'إجابة خاطئة') + '</b><div class="g-m" style="color:var(--fg)">' + q[2] + '</div></div><button class="g-btn" data-g="tfn">التالي</button>') + '</div>'; }
   function gMenu() {
     const it = (t, v, d) => '<button class="g-tool" style="flex-direction:row;align-items:center;min-height:60px" data-g="goto" data-to="' + v + '"><span class="i">' + gIcon(d, 20) + '</span><b>' + t + '</b></button>';
-    return '<div class="g-sec"><h2 class="g-h">القائمة</h2>' + it('الفعاليات', 'events', gI.cal) + it('أدوات جودة الحياة', 'tools', gI.timer) + it('ألعاب سريعة', 'games', gI.game) + it('تطوّع معنا', 'vol', gI.heart) + it('صندوق الاقتراحات', 'sug', 'M12 3a6 6 0 0 0-3 11.2V17h6v-2.8A6 6 0 0 0 12 3zM9 21h6') + '<button class="g-btn" style="margin-top:8px" data-g="login">دخول الأعضاء والمشرفين</button></div>';
+    return '<div class="g-sec"><h2 class="g-h">القائمة</h2><div class="sv-menu">' + it('الخدمات', 'services', gI.heart) + it('الفعاليات', 'events', gI.cal) + it('متابعة طلبي', 'track', 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20') + it('أدوات جودة الحياة', 'tools', gI.timer) + it('ألعاب سريعة', 'games', gI.game) + it('عن اللجنة والمحاور', 'about', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5M12 8h.01') + it('تحتاج دعمًا الآن؟', 'help', 'M12 3l7 2.500v5.500c0 4.500-3 8-7 10-4-2-7-5.500-7-10V5.500zM12 8v5M12 16h.01') + it('الخصوصية', 'privacy', gI.lock) + '</div><button class="g-btn o" data-sv="view">إعدادات العرض: خط أكبر وتباين أعلى</button><button class="g-btn o" style="margin-top:8px" data-g="login">' + (window.QP_PREVIEW ? 'إغلاق المعاينة' : 'دخول الأعضاء والمشرفين') + '</button></div>';
   }
   function renderGuest() {
     const el = document.getElementById('guestApp'); if (!el) return;
     if (!document.getElementById(GCSS_ID)) { /* style in head */ }
     const top = '<header class="g-top"><span class="g-logo"><img class="logo-light" data-logo="light" alt="شعار لجنة جودة الحياة" style="height:28px;width:auto"></span><div style="display:flex;gap:8px;align-items:center"><button class="g-ic" data-g="theme" aria-label="تبديل الوضع">' + gIcon(state.dark ? gI.sun : gI.moon, 20) + '</button><button class="g-mem" data-g="login">دخول الأعضاء</button></div></header>';
     const v = GST.view;
-    const main = v === 'tools' ? gTools() : v === 'games' ? gGames() : v === 'menu' ? gMenu() : gHome();
-    const nv = (k, t, d) => '<button class="' + ((v === k) ? 'on' : '') + '" data-g="nav" data-to="' + k + '">' + gIcon(d, 22) + t + '</button>';
-    el.innerHTML = top + main + '<nav class="g-nav" aria-label="التنقل">' + nv('home', 'الرئيسية', gI.home) + nv('events', 'الفعاليات', gI.cal) + nv('tools', 'الأدوات', gI.timer) + nv('vol', 'تطوّع', gI.heart) + nv('menu', 'القائمة', gI.menu) + '</nav>';
+    const own = window.QOLServe ? window.QOLServe.page(v) : null;
+    const main = own !== null ? own : v === 'tools' ? gTools() : v === 'games' ? gGames() : v === 'menu' ? gMenu() : gHome();
+    const nv = (k, t, d) =>  '<button class="' + ((v === k || (k === 'services' && /^(f:|track|done)/.test(v)) || (k === 'events' && /^e:/.test(v))) ? 'on' : '') + '" data-g="nav" data-to="' + k + '">' + gIcon(d, 22) + t + '</button>';
+    el.innerHTML = (window.QP_PREVIEW ? '<div class="sv-prev">معاينة للمشرفين. لا يُرسل منها أي طلب.</div>' : '') + (top + main).replace(/[٠-٩]/g, (c) => '٠١٢٣٤٥٦٧٨٩'.indexOf(c)) + '<nav class="g-nav" aria-label="التنقل">' + nv('home', 'الرئيسية', gI.home) + nv('events', 'الفعاليات', gI.cal) + nv('services', 'الخدمات', gI.heart) + nv('tools', 'الأدوات', gI.timer) + nv('menu', 'القائمة', gI.menu) + '</nav>';
     const src0 = Array.from(document.querySelectorAll('img[data-logo="light"]')).map((i) => i.getAttribute('src')).find(Boolean); if (src0) el.querySelectorAll('img[data-logo]').forEach((i) => { i.src = src0; });
   }
   function gGo(to) {
-    if (to === 'events' || to === 'vol' || to === 'sug') { GST.view = 'home'; renderGuest(); const t = document.getElementById(to === 'events' ? 'gEvents' : to === 'vol' ? 'gVol' : 'gSug'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
-    GST.view = to; if (to === 'games') GST.game = null; renderGuest(); window.scrollTo(0, 0);
+    GST.view = to; if (to === 'games') GST.game = null; renderGuest(); window.scrollTo(0, 0); if (window.QOL_UX) window.QOL_UX.view(to);
   }
   const guestApp = document.getElementById('guestApp');
-  setInterval(() => { if (state.role !== 'guest' || !state.user) return; const c = document.getElementById('gCd'); const ne = gNextEvents().next; if (c && ne) c.innerHTML = gCountdown(ne.ts); }, 1000);
+  setInterval(() => { if (state.role !== 'guest' || !state.user) return; const c = document.getElementById('gCd'); if (c) c.innerHTML = gCountdown(+c.dataset.ts); }, 1000);
   setInterval(() => { if (!GST.tgo) return; GST.tleft--; if (GST.tleft <= 0) { GST.tmode = GST.tmode === 'تركيز' ? 'راحة' : 'تركيز'; GST.tleft = GST.tmode === 'تركيز' ? 1500 : 300; showToast(GST.tmode === 'راحة' ? 'وقت الراحة ٥ دقائق' : 'يلا نرجع للتركيز'); } const t = document.getElementById('gTim'); if (t) t.textContent = String(Math.floor(GST.tleft / 60)).padStart(2, '0') + ':' + String(GST.tleft % 60).padStart(2, '0'); const tm = document.getElementById('gTmode'); if (tm) tm.textContent = GST.tmode; }, 1000);
   if (guestApp) {
     guestApp.addEventListener('change', (e) => { if (e.target.id === 'gWake') { GST.wake = e.target.value || '07:00'; renderGuest(); } });
@@ -1627,27 +1627,14 @@ body{overflow-x:clip}
     guestApp.addEventListener('click', (e) => {
       const b = e.target.closest('[data-g]'); if (!b) return; const a = b.getAttribute('data-g'), D = gd(), i = parseInt(b.getAttribute('data-i'), 10);
       if (a === 'theme') { toggleTheme(); renderGuest(); return; }
-      if (a === 'login') { state.user = null; state.role = null; saveState(); loginPass.value = ''; applyAuth(); return; }
+      if (a === 'login') { if (window.QP_PREVIEW) { window.close(); location.hash = ''; location.reload(); return; } state.user = null; state.role = null; saveState(); loginPass.value = ''; applyAuth(); return; }
       if (a === 'nav' || a === 'goto') return gGo(b.getAttribute('data-to'));
       if (a === 'scroll') { const t = document.getElementById(b.getAttribute('data-to')); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       if (a === 'mood') { GST.mood = i; return renderGuest(); }
-      if (a === 'go') { const id = b.getAttribute('data-id'); D.going[id] = !D.going[id]; gSave(); logAct('حضور فعالية', (D.going[id] ? 'زائر ينوي الحضور: ' : 'ألغى الحضور: ') + ((state.events || []).find((x) => x.id === id) || {}).title); return renderGuest(); }
       if (a === 'qa') { GST.qi++; GST.score += i; return renderGuest(); }
       if (a === 'qre') { GST.qi = 0; GST.score = 0; return renderGuest(); }
-      if (a === 'join') { D.joined = !D.joined; gSave(); return renderGuest(); }
+      if (a === 'join') { const k = chKey(0), c = (D.ch || []).slice(-13), at = c.indexOf(k); if (at !== -1) c.splice(at, 1); else if (chDays(D) >= 7) c.splice(0, c.length, k); else c.push(k); D.ch = c; gSave(); return renderGuest(); }
       if (a === 'comm') { GST.comm = i; return renderGuest(); }
-      if (a === 'vsel') { GST.vol = GST.vol.includes(i) ? GST.vol.filter((x) => x !== i) : GST.vol.concat(i); const n = (document.getElementById('gvName') || {}).value, c = (document.getElementById('gvContact') || {}).value; renderGuest(); if (n) document.getElementById('gvName').value = n; if (c) document.getElementById('gvContact').value = c; return; }
-      if (a === 'vsend') {
-        if (!GST.vol.length) return;
-        const n = (document.getElementById('gvName').value || '').trim(), c = (document.getElementById('gvContact').value || '').trim();
-        if (!n || !c) return showToast('اكتب اسمك وطريقة التواصل');
-        const opps = state.supOpps || []; const items = opps.length ? opps.map((o) => o.title) : ['تصميم', 'تنظيم واستقبال', 'تصوير وتغطية', 'تجهيز المكان'];
-        state.volunteers = state.volunteers || []; state.volunteers.unshift({ id: String(Date.now()), name: n, contact: c, picks: GST.vol.map((x) => items[x]).filter(Boolean) });
-        logAct('متطوع جديد', n + ' · ' + state.volunteers[0].picks.join('، ')); gSave(); GST.volSent = true; return renderGuest();
-      }
-      if (a === 'volEdit') { GST.volSent = false; return renderGuest(); }
-      if (a === 'send') { const t = (GST.sugg || '').trim(); if (!t) return showToast('اكتب اقتراحك أولًا'); state.suggestions = state.suggestions || []; state.suggestions.unshift({ id: String(Date.now()), user: 'زائر', title: t.slice(0, 60), desc: t.length > 60 ? t : '' }); logAct('مقترح جديد', t.slice(0, 40)); gSave(); GST.sent = true; return renderGuest(); }
-      if (a === 'again') { GST.sent = false; GST.sugg = ''; return renderGuest(); }
       if (a === 'faq') { GST.faq = GST.faq === i ? -1 : i; return renderGuest(); }
       if (a === 'tgo') { GST.tgo = !GST.tgo; return renderGuest(); }
       if (a === 'trs') { GST.tgo = false; GST.tmode = 'تركيز'; GST.tleft = 1500; return renderGuest(); }
@@ -1663,16 +1650,21 @@ body{overflow-x:clip}
     });
   }
 
-  const GUEST_OPEN = true; /* غيّرها إلى true لإعادة فتح واجهة الزوار */
-  if (!GUEST_OPEN && state.role === 'guest') { state.user = null; state.role = null; saveState(); }
+  let GUEST_OPEN = !!window.QP_PREVIEW; // تفتحها القيادة من لوحة «المستفيدون»، والحالة من الخادم
+  if (!GUEST_OPEN && state.role === 'guest') { window.QP_GUEST = true; state.user = null; state.role = null; saveState(); }
   const guestBtn = document.getElementById('guestBtn');
-  if (!GUEST_OPEN) document.documentElement.classList.add('guest-closed'); // تخفي ux.css زر الزوار ما دامت الواجهة مغلقة
-  if (!GUEST_OPEN && guestBtn) { guestBtn.disabled = true; guestBtn.textContent = 'واجهة الزوار مغلقة مؤقتًا'; guestBtn.style.opacity = '.55'; guestBtn.style.cursor = 'not-allowed'; const gn = guestBtn.nextElementSibling; if (gn) gn.textContent = 'ستُفتح قريبًا'; }
-  if (guestBtn) guestBtn.addEventListener('click', () => {
-    if (!GUEST_OPEN) return;
-    state.user = 'زائر'; state.role = 'guest'; state.sUser = null; state.supKey = null; state.view = 'home'; GST.view = 'home';
-    logAct('دخول', 'دخول زائر'); saveState(); applyAuth(); showToast('مرحبًا بك زائرًا');
-  });
+  function setGuestOpen(on) {
+    GUEST_OPEN = on || !!window.QP_PREVIEW;
+    document.documentElement.classList.toggle('guest-closed', !GUEST_OPEN); // تخفي ux.css زر المستفيد ما دامت البوابة مغلقة
+    if (!GUEST_OPEN && state.role === 'guest') { state.user = null; state.role = null; saveState(); applyAuth(); showToast('انتهت الزيارة، بوابة المستفيد مغلقة الآن'); }
+  }
+  setGuestOpen(false);
+  function enterGuest(to) {
+    if (!GUEST_OPEN || (state.user && state.role !== 'guest')) return false;
+    state.user = 'زائر'; state.role = 'guest'; state.sUser = null; state.supKey = null; state.view = 'home'; GST.view = to || 'home';
+    saveState(); applyAuth(); window.scrollTo(0, 0); if (window.QOL_UX) window.QOL_UX.view(GST.view); return true;
+  }
+  if (guestBtn) guestBtn.addEventListener('click', () => enterGuest('home'));
   document.addEventListener('click', (e) => {
     if (state.role !== 'guest') return;
     if (e.target.closest('.m-opp-btn')) { e.stopPropagation(); e.preventDefault(); showToast('سجّل الدخول كعضو للمشاركة'); }
@@ -1714,6 +1706,7 @@ body{overflow-x:clip}
     (state.suggestions || []).forEach((g) => { const t = parseInt(g.id, 10); if (t > 1e12 && (g.status || 'new') === 'new') it.push({ t, k: 'مقترح جديد', s: g.title + ' · ' + g.user }); });
     (state.supOpps || []).forEach((o) => { const t = parseInt(o.id, 10); if (t > 1e12) (o.interested || []).length && it.push({ t, k: 'اهتمام بفرصة', s: o.title + ' · ' + o.interested.length + ' مهتم' }); });
     (state.volunteers || []).forEach((v) => { const t = parseInt(v.id, 10); if (t > 1e12) it.push({ t, k: 'متطوع جديد', s: v.name + ' · ' + v.contact + ' · ' + (v.picks || []).join('، ') }); });
+    if (window.QOLServe) window.QOLServe.notifs().forEach((x) => it.push(x));
     if (fo) (state.log || []).filter((x) => x.who !== state.user && x.action !== 'دخول' && x.action !== 'مقترح جديد').slice(0, 40).forEach((x) => it.push({ t: x.t, k: 'تغيير: ' + x.action, s: x.detail + ' · ' + x.who }));
     it.sort((a, b) => b.t - a.t);
     return { items: it.slice(0, 40), seen, key, fo };
@@ -3472,10 +3465,10 @@ body{overflow-x:clip}
   window.QOL_BRIDGE = {
     state: () => state, me, can, scopedAll, trophies, heldIds, commsOf, noComm: NO_COMM,
     icon: tIcon, svg: ICON, commIcon: (c) => COMM_ICON[c] || P.brief, esc, shared: () => state.events || [], toast: showToast, overlay, save: saveState, log: logAct, reduce: reduceMotion, home: () => showView('home'),
-    go: (v) => (state.role === 'supervisor' ? showSView(v) : showView(v)), setDark: (on) => { if (state.dark !== on) toggleTheme(); },
+    go: (v) => (state.role === 'guest' ? gGo(v) : state.role === 'supervisor' ? showSView(v) : showView(v)), guest: enterGuest, guestOpen: setGuestOpen, guestRender: () => { if (state.role === 'guest') renderGuest(); }, guestView: () => GST.view, gIcon, gI, countdown: gCountdown, setDark: (on) => { if (state.dark !== on) toggleTheme(); },
     password: () => openCredSetup(), logout: () => (state.role === 'supervisor' ? supLogoutBtn : logoutBtn).click(), sync: srvSync, closeModal,
     signOut: (msg) => { state.user = null; window.QOL_PROFILE = window.QOL_MEMBER = null; saveState(); closeModal(); applyAuth(); if (msg) { loginError.textContent = msg; loginError.style.display = 'block'; } },
-    refresh: () => (state.role === 'supervisor' ? renderSupervisor() : renderMember())
+    refresh: () => (state.role === 'guest' ? null : state.role === 'supervisor' ? renderSupervisor() : renderMember())
   };
 
   applyTheme();
@@ -3935,9 +3928,9 @@ body{overflow-x:clip}
 <script src="assistant.js?v=1797600000"></script>
 <script src="ui-polish.js?v=1797600000"></script>
 <script src="simulation.js?v=1797600000"></script>
-<script src="pillars.js?v=1798001000"></script>
+<script src="pillars.js?v=1798100000"></script>
+<script src="services.js?v=1798100000"></script>
 <script src="ux.js?v=1797600000"></script>
 <script src="shared-sync.js?v=1797525000"></script>
-<script src="visitor.js?v=1798002000"></script>
 </body>
 </html>

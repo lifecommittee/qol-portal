@@ -241,3 +241,37 @@ body:has(.qol-reduced-motion) #qolRunner{display:none}
 .qol .ach-card.dm-card,.qol:not(.dark) .ach-card.dm-card{background:radial-gradient(60% 50% at 20% 15%,rgba(139,92,246,.45),transparent 70%),radial-gradient(55% 45% at 85% 80%,rgba(76,29,149,.6),transparent 70%),#0b0616!important;color:#f5f3ff!important}
 .qol .ach-card.dm-card *{color:#e9e4ff}
 .qol .ach-card.dm-card .m-mut13{color:#c4b5fd!important}
+
+/* Assistant UI + message animation */
+@keyframes maSheetIn{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:translateY(0)}}
+@keyframes maMsgIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes maChipIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes maDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-5px);opacity:1}}
+@keyframes maGlow{0%,100%{box-shadow:0 0 0 0 rgba(47,191,113,.45)}50%{box-shadow:0 0 0 7px rgba(47,191,113,0)}}
+.ma-sheet{width:100%;max-width:480px;max-height:86vh;display:flex;flex-direction:column;padding:20px 18px calc(14px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;color:#102018;background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(243,240,233,.96));-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.75);box-shadow:0 -14px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.8);animation:maSheetIn .38s cubic-bezier(.22,1,.36,1)}
+.ma-dark .ma-sheet{color:#EDF3EF;background:linear-gradient(180deg,rgba(24,36,29,.92),rgba(13,20,16,.96));border-color:rgba(255,255,255,.14);box-shadow:0 -14px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16)}
+.ma-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ma-head h3{margin:0;font-size:19px}
+.ma-sub{font-size:13px;opacity:.72;margin-top:2px}
+.ma-avatar{width:46px;height:46px;flex:0 0 46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#04120A;background:linear-gradient(145deg,#5BE39A,#1E9E63);animation:maGlow 2.6s ease-in-out infinite}
+#maLog{scrollbar-width:none}
+#maLog::-webkit-scrollbar{display:none}
+.ma-msg{max-width:85%;padding:11px 15px;line-height:1.75;font-size:15px;overflow-wrap:anywhere;animation:maMsgIn .34s cubic-bezier(.22,1,.36,1);box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.ma-me{align-self:flex-start;color:#fff;background:linear-gradient(145deg,#12A05F,#0A7D4F);border-radius:20px 20px 20px 6px}
+.ma-bot{align-self:flex-end;background:rgba(255,255,255,.82);border:1px solid rgba(10,125,79,.14);border-radius:20px 20px 6px 20px}
+.ma-dark .ma-bot{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.12)}
+.ma-typing{display:flex;gap:5px;align-items:center;padding:15px 17px}
+.ma-typing span{width:7px;height:7px;border-radius:50%;background:#2FBF71;animation:maDot 1.1s ease-in-out infinite}
+.ma-typing span:nth-child(2){animation-delay:.15s}
+.ma-typing span:nth-child(3){animation-delay:.3s}
+.ma-chip{padding:9px 15px;border-radius:999px;border:1px solid rgba(10,125,79,.4);background:rgba(10,125,79,.09);color:inherit;font-size:14px;cursor:pointer;animation:maChipIn .35s cubic-bezier(.22,1,.36,1) both;transition:transform .15s,background .15s}
+.ma-chip:active{transform:scale(.94);background:rgba(10,125,79,.22)}
+.ma-inputrow{display:flex;gap:8px;margin-top:14px}
+#maInput{flex:1;min-width:0;font-size:16px;padding:13px 16px;border-radius:999px;border:1px solid rgba(128,128,128,.35);background:rgba(255,255,255,.55);color:inherit;outline:none;transition:border-color .2s,box-shadow .2s}
+.ma-dark #maInput{background:rgba(255,255,255,.07)}
+#maInput:focus{border-color:#2FBF71;box-shadow:0 0 0 3px rgba(47,191,113,.22)}
+#maSend{padding:13px 20px;border:0;border-radius:999px;background:linear-gradient(145deg,#12A05F,#0A7D4F);color:#fff;font-weight:800;cursor:pointer;transition:transform .15s,opacity .15s}
+#maSend:active{transform:scale(.95)}
+#maClose{width:100%;padding:10px;margin-top:6px;border:0;background:none;color:inherit;cursor:pointer;opacity:.65;font-size:14px}
+@media (prefers-reduced-motion:reduce){.ma-sheet,.ma-msg,.ma-chip,.ma-avatar,.ma-typing span{animation:none}}
+.qol-reduced-motion .ma-sheet,.qol-reduced-motion .ma-msg,.qol-reduced-motion .ma-chip{animation:none}

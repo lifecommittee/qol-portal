@@ -357,7 +357,7 @@
     refreshBtn(); setInterval(refreshBtn,4000);
     btn.onclick=function(){
       var ov=document.createElement('div');
-      ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998;display:flex;align-items:flex-end;justify-content:center';
+      ov.className=dk?'ma-dark':'';ov.style.cssText='position:fixed;inset:0;background:rgba(4,12,8,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:9998;display:flex;align-items:flex-end;justify-content:center';
       function row(id,label,checked){return '<label style="display:flex;justify-content:space-between;align-items:center;padding:14px 2px;border-bottom:1px solid rgba(128,128,128,.25);font-size:16px">'+label+'<input type="checkbox" id="'+id+'" '+(checked?'checked':'')+' style="width:24px;height:24px"></label>'}
       var dk=document.querySelector('.qol.dark');ov.innerHTML='<div style="background:'+(dk?'#131916':'#fff')+';color:'+(dk?'#EDF3EF':'#111')+';border-radius:20px 20px 0 0;padding:20px;width:100%;max-width:460px"><h3 style="margin:0 0 8px">الإعدادات</h3>'
         +row('setDark','الوضع الليلي',s.theme==='dark'||document.querySelector('.qol.dark'))
@@ -592,18 +592,18 @@ setTimeout(apply,800);})();
       var aSub='اختر سؤالًا مقترحًا أو اكتب سؤالك…';
       var dk=document.querySelector('.qol.dark');
       var ov=document.createElement('div');ov.id='museAssistant';
-      ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9998;display:flex;align-items:flex-end;justify-content:center';
-      ov.innerHTML='<div style="background:'+(dk?'#131916':'#fff')+';color:'+(dk?'#EDF3EF':'#111')+';border-radius:20px 20px 0 0;padding:18px;width:100%;max-width:480px;max-height:85vh;display:flex;flex-direction:column">'
-        +'<h3 style="margin:0 0 4px">✦ '+aTitle+'</h3><div style="font-size:13px;opacity:.75;margin-bottom:10px">'+aSub+'</div>'
+      ov.className=dk?'ma-dark':'';ov.style.cssText='position:fixed;inset:0;background:rgba(4,12,8,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);z-index:9998;display:flex;align-items:flex-end;justify-content:center';
+      ov.innerHTML='<div class="ma-sheet">'
+        +'<div class="ma-head"><div class="ma-avatar">✦</div><div><h3>'+aTitle+'</h3><div class="ma-sub">'+aSub+'</div></div></div>'
         +'<div id="maLog" style="overflow:auto;display:flex;flex-direction:column;gap:8px;min-height:140px"></div>'
         +'<div id="maChips" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"></div>'
-        +'<div style="display:flex;gap:8px;margin-top:12px"><input id="maInput" placeholder="اكتب سؤالك…" style="flex:1;font-size:16px;min-width:0;padding:12px;border-radius:12px;border:1px solid rgba(128,128,128,.4);background:transparent;color:inherit"><button id="maSend" style="padding:12px 18px;border:0;border-radius:12px;background:#0a7d4f;color:#fff;font-weight:700;cursor:pointer">إرسال</button></div>'
+        +'<div class="ma-inputrow"><input id="maInput" placeholder="اكتب سؤالك…"><button id="maSend">إرسال</button></div>'
         +'<button id="maClose" style="width:100%;padding:10px;margin-top:8px;border:0;background:none;color:inherit;cursor:pointer;opacity:.7">إغلاق</button></div>';
       document.body.appendChild(ov);
       var log=ov.querySelector('#maLog'),input=ov.querySelector('#maInput');
       function bubble(text,me){
         var d=document.createElement('div');
-        d.style.cssText='max-width:85%;padding:10px 14px;border-radius:16px;line-height:1.7;'+(me?'align-self:flex-start;background:#0a7d4f;color:#fff':'align-self:flex-end;background:rgba(128,128,128,.16)');
+        d.className='ma-msg '+(me?'ma-me':'ma-bot');
         d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;
       }
       bubble('أهلًا! كيف أقدر أساعدك في البوابة اليوم؟');
@@ -619,11 +619,12 @@ setTimeout(apply,800);})();
         sending=true;lastSend=now;
         var sendBtn=ov.querySelector('#maSend');sendBtn.disabled=true;sendBtn.style.opacity='.55';
         bubble(q,true);input.value='';
-        answer(q).then(function(a){bubble(a);}).finally(function(){sending=false;sendBtn.disabled=false;sendBtn.style.opacity='';});
+        var typing=document.createElement('div');typing.className='ma-msg ma-bot ma-typing';typing.innerHTML='<span></span><span></span><span></span>';log.appendChild(typing);log.scrollTop=log.scrollHeight;
+        answer(q).then(function(a){typing.remove();bubble(a);}).finally(function(){typing.remove();sending=false;sendBtn.disabled=false;sendBtn.style.opacity='';});
       }
       var chips=['كم نقاطي؟','كيف أكسب النقاط؟','وش الفرص المفتوحة؟','وش آخر إعلان؟','كيف أقدّم مقترح؟','وش اللجان الموجودة؟'];
       var chipBox=ov.querySelector('#maChips');
-      chips.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.style.cssText='padding:8px 14px;border-radius:999px;border:1px solid rgba(10,125,79,.45);background:rgba(10,125,79,.10);color:inherit;font-size:14px;cursor:pointer';b.onclick=function(){input.value=c;send();};chipBox.appendChild(b);});
+      chips.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c;b.className='ma-chip';b.style.animationDelay=(chipBox.children.length*60)+'ms';b.onclick=function(){input.value=c;send();};chipBox.appendChild(b);});
       ov.querySelector('#maSend').onclick=send;
       input.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
       ov.querySelector('#maClose').onclick=function(){ov.remove();};

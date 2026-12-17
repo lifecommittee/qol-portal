@@ -69,3 +69,33 @@ function apply(){document.querySelectorAll('img.logo-dark').forEach(function(i){
 if(document.readyState!=='loading')apply();else document.addEventListener('DOMContentLoaded',apply);
 setTimeout(apply,800);})();
 
+
+/* Animation watchdog: iOS sometimes freezes CSS animations after
+   backgrounding/scrolling; resume paused ones automatically so the
+   user never has to toggle the motion setting to revive them. */
+(function(){
+  function reduced(){
+    var r=document.querySelector('.qol-reduced-motion');
+    return !!r||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+  function revive(){
+    if(reduced()||!document.getAnimations)return;
+    document.getAnimations().forEach(function(a){
+      try{
+        var t=a.effect&&a.effect.getTiming?a.effect.getTiming():null;
+        if(a.playState==='paused'&&t&&t.iterations===Infinity)a.play();
+      }catch(e){}
+    });
+    /* Force-restart the ECG dash animation if it froze mid-frame */
+    document.querySelectorAll('.qol-ecg polyline:not(.base)').forEach(function(p){
+      var anims=p.getAnimations?p.getAnimations():[];
+      if(!anims.length||anims.every(function(a){return a.playState!=='running'})){
+        p.style.animation='none';void p.getBoundingClientRect();p.style.animation='';
+      }
+    });
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)revive();});
+  window.addEventListener('pageshow',revive);
+  window.addEventListener('focus',revive);
+  setInterval(revive,5000);
+})();

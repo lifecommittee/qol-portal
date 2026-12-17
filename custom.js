@@ -3,5 +3,5 @@
    هذا الملف باقٍ للتوافق مع نسخ الصفحة المخزنة مؤقتًا فقط. */
 (function(){
   var files=['api.js','ui-settings.js','welcome.js','members.js','assistant.js','ui-polish.js','simulation.js'];
-  files.forEach(function(f){document.write('<script src="'+f+'?v=1797512000"><\/script>');});
+  files.forEach(function(f){document.write('<script src="'+f+'?v=1797516000"><\/script>');});
 })();

@@ -711,3 +711,19 @@ window.qolConfirm=function(title,msg,okLabel){
     feed.appendChild(lb);
   },1000);
 })();
+
+/* test0001: all looks unlocked in UI */
+setInterval(function(){
+  if(!window.QOL_PROFILE||QOL_PROFILE.username!=='test0001')return;
+  var shell=document.getElementById('dashboardShell');
+  if(shell)['pulse','bronze','silver','gold','secret','plat'].forEach(function(k){shell.classList.add('fx-'+k);});
+  var cnt=document.getElementById('looksCount');if(cnt)cnt.textContent='6 من 6 مفتوحة';
+  document.querySelectorAll('#looksList .look-row.locked').forEach(function(row){
+    row.classList.remove('locked');
+    var sub=row.querySelector('.m-mut13');if(sub)sub.textContent='مفتوح في المحاكاة';
+    if(!row.querySelector('.look-tg')){
+      var b=document.createElement('button');b.type='button';b.className='look-tg';b.setAttribute('aria-pressed','true');
+      b.innerHTML='<span></span>';row.appendChild(b);
+    }
+  });
+},1200);

@@ -79,3 +79,11 @@ html body:has(#guestApp[style*="flex"]) #qolSettingsBtn{display:none!important}
 #guestApp .g-btn.o{min-height:44px!important}
 .sv-ct{min-height:44px}
 html body:has(#guestApp[style*="flex"]) .ux-sheet .ux-panel{background:var(--card,#fffffc)!important}
+/* أنميشن اختيار الأزرار ببوابة المستفيد */
+#guestApp button{transition:transform .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease}
+#guestApp button:not(:disabled):active{transform:scale(.96)}
+#guestApp .g-nav button.on svg,#guestApp .g-chips button.on,#guestApp .sv-picks button[aria-pressed=true]{animation:svPop .32s ease}
+#guestApp .g-chips button.on,#guestApp .sv-picks button[aria-pressed=true]{box-shadow:0 6px 16px color-mix(in srgb,var(--acc) 35%,transparent)}
+#guestApp .sv-tile:not(:disabled):active .i,#guestApp .sv-ev:active{animation:svPop .32s ease}
+@keyframes svPop{0%{transform:scale(.92)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#guestApp button{transition:none}#guestApp button:not(:disabled):active{transform:none}#guestApp .g-nav button.on svg,#guestApp .g-chips button.on,#guestApp .sv-picks button[aria-pressed=true],#guestApp .sv-tile:not(:disabled):active .i,#guestApp .sv-ev:active{animation:none}}

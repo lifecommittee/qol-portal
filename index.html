@@ -3,6 +3,7 @@
 <head>
   <link rel="stylesheet" href="custom.css?v=1797508000">
   <link rel="stylesheet" href="polish.css?v=1797518000">
+  <link rel="stylesheet" href="member-card.css?v=1797520000">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#13744A">
@@ -1797,6 +1798,7 @@ body{overflow-x:clip}
           <span class="sp-tag${g.status === 'no' ? ' tmp' : ''}">${SUG_ST[g.status || 'new']}</span>
         </div>`).join('');
     }
+    cardSync('sup');
   }
 
   document.getElementById('hrSearchInput').addEventListener('input', renderSupervisor);
@@ -2227,6 +2229,7 @@ body{overflow-x:clip}
     });
     state.view = v;
     saveState();
+    if (window.QOLCard) window.QOLCard.shine();
   }
 
 
@@ -2386,6 +2389,7 @@ body{overflow-x:clip}
     countUp(['memPoints', 'memOppCount', 'memSugCount', 'memTrophies']);
     renderMemberTip();
     setTimeout(celebrate, 450);
+    cardSync('member');
   }
 
   memberShell.addEventListener('click', (e) => {
@@ -2811,7 +2815,7 @@ body{overflow-x:clip}
       + '<div class="cred-act"><button type="button" class="cred-pri" id="celOk">' + (looks.length ? 'شوف المظهر الجديد' : 'شكرًا') + '</button><button type="button" class="cred-sec" id="celGo">إنجازاتي</button></div></div>';
     root.appendChild(ov);
     if (t.tier === 'plat' && !reduceMotion()) { const fl = document.createElement('div'); fl.className = 'plat-flash'; root.appendChild(fl); setTimeout(() => fl.remove(), 1500); }
-    const done = (go) => { ov.remove(); applyLooks(); if (looks.length) flashLook(); if (go) showView('ach'); };
+    const done = (go) => { ov.remove(); applyLooks(); if (looks.length) flashLook(); if (go) showView('ach'); if (window.QOLCard) window.QOLCard.win(); };
     ov.querySelector('#celOk').onclick = () => done(false);
     ov.querySelector('#celGo').onclick = () => done(true);
   }
@@ -3246,6 +3250,14 @@ body{overflow-x:clip}
       : 'يقترب موسم ' + esc(pickT.season || '') + ': يبدأ ' + inDays(seasonState(pickT).d) + '، وفيه ' + grp.length + ' كؤوس موسمية.';
     ban.innerHTML = '<div class="season-banner theme-' + th + '" role="status"><span class="sb-stars" aria-hidden="true"></span><span class="sb-ic">' + (th === 'ramadan' ? LANTERN : tIcon(pickT.icon, pickT.icon === 'founding' ? 48 : 34)) + '</span><div style="flex:1 1 220px;position:relative;font-weight:700;font-size:16px;line-height:1.6">' + msg + '</div><button type="button" class="sb-go" data-go="ach">شوف الكؤوس</button></div>';
   }
+
+  /* بطاقة العضوية: ما يحتاجه member-card.js من البوابة */
+  function cardSync(k) { if (window.QOLCard) window.QOLCard.sync(k); }
+  window.QOL_BRIDGE = {
+    state: () => state, me, can, scopedAll, trophies, heldIds, commsOf, noComm: NO_COMM,
+    icon: tIcon, toast: showToast, overlay, save: saveState, log: logAct, reduce: reduceMotion, home: () => showView('home'),
+    refresh: () => (state.role === 'supervisor' ? renderSupervisor() : renderMember())
+  };
 
   applyTheme();
   seed();
@@ -3698,7 +3710,8 @@ body{overflow-x:clip}
 <script src="api.js?v=1797517000"></script>
 <script src="ui-settings.js?v=1797517000"></script>
 <script src="welcome.js?v=1797517000"></script>
-<script src="members.js?v=1797517000"></script>
+<script src="member-card.js?v=1797520000"></script>
+<script src="members.js?v=1797520000"></script>
 <script src="assistant.js?v=1797517000"></script>
 <script src="ui-polish.js?v=1797517000"></script>
 <script src="simulation.js?v=1797517000"></script>

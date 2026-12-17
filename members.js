@@ -24,6 +24,7 @@
       var tr=e.target.closest('tr');if(!tr)return;
       var cells=[].map.call(tr.querySelectorAll('td'),function(td){var sel=td.querySelector('select');return sel?sel.value:td.textContent.trim();});
       var name=cells[0]||'عضو';
+      if(window.QOLCard&&window.QOLCard.openByName(name))return; // بطاقة العضوية بدل النافذة القديمة
       var ov=document.createElement('div');
       ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9998;display:flex;align-items:flex-end;justify-content:center';
       var dk=document.querySelector('.qol.dark');

@@ -2167,7 +2167,7 @@ body{overflow-x:clip}
     if (tab === 'adm') h = tabAccounts(card) + (supScope() ? '' : h);
     if (tab === 'rep') h = tabRepExtra(card) + h;
     // صراحة مع القيادة: هذه الأقسام غير مربوطة بالخادم بعد
-    if (tab !== 'poll') h = '<p class="ux-local">' + (tab === 'sug' ? 'مقترحات الأعضاء الواردة من الخادم في صفحة «الإعلانات والفرص». المعروض هنا محفوظ على هذا الجهاز فقط.' : 'هذا القسم يُحفظ على هذا الجهاز فقط، ولا يظهر للأعضاء على أجهزتهم.') + '</p>' + h;
+    if (tab !== 'poll') h = '<p class="ux-local">' + (tab === 'sug' ? 'مقترحات الأعضاء الواردة من الخادم في صفحة «الإعلانات والفرص». المعروض هنا محفوظ على الخادم.' : 'هذا القسم محفوظ على الخادم ويظهر للأعضاء على أجهزتهم.') + '</p>' + h;
     body.innerHTML = h;
   }
 
@@ -3886,5 +3886,6 @@ body{overflow-x:clip}
 <script src="ui-polish.js?v=1797600000"></script>
 <script src="simulation.js?v=1797600000"></script>
 <script src="ux.js?v=1797600000"></script>
+<script src="shared-sync.js?v=1797524000"></script>
 </body>
 </html>

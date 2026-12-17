@@ -557,6 +557,12 @@ setTimeout(apply,800);})();
     if(/صلاحيات|منح نقاط|إدارة الأعضاء|ادارة الاعضاء/.test(q)&&role==='member'){logQ(q,'rbac');return 'هذي من صلاحيات المشرفين والقيادة، ما تظهر لحساب العضو.';}
     var fromTool=await tool(q);
     if(fromTool){logQ(q,'tool');return fromTool;}
+    try{
+      if(window.QOL&&QOL.supabase&&window.QOL_PROFILE){
+        var fn=await QOL.supabase.functions.invoke('assistant',{body:{question:q,role:role}});
+        if(fn&&fn.data&&fn.data.answer){logQ(q,'llm');cache[q]=fn.data.answer;return fn.data.answer;}
+      }
+    }catch(e){}
     var hit=retrieve(q);
     var out=hit||'أقدر أساعدك في ما يخص البوابة: الدخول، النقاط، الكؤوس، الفرص، الاستفتاءات، المقترحات، واللجان. جرّب تسأل عن واحد منها، أو راجع قيادة اللجنة لغير ذلك.';
     cache[q]=out;logQ(q,hit?'retrieval':'fallback');

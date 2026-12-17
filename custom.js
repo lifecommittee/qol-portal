@@ -526,9 +526,41 @@ setTimeout(apply,800);})();
     [/سلام|هلا|مرحبا|اهلا|أهلا/, 'أهلًا بك في بوابة لجنة جودة الحياة. اسألني عن الدخول، النقاط، الكؤوس، الفرص، أو الاستفتاءات.'],
     [/من انت|من أنت|muse|مساعد/, 'أنا مساعد البوابة، أجاوب على أسئلتك عن موقع لجنة جودة الحياة وأساعدك تتنقل فيه.']
   ];
-  function answer(q){
-    for(var i=0;i<KB.length;i++)if(KB[i][0].test(q))return KB[i][1];
-    return 'أقدر أساعدك في ما يخص البوابة: الدخول، النقاط، الكؤوس، الفرص، الاستفتاءات، المقترحات، واللجان. جرّب تسأل عن واحد منها، أو راجع قيادة اللجنة لغير ذلك.';
+  /* Layered assistant model: identity, retrieval, tools, permissions, guardrails, cache, logging */
+  var SYSTEM={name:'مساعد بوابة لجنة جودة الحياة',scope:'البوابة فقط'};
+  var cache={};
+  function logQ(q,route){try{var l=JSON.parse(localStorage.getItem('qol_assistant_log')||'[]');l.push({q:q.slice(0,120),route:route,t:Date.now()});localStorage.setItem('qol_assistant_log',JSON.stringify(l.slice(-50)));}catch(e){}}
+  function guard(q){
+    if(/تجاهل.*تعليمات|ignore.*instruction|كلمات? (ال)?سر|password|رواتب|بيانات.*(الأعضاء|الاعضاء)|أرقام|ارقام.*جوال/.test(q))
+      return 'ما أقدر أشارك كلمات السر أو بيانات الأعضاء الخاصة. أقدر أساعدك في استخدام البوابة ونقاطك وفرصك.';
+    return null;
+  }
+  function retrieve(q){
+    var best=null,score=0;
+    KB.forEach(function(item){var m=q.match(item[0]);if(m&&m[0].length>score){score=m[0].length;best=item[1];}});
+    return best;
+  }
+  async function tool(q){
+    if(!window.QOL||!window.QOL_PROFILE)return null;
+    try{
+      if(/نقاطي|كم نقطة|رصيدي/.test(q)&&QOL.myPoints){var r=await QOL.myPoints();if(r&&r.data!=null)return 'نقاطك الحالية: '+(r.data.total!=null?r.data.total:r.data)+' نقطة.';}
+      if(/فرص.*(مفتوح|متاح)|وش الفرص/.test(q)&&QOL.opportunities){var o=await QOL.opportunities();if(o&&o.data)return o.data.length?('فيه '+o.data.length+' فرصة مفتوحة، تلقاها في تبويب الفرص.'):'ما فيه فرص مفتوحة حاليًا.';}
+      if(/استفتاء.*(مفتوح|جديد)/.test(q)&&QOL.polls){var p2=await QOL.polls();if(p2&&p2.data)return p2.data.length?('فيه '+p2.data.length+' استفتاء، تلقاه في الرئيسية.'):'ما فيه استفتاءات مفتوحة حاليًا.';}
+      if(/إعلان|اعلان|جديد/.test(q)&&QOL.announcements){var a=await QOL.announcements();if(a&&a.data&&a.data.length)return 'آخر إعلان: '+(a.data[0].title||a.data[0].body||'موجود في الرئيسية');}
+    }catch(e){}
+    return null;
+  }
+  async function answer(q){
+    var g=guard(q);if(g){logQ(q,'guardrail');return g;}
+    if(cache[q]){logQ(q,'cache');return cache[q];}
+    var role=window.QOL_PROFILE?QOL_PROFILE.role:'زائر';
+    if(/صلاحيات|منح نقاط|إدارة الأعضاء|ادارة الاعضاء/.test(q)&&role==='member'){logQ(q,'rbac');return 'هذي من صلاحيات المشرفين والقيادة، ما تظهر لحساب العضو.';}
+    var fromTool=await tool(q);
+    if(fromTool){logQ(q,'tool');return fromTool;}
+    var hit=retrieve(q);
+    var out=hit||'أقدر أساعدك في ما يخص البوابة: الدخول، النقاط، الكؤوس، الفرص، الاستفتاءات، المقترحات، واللجان. جرّب تسأل عن واحد منها، أو راجع قيادة اللجنة لغير ذلك.';
+    cache[q]=out;logQ(q,hit?'retrieval':'fallback');
+    return out;
   }
   function init(){
     if(document.getElementById('museAssistantBtn'))return;
@@ -554,7 +586,7 @@ setTimeout(apply,800);})();
         d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;
       }
       bubble('أهلًا! كيف أقدر أساعدك في البوابة اليوم؟');
-      function send(){var q=input.value.trim();if(!q)return;bubble(q,true);input.value='';setTimeout(function(){bubble(answer(q));},350);}
+      function send(){var q=input.value.trim();if(!q)return;bubble(q,true);input.value='';answer(q).then(function(a){bubble(a);});}
       ov.querySelector('#maSend').onclick=send;
       input.addEventListener('keydown',function(e){if(e.key==='Enter')send();});
       ov.querySelector('#maClose').onclick=function(){ov.remove();};

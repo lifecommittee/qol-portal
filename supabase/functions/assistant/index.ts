@@ -79,7 +79,7 @@ async function pkceCallback(url: URL) {
   );
 }
 Deno.serve(async (req) => {
-  const cors = { "Access-Control-Allow-Origin": "https://lifecommittee.github.io", "Access-Control-Allow-Headers": "authorization, content-type" };
+  const cors = { "Access-Control-Allow-Origin": "https://lifecommittee.github.io", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "GET, POST, OPTIONS" };
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   const url = new URL(req.url);
   if (req.method === "GET" && url.searchParams.has("code")) return pkceCallback(url);

@@ -4,6 +4,6 @@
 
 ## التفعيل الكامل (نموذج لغوي)
 1. Supabase Dashboard → Edge Functions → Deploy `assistant` من `supabase/functions/assistant`.
-2. أضف السر `OPENAI_API_KEY` في Edge Function secrets (لا يوضع في الكود أبدًا).
+2. أضف السر `GROQ_API_KEY` في Edge Function secrets (لا يوضع في الكود أبدًا).
 3. اختياري: شغّل `assistant-rag.sql` لقاعدة المعرفة المتجهية.
 بدون الخطوة 2 يعمل المساعد بالاسترجاع والأدوات فقط.

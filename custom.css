@@ -232,3 +232,9 @@ body:not(:has(.qol.dark)){background:#F2F0E9}
 @keyframes qolRun{from{transform:translateX(-70px)}to{transform:translateX(105vw)}}
 @keyframes qolBob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
 body:has(.qol-reduced-motion) #qolRunner{display:none}
+/* Restore secret + platinum trophy cards over glass */
+.ach-card.dm-card{background:radial-gradient(60% 50% at 20% 15%,rgba(139,92,246,.42),transparent 70%),radial-gradient(55% 45% at 85% 80%,rgba(76,29,149,.58),transparent 70%),#0b0616!important;color:#f5f3ff!important;border:1.5px solid #6d28d9!important}
+.ach-card.dm-card .m-mut13{color:#c4b5fd!important}
+.m-medal.dm{animation:dmGlow 3s ease-in-out infinite}
+.ach-card.plat-card .m-medal{animation:platSpin 6s linear infinite}
+@keyframes platSpin{to{filter:hue-rotate(360deg)}}

@@ -621,3 +621,26 @@ window.qolConfirm=function(title,msg,okLabel){
   }
   setInterval(counters,20000);setTimeout(counters,3000);
 })();
+
+/* Interactive tilt on trophy cards (touch + mouse) */
+(function(){
+  function bind(){
+    document.querySelectorAll('.ach-card').forEach(function(card){
+      if(card.dataset.tilt)return;card.dataset.tilt='1';
+      function move(e){
+        var r=card.getBoundingClientRect();
+        var x=((e.touches?e.touches[0].clientX:e.clientX)-r.left)/r.width;
+        var y=((e.touches?e.touches[0].clientY:e.clientY)-r.top)/r.height;
+        card.classList.add('tilting');
+        card.style.setProperty('--mx',(x*100)+'%');
+        card.style.setProperty('--my',(y*100)+'%');
+        card.style.transform='perspective(700px) rotateY('+((x-.5)*10)+'deg) rotateX('+((.5-y)*10)+'deg)';
+      }
+      function end(){card.classList.remove('tilting');card.style.transform='';}
+      card.addEventListener('pointermove',move);
+      card.addEventListener('pointerleave',end);
+      card.addEventListener('pointerup',end);
+    });
+  }
+  setInterval(bind,1500);
+})();

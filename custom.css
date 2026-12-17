@@ -238,3 +238,6 @@ body:has(.qol-reduced-motion) #qolRunner{display:none}
 .m-medal.dm{animation:dmGlow 3s ease-in-out infinite}
 .ach-card.plat-card .m-medal{animation:platSpin 6s linear infinite}
 @keyframes platSpin{to{filter:hue-rotate(360deg)}}
+.qol .ach-card.dm-card,.qol:not(.dark) .ach-card.dm-card{background:radial-gradient(60% 50% at 20% 15%,rgba(139,92,246,.45),transparent 70%),radial-gradient(55% 45% at 85% 80%,rgba(76,29,149,.6),transparent 70%),#0b0616!important;color:#f5f3ff!important}
+.qol .ach-card.dm-card *{color:#e9e4ff}
+.qol .ach-card.dm-card .m-mut13{color:#c4b5fd!important}

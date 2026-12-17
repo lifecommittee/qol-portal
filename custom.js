@@ -681,3 +681,33 @@ window.qolConfirm=function(title,msg,okLabel){
     });
   },1000);
 })();
+
+/* Live simulation events for test0001 */
+(function(){
+  var started=false;
+  setInterval(function(){
+    if(started||!window.QOL_PROFILE||QOL_PROFILE.username!=='test0001')return;
+    var feed=document.getElementById('simFeed');if(!feed)return;
+    started=true;
+    var live=document.createElement('div');
+    live.innerHTML='<b>مباشر الآن</b><div id="simLive" style="display:flex;flex-direction:column;gap:6px;margin-top:6px"></div>';
+    feed.appendChild(live);
+    var names=['سارة','محمد','نورة','عبدالله','ريم','فيصل','هند','تركي','لمى','يزيد','دانة','سلطان'];
+    var acts=['أكمل مهمة التصميم +٢٥ نقطة','سجّل حضوره في الاجتماع','قدّم مقترحًا جديدًا','صوّت في الاستفتاء','انضم لفرصة التنظيم','حصل على كأس برونزي','قيّمته القيادة: ممتاز ⭐','نشر تحديث لجنته','أنهى ورشة الإسعافات +٤٠ نقطة','شارك في تحدي اليوم'];
+    var box=live.querySelector('#simLive');
+    function tick(){
+      var item=document.createElement('div');
+      item.textContent='• '+names[Math.floor(Math.random()*names.length)]+' '+acts[Math.floor(Math.random()*acts.length)];
+      item.style.animation='qFadeUp .4s ease';
+      box.insertBefore(item,box.firstChild);
+      while(box.children.length>6)box.removeChild(box.lastChild);
+    }
+    tick();tick();tick();
+    setInterval(tick,3500);
+    var lb=document.createElement('div');
+    lb.innerHTML='<b>ترتيب الأعضاء (٤٠ عضوًا)</b><div style="margin-top:6px;display:flex;flex-direction:column;gap:4px">'
+      +names.slice(0,5).map(function(n,i){return '<div>'+(i+1)+'. '+n+' — '+(980-i*70)+' نقطة</div>';}).join('')
+      +'<div>…</div><div>٤٠. آخر عضو — ١٢٠ نقطة</div></div>';
+    feed.appendChild(lb);
+  },1000);
+})();

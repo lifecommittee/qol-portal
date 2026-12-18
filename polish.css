@@ -5,3 +5,40 @@ html body .qol:not(.dark){--bg:#F4F2EC;--card:#FFFFFF;--fg:#1F2A24;--mut:#556459
 @keyframes qolSheetIn{from{opacity:0}to{opacity:1}}
 @keyframes qolPanelIn{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.ux-sheet,.sheet,.modal,[role=dialog],.ux-panel,.sheet-panel,.modal-card{animation:none}}
+
+/* التحديد المتعدد للنقاط */
+.pts-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pts-tools .m-chip{margin-inline-end:auto}
+.pts-cell{position:relative}
+.pts-cell.sel::after{content:"✓";position:absolute;top:8px;inset-inline-end:10px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--on,#fff);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+#ptsList .ck-row:has(input:checked){background:var(--soft)}
+#ptsList[hidden],#ptsGrid[hidden]{display:none!important}
+
+/* تأثيرات الكؤوس تظهر حتى في الأحجام الصغيرة */
+.m-medal.mx{position:relative}
+.m-medal.mx-silver,.m-medal.mx-gold,.m-medal.mx-plat{overflow:visible}
+
+/* الآيباد: شريط جانبي أيقوني حتى لا يزحم المحتوى */
+@media (min-width:681px) and (max-width:1023px){
+  .ipad-sidebar{width:92px;flex:0 0 92px;padding:18px 10px;align-items:center}
+  .ipad-sidebar .m-tab,.ipad-sidebar .s-tab{justify-content:center;padding:0}
+  .ipad-sidebar .m-tab span,.ipad-sidebar .s-tab span{display:none}
+  .ipad-sidebar img{width:56px!important}
+  .ipad-sidebar>div:first-child>div:not(:first-child){display:none}
+  .ipad-main{padding:24px 22px 40px}
+  .pts-grid,.ck-list.ck-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+/* الكمبيوتر: محتوى بعرض مقروء بدل التمدد الكامل */
+@media (min-width:1024px){
+  .ipad-sidebar{width:264px;flex:0 0 264px}
+  .ipad-main{padding:32px 40px 56px}
+  .ipad-main>*{width:100%;max-width:1180px;margin-inline:auto}
+  .pts-grid,.ck-list.ck-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));max-height:520px}
+  .sup-table-wrap{overflow-x:auto}
+  .cred-card{max-width:520px}
+  .ipad-login-card{max-width:900px}
+}
+@media (min-width:1440px){
+  .ipad-main>*{max-width:1240px}
+}
+@media (min-width:681px) and (max-width:1023px){.ipad-sidebar>div{width:100%}}

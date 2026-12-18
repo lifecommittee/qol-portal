@@ -53,3 +53,28 @@ html body .qol:not(.dark){--bg:#F4F2EC;--card:#FFFFFF;--fg:#1F2A24;--mut:#556459
 .poll-opt .poll-n{margin-inline-start:auto;font-weight:800;color:var(--acc);white-space:nowrap}
 .poll-opt:active{transform:scale(.99)}
 @media (prefers-reduced-motion:reduce){.poll-opt .poll-fill{transition:none}}
+
+/* تجربة اللابتوب: استغلال العرض بدون تمدد مزعج */
+@media (min-width:1024px){
+  .ipad-main{padding:36px 48px 64px}
+  .ipad-main>*{max-width:1280px}
+  .ipad-sidebar{position:sticky;top:0;height:100dvh;padding:26px 18px;gap:14px}
+  .ipad-sidebar .m-tab,.ipad-sidebar .s-tab{border-radius:14px;padding:12px 16px;transition:background .2s,transform .2s}
+  .ipad-sidebar .m-tab:hover,.ipad-sidebar .s-tab:hover{background:var(--soft);transform:translateX(-2px)}
+  .m-card,.g-card{transition:transform .25s,box-shadow .25s}
+  .m-card:hover,.g-card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(19,116,74,.14)}
+  .m-h2,.g-h{font-size:22px}
+  .sup-input,.sp-in{min-height:46px}
+  .sup-input:focus,.sp-in:focus{outline:2px solid color-mix(in srgb,var(--acc) 55%,transparent);outline-offset:1px}
+  .pts-grid,.ck-list.ck-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));max-height:560px}
+  .poll-opt{max-width:820px}
+  .ux-panel,.sheet-panel,.modal-card{max-width:600px}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--acc) 45%,transparent);border-radius:99px;border:2px solid transparent;background-clip:content-box}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::selection{background:color-mix(in srgb,var(--acc) 30%,transparent)}
+}
+@media (min-width:1600px){
+  .ipad-main>*{max-width:1400px}
+  .ipad-sidebar{width:288px;flex:0 0 288px}
+}

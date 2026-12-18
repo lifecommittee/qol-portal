@@ -42,3 +42,14 @@ html body .qol:not(.dark){--bg:#F4F2EC;--card:#FFFFFF;--fg:#1F2A24;--mut:#556459
   .ipad-main>*{max-width:1240px}
 }
 @media (min-width:681px) and (max-width:1023px){.ipad-sidebar>div{width:100%}}
+
+/* الاستفتاءات */
+.poll-opt{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);font:inherit;font-weight:700;text-align:right;cursor:pointer;overflow:hidden}
+.poll-opt .poll-fill{position:absolute;inset:0;width:0;background:var(--soft);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.poll-opt>*{position:relative}
+.poll-opt .poll-ring{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--mut);display:flex;align-items:center;justify-content:center;color:var(--on,#fff)}
+.poll-opt.mine{border-color:var(--acc)}
+.poll-opt.mine .poll-ring{background:var(--acc);border-color:var(--acc)}
+.poll-opt .poll-n{margin-inline-start:auto;font-weight:800;color:var(--acc);white-space:nowrap}
+.poll-opt:active{transform:scale(.99)}
+@media (prefers-reduced-motion:reduce){.poll-opt .poll-fill{transition:none}}

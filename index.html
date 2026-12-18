@@ -3946,7 +3946,7 @@ body{overflow-x:clip}
 (function(){var tick=false;function shrink(){tick=false;var y=window.scrollY||0;document.querySelectorAll('.season-banner').forEach(function(b){b.classList.toggle('sb-shrink',y>120)});document.querySelectorAll('div').forEach(function(d){if(d.textContent&&d.textContent.indexOf('رسالة هامة')===0&&d.children.length===0){d.classList.add('sim-urgent');d.classList.toggle('sb-shrink',y>120)}})}
 window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(shrink)}},{passive:true});shrink();})();
 </script>
-<script src="frames.js?v=1"></script>
+<script src="frames.js?v=2"></script>
 <script src="backgrounds.js?v=1"></script>
 </body>
 </html>

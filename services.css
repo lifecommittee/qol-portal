@@ -87,3 +87,13 @@ html body:has(#guestApp[style*="flex"]) .ux-sheet .ux-panel{background:var(--car
 #guestApp .sv-tile:not(:disabled):active .i,#guestApp .sv-ev:active{animation:svPop .32s ease}
 @keyframes svPop{0%{transform:scale(.92)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#guestApp button{transition:none}#guestApp button:not(:disabled):active{transform:none}#guestApp .g-nav button.on svg,#guestApp .g-chips button.on,#guestApp .sv-picks button[aria-pressed=true],#guestApp .sv-tile:not(:disabled):active .i,#guestApp .sv-ev:active{animation:none}}
+/* أنميشن دخول الصفحات ببوابة المستفيد */
+#guestApp .g-sec{animation:svPageIn .38s cubic-bezier(.22,.9,.3,1) both}
+#guestApp .g-sec>*{animation:svCardIn .45s cubic-bezier(.22,.9,.3,1) both}
+#guestApp .g-sec>*:nth-child(2){animation-delay:.05s}
+#guestApp .g-sec>*:nth-child(3){animation-delay:.1s}
+#guestApp .g-sec>*:nth-child(4){animation-delay:.15s}
+#guestApp .g-sec>*:nth-child(n+5){animation-delay:.2s}
+@keyframes svPageIn{from{opacity:0}to{opacity:1}}
+@keyframes svCardIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#guestApp .g-sec,#guestApp .g-sec>*{animation:none}}

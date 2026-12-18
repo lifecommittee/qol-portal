@@ -78,3 +78,11 @@ html body .qol:not(.dark){--bg:#F4F2EC;--card:#FFFFFF;--fg:#1F2A24;--mut:#556459
   .ipad-main>*{max-width:1400px}
   .ipad-sidebar{width:288px;flex:0 0 288px}
 }
+
+/* ضمان التمرير على الكمبيوتر */
+@media (min-width:1024px){
+  html{scroll-behavior:smooth}
+  body{overflow-y:auto!important}
+  #guestApp{height:auto!important;max-height:none!important;overflow:visible!important}
+  .ipad-main{overflow-y:visible}
+}

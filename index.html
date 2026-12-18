@@ -1487,13 +1487,14 @@ body{overflow-x:clip}
     const fail = (msg) => { failN++; if (failN >= 5) { lockUntil = Date.now() + 30000; failN = 0; } loginError.textContent = msg || 'اسم المستخدم أو كلمة المرور غير صحيحة'; loginError.style.display = 'block'; };
     // Server-only login: names, roles and passwords live in Supabase, never in this code.
     if (!window.QOL || !window.QOL.login) { fail('تعذّر الاتصال بالخادم — تحقق من الإنترنت ثم حاول مرة أخرى'); return; }
+    if (document.querySelector('.h-captcha') && window.hcaptcha && !window.hcaptcha.getResponse()) { loginError.textContent = 'فضلًا أكمل التحقق «أنا لست روبوتًا» أولًا، ثم سجّل الدخول'; loginError.style.display = 'block'; return; }
     let res;
     loginError.style.display = 'none'; loginForm.dataset.busy = '1';
     const subBtn = loginForm.querySelector('button[type="submit"]'); subBtn.disabled = true; subBtn.textContent = 'جارٍ الدخول…';
     try { res = await window.QOL.login(nameVal, passVal); }
     catch (err) { fail('تعذّر الاتصال بالخادم — تحقق من الإنترنت ثم حاول مرة أخرى'); return; }
     finally { delete loginForm.dataset.busy; subBtn.disabled = false; subBtn.textContent = 'تسجيل الدخول'; }
-    if (!res || res.error || !res.data || !res.data.profile) { fail(res && res.error); return; }
+    if (!res || res.error || !res.data || !res.data.profile) { fail(res && /captcha|روبوت/i.test(res.error || '') ? 'فضلًا أكمل التحقق «أنا لست روبوتًا» أولًا، ثم سجّل الدخول' : res && res.error); return; }
     const prof = res.data.profile, mem = res.data.member;
     failN = 0;
     loginError.style.display = 'none';

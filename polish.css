@@ -96,3 +96,13 @@ html body .qol:not(.dark){--bg:#F4F2EC;--card:#FFFFFF;--fg:#1F2A24;--mut:#556459
   .sup-table th,.sup-table td{padding:12px 14px}
   .sup-table-wrap{width:100%}
 }
+/* ترتيب شاشة سمسم */
+#museAssistant .ma-sheet{height:min(88dvh,760px);display:flex;flex-direction:column;gap:0;padding:16px 16px calc(12px + env(safe-area-inset-bottom))}
+#museAssistant .ma-head{flex:none;padding-bottom:12px;margin-bottom:0;border-bottom:1px solid var(--line)}
+#museAssistant .ma-head h3{font-size:18px}
+#museAssistant .ma-sub{font-size:12.5px}
+#museAssistant #maLog{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 2px}
+#museAssistant #maChips{flex:none;display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:12px 0 4px;border-top:1px solid var(--line)}
+#museAssistant .ma-chip{width:100%;min-height:44px;padding:10px 8px;text-align:center;font-size:14.5px;font-weight:600}
+#museAssistant .ma-inputrow{flex:none;margin-top:10px}
+#museAssistant #maClose{flex:none;padding:8px;margin-top:2px}

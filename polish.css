@@ -106,3 +106,7 @@ html body .qol:not(.dark){--bg:#F4F2EC;--card:#FFFFFF;--fg:#1F2A24;--mut:#556459
 #museAssistant .ma-chip{width:100%;min-height:44px;padding:10px 8px;text-align:center;font-size:14.5px;font-weight:600}
 #museAssistant .ma-inputrow{flex:none;margin-top:10px}
 #museAssistant #maClose{flex:none;padding:8px;margin-top:2px}
+/* نجوم التقييم خضراء */
+button[data-a="rate"],.rate-star,.stars button{color:#0a7d4f!important}
+button[data-a="rate"] svg,.rate-star svg{stroke:#0a7d4f!important;fill:none}
+button[data-a="rate"].on svg,.rate-star.on svg{fill:#0a7d4f!important;stroke:#0a7d4f!important}

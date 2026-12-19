@@ -86,3 +86,13 @@ html body .qol:not(.dark){--bg:#F4F2EC;--card:#FFFFFF;--fg:#1F2A24;--mut:#556459
   #guestApp{height:auto!important;max-height:none!important;overflow:visible!important}
   .ipad-main{overflow-y:visible}
 }
+
+/* واجهة المشرف على الكمبيوتر: شريط جانبي ومحتوى عريض */
+@media (min-width:1024px){
+  .ipad-shell{flex-direction:row!important;align-items:stretch;width:100%}
+  .ipad-main{flex:1 1 auto;min-width:0;width:100%}
+  .s-view,.m-view{width:100%}
+  .sup-table{width:100%;font-size:15px}
+  .sup-table th,.sup-table td{padding:12px 14px}
+  .sup-table-wrap{width:100%}
+}
